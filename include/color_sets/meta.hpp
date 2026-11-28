@@ -24,6 +24,77 @@ inline uint64_t meta_color_set_width(const uint64_t num_partial_color_sets,
     return std::max<uint64_t>(1, std::bit_width(max_value));
 }
 
+/* Flat open-addressing map used for the partial-color-set dedup table.
+   Stores the full 128-bit hash and a 32-bit local id in a single contiguous
+   slot array, with linear probing. There are no deletes, so no tombstones. */
+class flat_id_map {
+public:
+    static constexpr uint32_t empty_id = 0xFFFFFFFFu;
+
+    struct slot {
+        uint64_t lo = 0;
+        uint64_t hi = 0;
+        uint32_t id = empty_id;
+    };
+
+    uint32_t find(__uint128_t key) const {
+        if (m_slots.empty()) return empty_id;
+        const size_t cap = m_slots.size();
+        const uint64_t lo = static_cast<uint64_t>(key);
+        const uint64_t hi = static_cast<uint64_t>(key >> 64);
+        size_t i = index_of(mix(lo, hi), cap);
+        for (;;) {
+            slot const& s = m_slots[i];
+            if (s.id == empty_id) return empty_id;
+            if (s.lo == lo && s.hi == hi) return s.id;
+            if (++i == cap) i = 0;
+        }
+    }
+
+    void insert(__uint128_t key, uint32_t id) {
+        assert(id != empty_id);
+        if (m_slots.empty() || (m_size + 1) * 4 > m_slots.size() * 3) grow();
+        insert_no_grow(static_cast<uint64_t>(key), static_cast<uint64_t>(key >> 64), id);
+    }
+
+    size_t size() const { return m_size; }
+    size_t bytes() const { return m_slots.size() * sizeof(slot); }
+
+private:
+    static uint64_t mix(uint64_t lo, uint64_t hi) {
+        return lo ^ (hi * 0x9E3779B97F4A7C15ULL);
+    }
+
+    static size_t index_of(uint64_t h, size_t cap) {
+        return static_cast<size_t>((static_cast<__uint128_t>(h) * cap) >> 64);
+    }
+
+    void insert_no_grow(uint64_t lo, uint64_t hi, uint32_t id) {
+        const size_t cap = m_slots.size();
+        size_t i = index_of(mix(lo, hi), cap);
+        while (m_slots[i].id != empty_id) {
+            if (m_slots[i].lo == lo && m_slots[i].hi == hi) return;
+            if (++i == cap) i = 0;
+        }
+        m_slots[i] = slot{lo, hi, id};
+        ++m_size;
+    }
+
+    void grow() {
+        const size_t new_cap =
+            m_slots.empty() ? 16 : std::max<size_t>(16, (m_size * 3) / 2 + 1);
+        std::vector<slot> old = std::move(m_slots);
+        m_slots.assign(new_cap, slot{});
+        m_size = 0;
+        for (auto const& s : old) {
+            if (s.id != empty_id) insert_no_grow(s.lo, s.hi, s.id);
+        }
+    }
+
+    std::vector<slot> m_slots;
+    size_t m_size = 0;
+};
+
 template <typename ColorSets>
 struct meta {
     static constexpr index_t type = META;
@@ -61,7 +132,6 @@ struct meta {
             m_partitions_cv.reserve(num_partitions);
             m_partition_savers.reserve(num_partitions);
             m_hashes.resize(num_partitions);
-            m_hash_bucket_bytes.assign(num_partitions, 0);
             m_in_flight.resize(num_partitions);
             m_waiters.assign(num_partitions, 0);
             m_partition_starts = partition_starts;
@@ -81,6 +151,92 @@ struct meta {
                     64 * 1024);  // bigger than a page size.
             }
         }
+
+        /* Writes a bits::compact_vector-compatible bit array sequentially to a
+           saver without materializing the whole array in RAM. The serialized
+           layout is:
+             u64 n, u64 width, u64 mask, u64 n_words, u64 words[n_words]
+           with the same little-endian in-word packing as
+           bits::compact_vector::builder::push_back. */
+        struct meta_color_set_stream {
+            static constexpr size_t flush_words = 8192;  // 64 KiB
+
+            void begin(util::external_saver& out_, uint64_t n_, uint64_t width_) {
+                assert(width_ > 0 && width_ < 64);
+                out = &out_;
+                n = n_;
+                width = width_;
+                mask = (uint64_t(1) << width) - 1;
+                n_words = essentials::words_for(n * width) + 1;
+                count = 0;
+                words_written = 0;
+                cur = 0;
+                shift = 0;
+                buf.clear();
+                buf.reserve(flush_words);
+                out->write(n);
+                out->write(width);
+                out->write(mask);
+                out->write(n_words);
+            }
+
+            void push(uint64_t v) {
+                assert(count < n);
+                const uint64_t vv = v & mask;
+                cur |= vv << shift;
+                const uint64_t used = 64 - shift;
+                if (width > used) {
+                    emit_word(cur);
+                    cur = (vv >> used) & mask;
+                    shift = width - used;
+                } else {
+                    shift += width;
+                    if (shift == 64) {
+                        emit_word(cur);
+                        cur = 0;
+                        shift = 0;
+                    }
+                }
+                ++count;
+            }
+
+            void finish() {
+                assert(count == n);
+                if (shift != 0) {
+                    emit_word(cur);
+                    cur = 0;
+                    shift = 0;
+                }
+                while (words_written < n_words) emit_word(0);
+                flush_buf();
+            }
+
+            uint64_t width = 0;
+            size_t buffer_bytes() const { return buf.capacity() * sizeof(uint64_t); }
+
+        private:
+            void emit_word(uint64_t w) {
+                buf.push_back(w);
+                ++words_written;
+                if (buf.size() >= flush_words) flush_buf();
+            }
+
+            void flush_buf() {
+                if (buf.empty()) return;
+                out->write_vec_data(buf);
+                buf.clear();
+            }
+
+            util::external_saver* out = nullptr;
+            uint64_t mask = 0;
+            uint64_t n = 0;
+            uint64_t n_words = 0;
+            uint64_t count = 0;
+            uint64_t words_written = 0;
+            uint64_t cur = 0;
+            uint64_t shift = 0;
+            std::vector<uint64_t> buf;
+        };
 
         void init_meta_color_sets_builder(const uint64_t num_integers_in_metacolor_sets)  //
         {
@@ -105,22 +261,21 @@ struct meta {
                                        sizeof(partition_endpoint));
 
             const uint64_t width = meta_color_set_width(num_partial_color_sets, num_partitions);
-            const uint64_t mc_bits = num_integers_in_metacolor_sets * width;
 
             /* The dedup maps are no longer needed: encoding is finished and
                every later step works from m_partial_sets_starts. Release them
-               before allocating the full meta color-set array, so the two big
-               structures do not peak together. */
-            std::vector<hash_id_map>().swap(m_hashes);
+               before starting the meta color-set stream. */
+            std::vector<flat_id_map>().swap(m_hashes);
             std::vector<std::vector<__uint128_t>>().swap(m_in_flight);
-            std::vector<uint64_t>().swap(m_hash_bucket_bytes);
             m_g_hashes.set(0);
 #if defined(__GLIBC__)
             ::malloc_trim(0);
 #endif
 
-            m_g_metacolor.set(((mc_bits + 63) / 64) * sizeof(uint64_t));
-            m_meta_color_sets_builder.resize(num_integers_in_metacolor_sets, width);
+            assert(m_saver != nullptr);
+            m_saver->write(m_num_colors);
+            m_meta_stream.begin(*m_saver, num_integers_in_metacolor_sets, width);
+            m_g_metacolor.set(m_meta_stream.buffer_bytes());
         }
 
         [[deprecated("External memory construction makes this useless")]]
@@ -168,11 +323,10 @@ struct meta {
 
         void encode_metacolor_set(std::span<std::pair<uint32_t, uint32_t>> metacolor_set) {
             const uint64_t size = metacolor_set.size();
-            assert(size < (1ULL << m_meta_color_sets_builder.width()));
-            m_meta_color_sets_builder.push_back(size);
+            assert(size < (1ULL << m_meta_stream.width));
+            m_meta_stream.push(size);
             for (auto& [partition_id, partial_cs_id] : metacolor_set) {
-                m_meta_color_sets_builder.push_back(partial_cs_id +
-                                                    m_partial_sets_starts[partition_id]);
+                m_meta_stream.push(partial_cs_id + m_partial_sets_starts[partition_id]);
             }
             m_offset += size + 1;
             m_meta_color_sets_offsets.push_back(m_offset);
@@ -199,40 +353,11 @@ struct meta {
             return size;
         }
 
-        [[deprecated("External memory construction requires build()")]]
-        void build(meta& m) {
-            flush();
-            m.m_num_colors = m_num_colors;
-            m_meta_color_sets_builder.build(m.m_meta_color_sets);
-            m.m_partial_color_sets.resize(m_color_sets_builders.size());
-            for (uint64_t partition_id = 0; partition_id < m_color_sets_builders.size();
-                 ++partition_id) {
-                m_color_sets_builders[partition_id].build();
-            }
-
-            m.m_partial_color_sets.reserve(num_partitions());
-            for (uint64_t partition_id = 0; partition_id != m_color_sets_builders.size();
-                 ++partition_id) {
-                essentials::load(m.m_partial_color_sets[partition_id],
-                                 partition_filename(partition_id).c_str());
-            }
-
-            m.m_meta_color_sets_offsets.encode(m_meta_color_sets_offsets.begin(),
-                                               m_meta_color_sets_offsets.size(),
-                                               m_meta_color_sets_offsets.back());
-            m.m_partition_endpoints.swap(m_partition_endpoints);
-        }
-
         void build() {
             flush();
             assert(m_saver != nullptr);
-            m_saver->visit(m_num_colors);
+            m_meta_stream.finish();
 
-            {
-                bits::compact_vector metacolor_sets;
-                m_meta_color_sets_builder.build(metacolor_sets);
-                m_saver->visit(metacolor_sets);
-            }
             {
                 bits::elias_fano offsets;
                 offsets.encode(m_meta_color_sets_offsets.begin(), m_meta_color_sets_offsets.size(),
@@ -260,15 +385,14 @@ struct meta {
         }
 
     private:
-        bits::compact_vector::builder m_meta_color_sets_builder;
+        meta_color_set_stream m_meta_stream;
         std::vector<typename ColorSets::builder> m_color_sets_builders;
         std::vector<util::external_saver> m_partition_savers;
         util::external_saver* m_saver = nullptr;
 
         std::vector<std::unique_ptr<std::mutex>> m_partitions_mutex;
         std::vector<std::unique_ptr<std::condition_variable>> m_partitions_cv;
-        using hash_id_map = std::unordered_map<__uint128_t, uint32_t, util::hasher_uint128_t>;
-        std::vector<hash_id_map> m_hashes;                  // completed: hash -> partial-set id
+        std::vector<flat_id_map> m_hashes;                  // completed: hash -> partial-set id
         std::vector<std::vector<__uint128_t>> m_in_flight;  // hashes currently being encoded
         std::vector<uint32_t> m_waiters;  // waiting threads per partition (under its mutex)
         std::vector<uint32_t> m_partition_starts;
@@ -286,7 +410,6 @@ struct meta {
         bool m_verbose;
 
         /* ---- profiling (construction-profiling branch) ---- */
-        std::vector<uint64_t> m_hash_bucket_bytes;  // per-partition bucket array estimate
         prof::gauge m_g_hashes{"meta.hashes"};
         prof::gauge m_g_partial{"meta.partial_builders"};
         prof::gauge m_g_metacolor{"meta.metacolor_builder"};
@@ -323,8 +446,8 @@ struct meta {
              */
             std::unique_lock<std::mutex> lock(partition_mutex);
             for (;;) {
-                auto it = ids.find(hash);
-                if (it != ids.end()) return it->second;
+                const uint32_t existing_id = ids.find(hash);
+                if (existing_id != flat_id_map::empty_id) return existing_id;
 
                 if (std::find(in_flight.begin(), in_flight.end(), hash) == in_flight.end()) {
                     in_flight.push_back(hash);
@@ -358,14 +481,10 @@ struct meta {
             }
 
             lock.lock();
-            ids.emplace(hash, partial_color_set_id);
-            /* profiling: approximate this unordered_map's resident bytes */
-            const uint64_t node_bytes = sizeof(hash_id_map::value_type) + 2 * sizeof(void*);
-            const uint64_t bucket_bytes = ids.bucket_count() * sizeof(void*);
-            m_g_hashes.add(static_cast<int64_t>(node_bytes));
-            m_g_hashes.add(static_cast<int64_t>(bucket_bytes) -
-                           static_cast<int64_t>(m_hash_bucket_bytes[partition_id]));
-            m_hash_bucket_bytes[partition_id] = bucket_bytes;
+            const uint64_t ids_bytes_before = ids.bytes();
+            ids.insert(hash, partial_color_set_id);
+            m_g_hashes.add(static_cast<int64_t>(ids.bytes()) -
+                           static_cast<int64_t>(ids_bytes_before));
             in_flight.erase(std::find(in_flight.begin(), in_flight.end(), hash));
             const bool wake = m_waiters[partition_id] != 0;
             lock.unlock();

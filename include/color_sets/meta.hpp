@@ -128,6 +128,10 @@ struct meta {
             m_saver = &saver;
 
             const uint32_t num_partitions = partition_starts.size() - 1;
+            /* One output stream stays open per partition; raise the file
+               descriptor limit before opening them. A cached cdbg build skips
+               cdbg's own RLIMIT_NOFILE raise, so this cannot be relied upon. */
+            util::ensure_open_files(static_cast<uint64_t>(num_partitions) + 64);
             m_partitions_mutex.reserve(num_partitions);
             m_partitions_cv.reserve(num_partitions);
             m_partition_savers.reserve(num_partitions);
@@ -141,6 +145,11 @@ struct meta {
                 m_partitions_cv.push_back(std::make_unique<std::condition_variable>());
 
                 m_partition_savers.emplace_back(partition_filename(partition_id));
+                if (!m_partition_savers.back().is_open()) {
+                    throw std::runtime_error("cannot open partition file " +
+                                             partition_filename(partition_id) +
+                                             " (RLIMIT_NOFILE is too low)");
+                }
                 const uint32_t num_colors_in_partition =
                     partition_starts[partition_id + 1] - partition_starts[partition_id];
 

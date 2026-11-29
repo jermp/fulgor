@@ -2,10 +2,12 @@
 
 #include <algorithm>  // for std::set_intersection
 #include <array>
+#include <cerrno>
 #include <charconv>
 #include <chrono>
 #include <condition_variable>
 #include <cstdint>
+#include <cstring>
 #include <filesystem>
 #include <format>
 #include <fstream>
@@ -22,6 +24,8 @@
 #include <type_traits>
 #include <utility>
 #include <vector>
+
+#include <sys/resource.h>
 
 #include "external/sshash/external/cityhash/cityhash.hpp"
 
@@ -134,6 +138,40 @@ inline void check_index_limits(uint64_t num_colors, uint64_t num_unitigs, uint64
     if (!exceeded.empty()) {
         throw std::runtime_error("32-bit index limit exceeded: " + exceeded + " (max " +
                                  std::to_string(UINT32_MAX) + ")");
+    }
+}
+
+/* Raise the soft RLIMIT_NOFILE to at least `needed` (clamped to the hard limit).
+   Fulgor's meta builder keeps one output stream open per partition, so a cached
+   cdbg build (which skips cdbg's own fd-limit raise) can otherwise exhaust the
+   default soft limit and fail opening a later file. */
+inline void ensure_open_files(uint64_t needed) {
+    struct rlimit r;
+    if (::getrlimit(RLIMIT_NOFILE, &r) != 0) {
+        throw std::runtime_error("getrlimit(RLIMIT_NOFILE) failed: " +
+                                 std::string(std::strerror(errno)));
+    }
+    if (static_cast<uint64_t>(r.rlim_cur) >= needed) return;
+
+    if (static_cast<uint64_t>(r.rlim_max) < needed) {
+        throw std::runtime_error(
+            "need at least " + std::to_string(needed) +
+            " open files, but the hard RLIMIT_NOFILE limit is " +
+            std::to_string(static_cast<uint64_t>(r.rlim_max)) +
+            "; raise ulimit -Hn or reduce the number of partitions/files");
+    }
+
+    struct rlimit raised = r;
+    raised.rlim_cur = static_cast<rlim_t>(needed);
+    if (::setrlimit(RLIMIT_NOFILE, &raised) != 0) {
+        throw std::runtime_error("setrlimit(RLIMIT_NOFILE) failed: " +
+                                 std::string(std::strerror(errno)));
+    }
+
+    if (::getrlimit(RLIMIT_NOFILE, &r) != 0 ||
+        static_cast<uint64_t>(r.rlim_cur) < needed) {
+        throw std::runtime_error("could not raise RLIMIT_NOFILE to " +
+                                 std::to_string(needed));
     }
 }
 
@@ -416,6 +454,8 @@ public:
         output_stream = std::move(out_stream);
         saver.emplace(output_stream);
     }
+
+    bool is_open() const { return output_stream.is_open(); }
 
     template <typename T>
     void visit(T const& item) {

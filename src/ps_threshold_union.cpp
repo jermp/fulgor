@@ -1,6 +1,7 @@
 #include <numeric>  // for std::accumulate
 
 #include "include/index.hpp"
+#include "include/threshold_result_cache.hpp"
 #include "external/sshash/include/streaming_query.hpp"
 
 namespace fulgor {
@@ -320,7 +321,7 @@ void merge_metadiff(std::vector<Iterator>& iterators, std::vector<uint32_t>& col
 template <typename ColorSets>
 void index<ColorSets>::pseudoalign_threshold_union(std::string const& sequence,
                                                    std::vector<uint32_t>& colors,
-                                                   const double threshold) const {
+                                                   const double threshold, threshold_cache_context* cache) const {
     if (sequence.length() < m_k2u.k()) return;
     colors.clear();
 
@@ -388,6 +389,13 @@ void index<ColorSets>::pseudoalign_threshold_union(std::string const& sequence,
 
     const uint64_t min_score = static_cast<double>(num_positive_kmers_in_sequence) * threshold;
 
+    if constexpr (ColorSets::type == index_t::META_DIFF) {
+        if (cache && cache->prepare(this, color_set_ids, min_score) && cache->lookup(colors)) {
+            assert(util::check_union(iterators, colors, min_score));
+            return;
+        }
+    }
+
     if constexpr (ColorSets::type == index_t::META) {
         merge_meta(iterators, colors, min_score);
     } else if constexpr (ColorSets::type == index_t::DIFF) {
@@ -399,6 +407,16 @@ void index<ColorSets>::pseudoalign_threshold_union(std::string const& sequence,
     }
 
     assert(util::check_union(iterators, colors, min_score));
+    if constexpr (ColorSets::type == index_t::META_DIFF) {
+        if (cache) cache->store(colors);
+    }
+}
+
+template <typename ColorSets>
+void index<ColorSets>::pseudoalign_threshold_union(std::string const& sequence,
+                                                   std::vector<uint32_t>& colors,
+                                                   const double threshold) const {
+    pseudoalign_threshold_union(sequence, colors, threshold, nullptr);
 }
 
 }  // namespace fulgor

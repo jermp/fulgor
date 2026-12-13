@@ -11,8 +11,9 @@ using namespace fulgor;
 
 template <typename FulgorIndex, typename Formatter, typename QueryReader>
 void pseudoalign_worker(FulgorIndex const& index, QueryReader& query_reader, Formatter& formatter,
-                        const double threshold, ps_options& options)  //
+                        const double threshold, ps_options& options, result_cache_mode cache_mode)  //
 {
+    threshold_cache_context cache(cache_mode, &index, options.num_threads - 1);
     auto output_buffer = formatter.buffer();
     std::vector<uint32_t> tmp, colors;  // result of pseudoalignment
     std::vector<uint32_t> color_set_ids;
@@ -29,7 +30,8 @@ void pseudoalign_worker(FulgorIndex const& index, QueryReader& query_reader, For
                     index.pseudoalign_full_intersection(query.cids, colors, tmp);
                     break;
                 case pseudoalignment_algorithm::THRESHOLD_UNION:
-                    index.pseudoalign_threshold_union(query.seq, colors, threshold);
+                    index.pseudoalign_threshold_union(query.seq, colors, threshold,
+                        cache.mode == result_cache_mode::off ? nullptr : &cache);
                     break;
                 default:
                     break;
@@ -51,11 +53,12 @@ void pseudoalign_worker(FulgorIndex const& index, QueryReader& query_reader, For
             qg.next();
         }
     }
+    cache.report();
 }
 
 template <typename FulgorIndex, typename Formatter, typename QueryReader>
 void pseudoalign_orchestrator(FulgorIndex& index, QueryReader& query_reader, Formatter& formatter,
-                              const double threshold, ps_options& options) {
+                              const double threshold, ps_options& options, result_cache_mode cache_mode) {
     essentials::timer<std::chrono::high_resolution_clock, std::chrono::milliseconds> t;
     t.start();
 
@@ -66,8 +69,8 @@ void pseudoalign_orchestrator(FulgorIndex& index, QueryReader& query_reader, For
     std::vector<std::thread> workers;
     workers.reserve(num_threads);
     for (uint64_t i = 1; i != num_threads; ++i) {
-        workers.push_back(std::thread([&index, &query_reader, &formatter, threshold, &options]() {
-            pseudoalign_worker(index, query_reader, formatter, threshold, options);
+        workers.push_back(std::thread([&index, &query_reader, &formatter, threshold, &options, cache_mode]() {
+            pseudoalign_worker(index, query_reader, formatter, threshold, options, cache_mode);
         }));
     }
 
@@ -251,6 +254,10 @@ int pseudoalign(int argc, char** argv) {
                "Format of the output file. Must either ascii, binary, compressed"
                " (default is ascii).",
                "--format", false);
+    parser.add("result_cache",
+               "Experimental meta-differential threshold result cache: off (default), "
+               "keys (key-cost control), or on. At most 64 MiB of cache-owned storage.",
+               "--experimental-result-cache", false);
     if (!parser.parse()) return 1;
 
     auto index_filename = parser.get<std::string>("index_filename");
@@ -286,6 +293,23 @@ int pseudoalign(int argc, char** argv) {
             return 1;
         }
         ps_alg = pseudoalignment_algorithm::THRESHOLD_UNION;
+    }
+
+    result_cache_mode cache_mode = result_cache_mode::off;
+    if (parser.parsed("result_cache")) {
+        const auto mode = parser.get<std::string>("result_cache");
+        if (mode == "on") cache_mode = result_cache_mode::on;
+        else if (mode == "keys") cache_mode = result_cache_mode::keys;
+        else if (mode != "off") {
+            std::cerr << "--experimental-result-cache must be off, keys or on" << std::endl;
+            return 1;
+        }
+    }
+    if (cache_mode != result_cache_mode::off &&
+        (ps_alg != pseudoalignment_algorithm::THRESHOLD_UNION || !is_meta_diff(index_filename))) {
+        std::cerr << "The experimental result cache requires a meta-differential index and -r"
+                  << std::endl;
+        return 1;
     }
 
     bool verbose = parser.get<bool>("verbose");
@@ -335,7 +359,7 @@ int pseudoalign(int argc, char** argv) {
 
     std::visit(
         [&index_filename, &query_filename, &output_filename, &tmp_filename, deduplicate,
-         num_threads, threshold, verbose, &options](auto&& index, auto&& formatter) {
+         num_threads, threshold, verbose, &options, cache_mode](auto&& index, auto&& formatter) {
             if (verbose) essentials::logger("*** START: loading the index");
             essentials::load(index, index_filename.c_str());
             if (verbose) essentials::logger("*** DONE: loading the index");
@@ -354,10 +378,10 @@ int pseudoalign(int argc, char** argv) {
                     fetch_and_deduplicate_sets(query_filename, formatter, tmp_filename, index,
                                                options);
                     preprocessed_query_reader query_reader(tmp_filename, num_threads);
-                    pseudoalign_orchestrator(index, query_reader, formatter, threshold, options);
+                    pseudoalign_orchestrator(index, query_reader, formatter, threshold, options, cache_mode);
                 } else {
                     fastq_query_reader query_reader(query_filename, num_threads, index);
-                    pseudoalign_orchestrator(index, query_reader, formatter, threshold, options);
+                    pseudoalign_orchestrator(index, query_reader, formatter, threshold, options, cache_mode);
                 }
             }
         },

@@ -244,8 +244,9 @@ protected:
 
 template <typename FulgorIndex>
 struct fastq_query_reader {
-    fastq_query_reader(std::string& query_filename, uint64_t num_threads, FulgorIndex& index)
-        : rparser({query_filename}, num_threads, num_threads - 1), index(index) {
+    fastq_query_reader(std::string& query_filename, uint64_t num_threads, FulgorIndex& index,
+                       pseudoalignment_algorithm algo = pseudoalignment_algorithm::FULL_INTERSECTION)
+        : rparser({query_filename}, num_threads, num_threads - 1), index(index), algo(algo) {
         rparser.start();
     }
 
@@ -275,7 +276,10 @@ struct fastq_query_reader {
         void value(query_t& query) {
             query.id = curr_read_id;
             query.cids.clear();
-            qb->index.fetch_color_set_ids(curr_record->seq, query.cids);
+            // Threshold union fetches weighted color sets directly from the sequence.
+            if (qb->algo == pseudoalignment_algorithm::FULL_INTERSECTION) {
+                qb->index.fetch_color_set_ids(curr_record->seq, query.cids);
+            }
             query.seq = curr_record->seq;
         }
 
@@ -302,6 +306,7 @@ struct fastq_query_reader {
 private:
     fastx_parser::FastxParser<fastx_parser::ReadSeq> rparser;
     FulgorIndex& index;
+    const pseudoalignment_algorithm algo;
 };
 
 struct preprocessed_query_reader {

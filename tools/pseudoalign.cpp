@@ -356,7 +356,7 @@ int pseudoalign(int argc, char** argv) {
                     preprocessed_query_reader query_reader(tmp_filename, num_threads);
                     pseudoalign_orchestrator(index, query_reader, formatter, threshold, options);
                 } else {
-                    fastq_query_reader query_reader(query_filename, num_threads, index);
+                    fastq_query_reader query_reader(query_filename, num_threads, index, options.algo);
                     pseudoalign_orchestrator(index, query_reader, formatter, threshold, options);
                 }
             }

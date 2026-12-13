@@ -221,6 +221,9 @@ where `[list]` is a TAB-separated list of increasing integers, of length `[list-
 
 #### Important note
 
+An opt-in [experimental threshold result cache](docs/experimental-result-cache.md) is available
+for meta-differential indexes. It is disabled by default.
+
 If pseudoalignment is performed against a **meta-colored**
 or a **differential-meta-colored** Fulgor index,
 the reference identifiers in the pseudoalignment output might **not** correspond to the ones assigned following the input-file order as specified with option `-l` during index construction.

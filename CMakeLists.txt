@@ -74,3 +74,12 @@ if (UNIX)
     target_link_libraries(fulgor rt)
   endif()
 endif()
+
+# Standalone cache tests do not require building GGCAT or initializing submodules.
+option(FULGOR_BUILD_CACHE_TESTS "Build experimental threshold result cache tests" OFF)
+if (FULGOR_BUILD_CACHE_TESTS)
+  enable_testing()
+  add_executable(threshold_result_cache_test tests/threshold_result_cache.cpp)
+  target_include_directories(threshold_result_cache_test PRIVATE include)
+  add_test(NAME threshold_result_cache COMMAND threshold_result_cache_test)
+endif()

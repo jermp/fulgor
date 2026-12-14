@@ -39,6 +39,9 @@ void pseudoalign_worker(FulgorIndex const& index, QueryReader& query_reader, For
 
             switch (options.algo) {
                 case pseudoalignment_algorithm::FULL_INTERSECTION:
+                    if constexpr (!std::is_same_v<preprocessed_query_reader, QueryReader>) {
+                        index.fetch_color_set_ids(query.seq, query.cids);
+                    }
                     index.pseudoalign_full_intersection(query.cids, colors, tmp);
                     break;
                 case pseudoalignment_algorithm::THRESHOLD_UNION:
@@ -404,7 +407,7 @@ int pseudoalign(int argc, char** argv) {
                                                  options);
                     }
                 } else {
-                    fastq_query_reader query_reader(query_filename, num_threads, index);
+                    fastq_query_reader query_reader(query_filename, num_threads);
                     pseudoalign_orchestrator(index, query_reader, formatter, threshold, options);
                 }
             }

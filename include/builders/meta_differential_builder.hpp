@@ -62,23 +62,26 @@ struct index<ColorSets>::meta_differential_builder {
                      ++color_set_id) {
                     load += meta_partition.color_set(color_set_id).size();
                 }
-                const uint64_t load_per_thread = load / num_threads;
+                const uint64_t load_per_thread = std::max<uint64_t>(1, load / num_threads);
 
                 slice s = {0, 0};
                 uint64_t curr_load = 0;
                 uint64_t prev_cluster = permutation[0].first;
                 for (uint64_t i = 0; i < num_partition_color_sets; ++i) {
                     auto& [cluster_id, color_set_id] = permutation[i];
-                    if (cluster_id != prev_cluster && curr_load >= load_per_thread) {
+                    if (cluster_id != prev_cluster && curr_load >= load_per_thread &&
+                        thread_slices.size() + 1 < num_threads) {
                         s.end = i;
                         thread_slices.push_back(s);
                         s.begin = i;
                         curr_load = 0;
                     }
                     curr_load += meta_partition.color_set(color_set_id).size();
+                    prev_cluster = cluster_id;
                 }
                 s.end = num_partition_color_sets;
                 thread_slices.push_back(s);
+                assert(thread_slices.size() <= num_threads);
 
                 std::vector<differential::builder> thread_builders(thread_slices.size(),
                                                                    num_partition_colors);
@@ -89,8 +92,6 @@ struct index<ColorSets>::meta_differential_builder {
                                           num_partition_colors](uint64_t thread_id) {
                     auto& color_sets_builder = thread_builders[thread_id];
                     auto& [begin, end] = thread_slices[thread_id];
-                    color_sets_builder.reserve_num_bits(16 * essentials::GB * 8);
-
                     std::vector<uint64_t> group_endpoints;
                     uint64_t curr_group =
                         permutation[begin].first + 1;  // different from first group
@@ -224,36 +225,40 @@ struct index<ColorSets>::meta_differential_builder {
             }
 
             std::sort(endpoints.begin(), endpoints.end());
-            builder.init_meta_color_partition_sets(endpoints.size());
+            assert(endpoints.front() == 0);
+            endpoints.push_back(num_color_sets);
+            builder.init_meta_color_partition_sets(endpoints.size() - 1);
 
-            uint64_t partition_set_id = 0;
-            for (uint64_t permuted_id = 0; permuted_id < num_color_sets; permuted_id++) {
-                uint64_t color_set_id = permutation[permuted_id];
+            for (uint64_t partition_set_id = 0; partition_set_id < endpoints.size() - 1;
+                 ++partition_set_id) {
+                const uint64_t begin = endpoints[partition_set_id];
+                if (begin >= num_color_sets) break;  // empty input
+                const uint64_t end = endpoints[partition_set_id + 1];
 
-                if (permuted_id == endpoints[partition_set_id]) {
-                    auto it = meta_index.color_set(color_set_id);
-                    uint32_t size = it.meta_color_set_size();
-                    std::vector<uint32_t> partition_set(size);
-                    for (uint32_t i = 0; i < size; ++i, it.next_partition_id()) {
-                        partition_set[i] = it.partition_id();
+                auto partition_it = meta_index.color_set(permutation[begin]);
+                const uint32_t partition_set_size = partition_it.meta_color_set_size();
+                std::vector<uint32_t> partition_set(partition_set_size);
+                for (uint32_t i = 0; i != partition_set_size;
+                     ++i, partition_it.next_partition_id()) {
+                    partition_set[i] = partition_it.partition_id();
+                }
+                builder.process_meta_color_partition_set(partition_set);
+
+                for (uint64_t permuted_id = begin; permuted_id < end; ++permuted_id) {
+                    auto color_it = meta_index.color_set(permutation[permuted_id]);
+                    const uint64_t size = color_it.meta_color_set_size();
+                    std::vector<uint32_t> relative_colors;
+                    relative_colors.reserve(size);
+
+                    for (uint64_t i = 0; i != size; ++i, color_it.next_partition_id()) {
+                        color_it.update_partition();
+                        const uint64_t partition_id = color_it.partition_id();
+                        relative_colors.push_back(
+                            partial_permutations[partition_id][color_it.meta_color() -
+                                                               color_it.num_color_sets_before()]);
                     }
-                    builder.process_meta_color_partition_set(partition_set);
-                    partition_set_id++;
+                    builder.process_metacolor_set(relative_colors);
                 }
-
-                auto it = meta_index.color_set(color_set_id);
-                const uint64_t size = it.meta_color_set_size();
-                std::vector<uint32_t> relative_colors;
-                relative_colors.reserve(size);
-
-                for (uint64_t i = 0; i < size; i++, it.next_partition_id()) {
-                    it.update_partition();
-                    uint64_t partition_id = it.partition_id();
-                    relative_colors.push_back(
-                        partial_permutations[partition_id]
-                                            [it.meta_color() - it.num_color_sets_before()]);
-                }
-                builder.process_metacolor_set(relative_colors);
             }
 
             builder.build(idx.m_color_sets);

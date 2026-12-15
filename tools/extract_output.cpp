@@ -18,15 +18,13 @@ int uncompress_psa_output(int argc, char** argv) {
     //            false, true);
     parser.add("output_filename",
                "File where output will be written. You can specify \"/dev/stdout\" to write "
-               "output to stdout. In this case, it is also recommended to use the --verbose flag "
-               "to avoid printing status messages to stdout.",
+               "output to stdout.",
                "-o", true);
     parser.add("format",
                "Format of the output file: ascii or binary"
                " (default is ascii).",
                "--format", false);
     if (!parser.parse()) return 1;
-    util::print_cmd(argc, argv);
     auto output_filename = parser.get<std::string>("output_filename");
     auto output_format = parser.parsed("format") ? parser.get<std::string>("format") : "ascii";
 
@@ -95,9 +93,9 @@ int uncompress_psa_output(int argc, char** argv) {
                             prev_val = val;
                         }
                     } else if (cs_size < (3 * num_colors) / 4) {
-                        const uint32_t init_pos = sbv.position();
+                        const uint64_t init_pos = sbv.position();
                         for (uint32_t i = 0; i < cs_size; ++i) {
-                            result.push_back(sbv.next() - init_pos);
+                            result.push_back(static_cast<uint32_t>(sbv.next() - init_pos));
                         }
                         sbv.skip_to(init_pos + num_colors);
                     } else {

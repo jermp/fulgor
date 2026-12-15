@@ -153,12 +153,18 @@ struct psa_compressed_formatter {
         : m_file(output_filename)
         , m_num_colors(0)
         , m_sparse_set_threshold_size(0)
-        , m_very_dense_set_threshold_size(0) {}
+        , m_very_dense_set_threshold_size(0)
+        , m_last_word(0)
+        , m_total_bits(0) {}
 
     void set_num_colors(uint32_t num_colors) {
         assert(m_num_colors == 0);
         m_num_colors = num_colors;
-        m_file.write(reinterpret_cast<char*>(&m_num_colors), sizeof(uint64_t));
+        const uint64_t n = m_num_colors;
+        m_file.write(reinterpret_cast<const char*>(&n), sizeof(n));
+        const uint64_t zero = 0;
+        m_file.write(reinterpret_cast<const char*>(&zero), sizeof(uint64_t));
+        m_file.write(reinterpret_cast<const char*>(&zero), sizeof(uint64_t));
         m_sparse_set_threshold_size = 0.25 * m_num_colors;
         m_very_dense_set_threshold_size = 0.75 * m_num_colors;
     }
@@ -228,11 +234,32 @@ struct psa_compressed_formatter {
     }
 
     void flush(buffer_t& buffer, const uint32_t num_bytes) {
-        m_mut.lock();
-        const uint64_t num_bits = buffer.num_bits();
-        m_file.write(reinterpret_cast<const char*>(&num_bits), sizeof(uint64_t));
-        m_file.write(reinterpret_cast<const char*>(buffer.data().data()), num_bytes);
-        m_mut.unlock();
+        (void)num_bytes;
+        if (buffer.num_bits() == 0) { return; }
+
+        std::lock_guard lock(m_mut);
+        if (m_total_bits % 64 != 0) {
+            bits::bit_vector::builder tmp;
+            m_file.seekp(-8, std::ios_base::end);
+            tmp.append_bits(m_last_word, m_total_bits % 64);
+            tmp.append(buffer);
+
+            m_file.write(reinterpret_cast<const char*>(tmp.data().data()),
+                         tmp.data().size() * sizeof(uint64_t));
+            m_last_word = tmp.data().back();
+        } else {
+            m_file.write(reinterpret_cast<const char*>(buffer.data().data()),
+                         buffer.data().size() * sizeof(uint64_t));
+            m_last_word = buffer.data().back();
+        }
+        m_total_bits += buffer.num_bits();
+
+        const uint64_t num_words = (m_total_bits + 63) >> 6;
+        m_file.seekp(8);
+        m_file.write(reinterpret_cast<const char*>(&m_total_bits), sizeof(uint64_t));
+        m_file.write(reinterpret_cast<const char*>(&num_words), sizeof(uint64_t));
+        m_file.seekp(0, std::ios_base::end);
+
         buffer.clear();
     }
 
@@ -240,12 +267,12 @@ protected:
     std::ofstream m_file;
     std::mutex m_mut;
     uint32_t m_num_colors, m_sparse_set_threshold_size, m_very_dense_set_threshold_size;
+    uint64_t m_last_word, m_total_bits;
 };
 
-template <typename FulgorIndex>
 struct fastq_query_reader {
-    fastq_query_reader(std::string& query_filename, uint64_t num_threads, FulgorIndex& index)
-        : rparser({query_filename}, num_threads, num_threads - 1), index(index) {
+    fastq_query_reader(std::string& query_filename, uint64_t num_threads)
+        : rparser({query_filename}, num_threads, num_threads - 1) {
         rparser.start();
     }
 
@@ -275,7 +302,6 @@ struct fastq_query_reader {
         void value(query_t& query) {
             query.id = curr_read_id;
             query.cids.clear();
-            qb->index.fetch_color_set_ids(curr_record->seq, query.cids);
             query.seq = curr_record->seq;
         }
 
@@ -301,7 +327,6 @@ struct fastq_query_reader {
 
 private:
     fastx_parser::FastxParser<fastx_parser::ReadSeq> rparser;
-    FulgorIndex& index;
 };
 
 struct preprocessed_query_reader {

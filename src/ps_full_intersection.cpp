@@ -32,10 +32,10 @@ void next_geq_intersect(Iterator const& begin, Iterator const& end,             
 template <typename Iterator>
 void intersect(std::vector<Iterator>& iterators,       //
                std::vector<uint32_t>& colors,          //
-               std::vector<uint32_t>& complement_set)  //
+               std::vector<uint32_t>& complement_set,  //
+               uint32_t lower_bound = 0)               //
 {
-    assert(colors.empty());
-    assert(complement_set.empty());
+    complement_set.clear();
 
     if (iterators.empty()) return;
     std::sort(iterators.begin(), iterators.end(),
@@ -75,15 +75,15 @@ void intersect(std::vector<Iterator>& iterators,       //
 
         /* step 2: compute the intersection by scanning complement_set */
         candidate = 0;
-        for (uint32_t i : complement_set) {
+        for (const uint32_t i : complement_set) {
             while (candidate < i) {
-                colors.push_back(candidate);
+                colors.push_back(candidate + lower_bound);
                 candidate += 1;
             }
             candidate += 1;  // skip the candidate because it is equal to complement_set[i]
         }
         while (candidate < num_colors) {
-            colors.push_back(candidate);
+            colors.push_back(candidate + lower_bound);
             candidate += 1;
         }
 
@@ -102,10 +102,10 @@ void intersect(std::vector<Iterator>& iterators,       //
 
     /* traditional intersection code based on next_geq() and next() */
 
-    assert(iterators[0].encoding_type() != encoding_t::complement_delta_gaps);
+    assert(iterators[0].encoding_type() != complement_delta_gaps);
     uint32_t candidate = iterators[0].value();
     uint64_t i = 1;
-    uint64_t size = num_sparse;
+    const uint64_t size = num_sparse;
 
     while (candidate < num_colors) {
         for (; i != size; ++i) {
@@ -118,7 +118,7 @@ void intersect(std::vector<Iterator>& iterators,       //
             }
         }
         if (i == size) {
-            if (complement_union[candidate]) { colors.push_back(candidate); }
+            if (complement_union[candidate]) { colors.push_back(candidate + lower_bound); }
             iterators[0].next();
             candidate = iterators[0].value();
             i = 1;
@@ -275,6 +275,10 @@ void meta_intersect(std::vector<Iterator>& iterators, std::vector<uint32_t>& col
         }
     }
 
+    std::vector<uint32_t> tmp;
+    std::vector<typename Iterator::partition_type::iterator_type> partitions;
+    partitions.reserve(iterators.size());
+
     /* step 2: intersect partial colors in the same partitions only */
     for (auto& it : iterators) {
         it.init();
@@ -324,8 +328,15 @@ void meta_intersect(std::vector<Iterator>& iterators, std::vector<uint32_t>& col
                     iterators[0].partition_max_color() - diff_iterators[0].num_colors();
                 diff_intersect(diff_iterators, colors, lower_bound);
             } else {
-                const uint32_t num_colors = iterators[0].partition_max_color();
-                next_geq_intersect(iterators.begin(), end_it, colors, num_colors);
+                const uint32_t lower_bound = iterators[0].partition_min_color();
+
+                partitions.clear();
+                for (auto it = iterators.begin(); it != end_it; ++it) {
+                    partitions.push_back(it->curr_partition());
+                }
+                assert(partitions[0].num_colors() + lower_bound ==
+                       iterators[0].partition_max_color());
+                intersect(partitions, colors, tmp, lower_bound);
             }
         }
     }

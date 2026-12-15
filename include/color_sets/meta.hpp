@@ -1,5 +1,11 @@
 #pragma once
 
+#include <algorithm>
+#include <cstdint>
+#include <stdexcept>
+
+#include "external/sshash/external/pthash/external/bits/include/util.hpp"
+
 namespace fulgor {
 
 template <typename ColorSets>
@@ -24,8 +30,13 @@ struct meta {
             std::vector<uint32_t> const& partition_sizes,
             std::vector<uint32_t> const& num_color_sets_in_partitions)  //
         {
-            m_meta_color_sets_builder.resize(num_integers_in_metacolor_sets,
-                                             std::ceil(std::log2(num_color_sets)));
+            if (num_color_sets == 0) {
+                throw std::runtime_error("cannot build a meta index with no partial color sets");
+            }
+            const uint64_t max_value = std::max<uint64_t>(num_color_sets - 1,
+                                                          num_color_sets_in_partitions.size());
+            const uint64_t width = max_value == 0 ? 1 : bits::util::msbll(max_value) + 1;
+            m_meta_color_sets_builder.resize(num_integers_in_metacolor_sets, width);
             m_partition_endpoints.reserve(num_color_sets_in_partitions.size());
             assert(partition_sizes.front() == 0);
             m_partition_endpoints.push_back({partition_sizes[0], 0});
@@ -91,6 +102,8 @@ struct meta {
     };
 
     struct forward_iterator {
+        using partition_type = ColorSets;
+
         forward_iterator(meta<ColorSets> const* ptr, uint64_t begin)
             : m_ptr(ptr)
             , m_begin(begin)
@@ -158,6 +171,8 @@ struct meta {
         }
 
         uint32_t partial_set_size() const { return m_curr_partition_it.size(); }
+
+        typename ColorSets::iterator_type curr_partition() const { return m_curr_partition_it; }
 
         uint32_t meta_color() const { return m_curr_meta_color; }
 

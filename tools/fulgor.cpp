@@ -20,6 +20,7 @@
 #include "pseudoalign.cpp"
 #include "kmer_conservation.cpp"
 #include "kmer_matches.cpp"
+#include "extract_output.cpp"
 
 int help(char* arg0) {
     std::cout << "== Fulgor: a colored de Bruijn graph index"
@@ -45,6 +46,7 @@ int help(char* arg0) {
               << "  kmer-conservation  print color set info for each positive kmer in query\n"
               << "  kmer-matches       print positive kmers per query and number of kmer matches "
                  "per color\n"
+              << "  extract-output     convert pseudoalignment output to ascii or binary format\n"
               << std::endl;
 
     std::cout
@@ -82,6 +84,8 @@ int main(int argc, char** argv) {
         return kmer_conservation(argc - 1, argv + 1);
     } else if (tool == "kmer-matches") {
         return kmer_matches(argc - 1, argv + 1);
+    } else if (tool == "extract-output") {
+        return uncompress_psa_output(argc - 1, argv + 1);
     } else if (tool == "check") {
         return check(argc - 1, argv + 1);
     } else if (tool == "verify") {

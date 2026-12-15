@@ -103,6 +103,7 @@ Run `./fulgor help` to see a list of available tools.
 	  pseudoalign        perform pseudoalignment to an index
 	  kmer-conservation  print color set info for each positive kmer in query
 	  kmer-matches       print positive kmers per query and number of kmer matches per color
+	  extract-output     convert pseudoalignment output to ascii or binary format
 
 	Debug:
 	  check              perform an in-depth check to verify that an index was built correctly

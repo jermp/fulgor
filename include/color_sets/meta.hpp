@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <stdexcept>
 
+#include "external/sshash/external/pthash/external/bits/include/util.hpp"
+
 namespace fulgor {
 
 template <typename ColorSets>
@@ -33,9 +35,7 @@ struct meta {
             }
             const uint64_t max_value = std::max<uint64_t>(num_color_sets - 1,
                                                           num_color_sets_in_partitions.size());
-            uint64_t width = 0;
-            for (uint64_t value = max_value; value != 0; value >>= 1) ++width;
-            if (width == 0) width = 1;
+            const uint64_t width = max_value == 0 ? 1 : bits::util::msbll(max_value) + 1;
             m_meta_color_sets_builder.resize(num_integers_in_metacolor_sets, width);
             m_partition_endpoints.reserve(num_color_sets_in_partitions.size());
             assert(partition_sizes.front() == 0);

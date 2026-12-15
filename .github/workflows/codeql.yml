@@ -3,9 +3,7 @@ name: "CodeQL"
 on:
   push:
     branches:
-      - '**'
-    tags-ignore:
-      - 'v*'
+      - main
   pull_request:
     branches:
       - '**'

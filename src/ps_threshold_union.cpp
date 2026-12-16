@@ -320,21 +320,22 @@ void merge_metadiff(std::vector<Iterator>& iterators, std::vector<uint32_t>& col
 template <typename ColorSets>
 void index<ColorSets>::pseudoalign_threshold_union(std::string const& sequence,
                                                    std::vector<uint32_t>& colors,
-                                                   const double threshold) const {
+                                                   const double threshold,
+                                                   const bool include_unknown_kmers) const {
     if (sequence.length() < m_k2u.k()) return;
     colors.clear();
 
+    const uint64_t num_kmers = sequence.length() - m_k2u.k() + 1;
     std::vector<scored_id> unitig_ids;
-    uint64_t num_positive_kmers_in_sequence = 0;
+    uint64_t num_positive_kmers = 0;
     { /* stream through with multiplicities */
         sshash::streaming_query<kmer_type, true> query(&m_k2u);
         query.reset();
-        const uint64_t num_kmers = sequence.length() - m_k2u.k() + 1;
         for (uint64_t i = 0, prev_unitig_id = -1; i != num_kmers; ++i) {
             char const* kmer = sequence.data() + i;
             auto answer = query.lookup_advanced(kmer);
             if (answer.kmer_id != sshash::constants::invalid_uint64) {  // kmer is positive
-                num_positive_kmers_in_sequence += 1;
+                num_positive_kmers += 1;
                 if (answer.contig_id != prev_unitig_id) {
                     unitig_ids.push_back({answer.contig_id, 1});
                     prev_unitig_id = answer.contig_id;
@@ -346,8 +347,8 @@ void index<ColorSets>::pseudoalign_threshold_union(std::string const& sequence,
         }
     }
 
-    /* num_positive_kmers_in_sequence must be equal to the sum of the scores  */
-    assert(num_positive_kmers_in_sequence ==
+    /* num_positive_kmers must be equal to the sum of the scores  */
+    assert(num_positive_kmers ==
            std::accumulate(unitig_ids.begin(), unitig_ids.end(), uint64_t(0),
                            [](uint64_t curr_sum, auto const& u) { return curr_sum + u.score; }));
 
@@ -357,44 +358,47 @@ void index<ColorSets>::pseudoalign_threshold_union(std::string const& sequence,
     /* deduplicate unitig_ids */
     std::sort(unitig_ids.begin(), unitig_ids.end(),
               [](auto const& x, auto const& y) { return x.item < y.item; });
-    uint32_t prev_unitig_id = -1;
-    for (uint64_t i = 0; i != unitig_ids.size(); ++i) {
-        uint32_t unitig_id = unitig_ids[i].item;
+    uint64_t prev_unitig_id = -1;
+    for (auto& [unitig_id, score] : unitig_ids) {
         if (unitig_id != prev_unitig_id) {
-            uint32_t color_set_id = u2c(unitig_id);
-            color_set_ids.push_back({color_set_id, unitig_ids[i].score});
+            const uint64_t color_set_id = u2c(unitig_id);
+            color_set_ids.push_back({color_set_id, score});
             prev_unitig_id = unitig_id;
         } else {
             assert(!color_set_ids.empty());
-            color_set_ids.back().score += unitig_ids[i].score;
+            color_set_ids.back().score += score;
         }
     }
 
     /* deduplicate color_set_ids */
     std::sort(color_set_ids.begin(), color_set_ids.end(),
               [](auto const& x, auto const& y) { return x.item < y.item; });
-    uint32_t prev_color_set_id = -1;
-    for (uint64_t i = 0; i != color_set_ids.size(); ++i) {
-        uint64_t color_set_id = color_set_ids[i].item;
+    uint64_t prev_color_set_id = -1;
+    for (auto& [color_set_id, score] : color_set_ids) {
         if (color_set_id != prev_color_set_id) {
             auto fwd_it = m_color_sets.color_set(color_set_id);
-            iterators.push_back({fwd_it, color_set_ids[i].score});
+            iterators.push_back({fwd_it, score});
             prev_color_set_id = color_set_id;
         } else {
             assert(!iterators.empty());
-            iterators.back().score += color_set_ids[i].score;
+            iterators.back().score += score;
         }
     }
 
-    const uint64_t min_score = static_cast<double>(num_positive_kmers_in_sequence) * threshold;
+    uint64_t min_score;
+    if (include_unknown_kmers) {
+        min_score = static_cast<double>(num_kmers) * threshold;
+    } else {
+        min_score = static_cast<double>(num_positive_kmers) * threshold;
+    }
 
-    if constexpr (ColorSets::type == index_t::META) {
+    if constexpr (ColorSets::type == META) {
         merge_meta(iterators, colors, min_score);
-    } else if constexpr (ColorSets::type == index_t::DIFF) {
+    } else if constexpr (ColorSets::type == DIFF) {
         merge_diff(iterators, colors, min_score);
-    } else if constexpr (ColorSets::type == index_t::META_DIFF) {
+    } else if constexpr (ColorSets::type == META_DIFF) {
         merge_metadiff(iterators, colors, min_score);
-    } else if constexpr (ColorSets::type == index_t::HYBRID) {
+    } else if constexpr (ColorSets::type == HYBRID) {
         merge(iterators, colors, min_score);
     }
 

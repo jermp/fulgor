@@ -43,7 +43,8 @@ struct index {
                                        std::vector<uint32_t>& tmp) const;  //
     void pseudoalign_threshold_union(std::string const& sequence,          //
                                      std::vector<uint32_t>& results,       //
-                                     const double threshold) const;        //
+                                     double threshold,               //
+                                     bool include_unknown_kmers = false) const;  //
 
     void kmer_conservation(std::string const& sequence,                                           //
                            std::vector<kmer_conservation_triple>& kmer_conservation_info) const;  //

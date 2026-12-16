@@ -32,7 +32,8 @@ void pseudoalign_worker(FulgorIndex const& index, QueryReader& query_reader, For
                     index.pseudoalign_full_intersection(query.cids, colors, tmp);
                     break;
                 case pseudoalignment_algorithm::THRESHOLD_UNION:
-                    index.pseudoalign_threshold_union(query.seq, colors, threshold);
+                    index.pseudoalign_threshold_union(query.seq, colors, threshold,
+                                                      options.include_unknown_kmers);
                     break;
                 default:
                     break;
@@ -255,6 +256,12 @@ int pseudoalign(int argc, char** argv) {
                "Threshold for threshold_union algorithm. It must be a float in (0.0,1.0].", "-r",
                false);
     parser.add(
+        "include_unknown_kmers",
+        "For threshold-union, compute the required number of matching k-mers from all k-mers "
+        "in the query (|Q| - k + 1), including k-mers absent from the index. "
+        "Requires --threshold. Default is positive k-mers only.",
+        "--include-unknown-kmers", false, true);
+    parser.add(
         "deduplicate",
         "Removes duplicate queries before pseudoalignment (default is false)."
         " Only works on Full-Intersection. Creates a temporary file in the executable's directory.",
@@ -288,6 +295,12 @@ int pseudoalign(int argc, char** argv) {
             std::cerr << "threshold must be a float in (0.0,1.0]" << std::endl;
             return 1;
         }
+    }
+
+    bool include_unknown_kmers = parser.get<bool>("include_unknown_kmers");
+    if (include_unknown_kmers && threshold == constants::invalid_threshold) {
+        std::cerr << "--include-unknown-kmers requires --threshold" << std::endl;
+        return 1;
     }
 
     auto ps_alg = pseudoalignment_algorithm::FULL_INTERSECTION;
@@ -333,14 +346,14 @@ int pseudoalign(int argc, char** argv) {
     }
 
     std::string tmp_filename = "queries.tmp";
-    ps_options options(ps_alg, verbose, num_threads);
+    ps_options options(ps_alg, verbose, num_threads, include_unknown_kmers);
 
     if (verbose) {
         std::cout << "\n---------------------------------" << std::endl;
         std::cout << "[Index]     " << index_filename << std::endl;
         std::cout << "[Queries]   " << query_filename << std::endl;
         std::cout << "[Output]    " << output_filename << std::endl;
-        std::cout << "[Algorithm] " << to_string(ps_alg, threshold)
+        std::cout << "[Algorithm] " << to_string(ps_alg, threshold, include_unknown_kmers)
                   << (deduplicate ? "(dedup.)" : "") << std::endl;
         std::cout << "---------------------------------\n" << std::endl;
     }

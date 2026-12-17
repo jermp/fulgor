@@ -11,14 +11,16 @@ namespace fulgor {
 
 enum class pseudoalignment_algorithm : uint8_t { FULL_INTERSECTION, THRESHOLD_UNION };
 
-std::string to_string(const pseudoalignment_algorithm algo, const double threshold) {
+std::string to_string(const pseudoalignment_algorithm algo, const double threshold,
+                      const bool include_all_kmers = false) {
     std::string o;
     switch (algo) {
         case pseudoalignment_algorithm::FULL_INTERSECTION:
             o = "full-intersection";
             break;
         case pseudoalignment_algorithm::THRESHOLD_UNION:
-            o = "threshold-union (threshold = " + std::to_string(threshold) + ")";
+            o = "threshold-union (threshold = " + std::to_string(threshold) +
+                (include_all_kmers ? ", denominator = all query k-mers)" : ")");
             break;
     }
     return o;
@@ -463,12 +465,16 @@ private:
 
 struct ps_options : query_options {
     explicit ps_options(const pseudoalignment_algorithm algo, const bool verbose,
-                        const uint64_t num_threads)
-        : query_options(verbose, num_threads), algo(algo), num_mapped_reads(0) {}
+                        const uint64_t num_threads, const bool include_all_kmers = false)
+        : query_options(verbose, num_threads)
+        , algo(algo)
+        , include_all_kmers(include_all_kmers)
+        , num_mapped_reads(0) {}
 
     void increment_mapped_reads(const int val = 1) { num_mapped_reads += val; }
 
     const pseudoalignment_algorithm algo;
+    const bool include_all_kmers;
     std::atomic<uint64_t> num_mapped_reads;
 };
 

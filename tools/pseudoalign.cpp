@@ -1,7 +1,9 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <string>
 #include <variant>
+#include <vector>
 
 #include "src/ps_full_intersection.cpp"
 #include "src/ps_threshold_union.cpp"
@@ -32,7 +34,8 @@ void pseudoalign_worker(FulgorIndex const& index, QueryReader& query_reader, For
                     index.pseudoalign_full_intersection(query.cids, colors, tmp);
                     break;
                 case pseudoalignment_algorithm::THRESHOLD_UNION:
-                    index.pseudoalign_threshold_union(query.seq, colors, threshold);
+                    index.pseudoalign_threshold_union(query.seq, colors, threshold,
+                                                      options.include_all_kmers);
                     break;
                 default:
                     break;
@@ -238,7 +241,15 @@ bool fetch_and_deduplicate_sets(const std::string& query_filename, Formatter& ou
 }
 
 int pseudoalign(int argc, char** argv) {
-    cmd_line_parser::parser parser(argc, argv);
+    std::vector<std::string> args_storage(argv, argv + argc);
+    for (auto& arg : args_storage) {
+        if (arg == "--threshold") arg = "-r";
+    }
+    std::vector<char*> args;
+    args.reserve(args_storage.size());
+    for (auto& arg : args_storage) args.push_back(arg.data());
+
+    cmd_line_parser::parser parser(argc, args.data());
 
     parser.add("index_filename", "The Fulgor index filename.", "-i", true);
     parser.add("query_filename", "Query filename in FASTA/FASTQ format (optionally gzipped).", "-q",
@@ -252,8 +263,15 @@ int pseudoalign(int argc, char** argv) {
     parser.add("verbose", "Verbose output during query (default is false).", "--verbose", false,
                true);
     parser.add("threshold",
-               "Threshold for threshold_union algorithm. It must be a float in (0.0,1.0].", "-r",
-               false);
+               "Threshold for threshold_union algorithm (-r or --threshold). It must be a float "
+               "in (0.0,1.0].",
+               "-r", false);
+    parser.add(
+        "include_all_kmers",
+        "For threshold-union, compute the required number of matching k-mers from all k-mers "
+        "in the query (|Q| - k + 1), including k-mers absent from the index. "
+        "Requires -r/--threshold. Default is positive k-mers only.",
+        "--include-all-kmers", false, true);
     parser.add(
         "deduplicate",
         "Removes duplicate queries before pseudoalignment (default is false)."
@@ -288,6 +306,12 @@ int pseudoalign(int argc, char** argv) {
             std::cerr << "threshold must be a float in (0.0,1.0]" << std::endl;
             return 1;
         }
+    }
+
+    bool include_all_kmers = parser.get<bool>("include_all_kmers");
+    if (include_all_kmers && threshold == constants::invalid_threshold) {
+        std::cerr << "--include-all-kmers requires -r/--threshold" << std::endl;
+        return 1;
     }
 
     auto ps_alg = pseudoalignment_algorithm::FULL_INTERSECTION;
@@ -333,14 +357,14 @@ int pseudoalign(int argc, char** argv) {
     }
 
     std::string tmp_filename = "queries.tmp";
-    ps_options options(ps_alg, verbose, num_threads);
+    ps_options options(ps_alg, verbose, num_threads, include_all_kmers);
 
     if (verbose) {
         std::cout << "\n---------------------------------" << std::endl;
         std::cout << "[Index]     " << index_filename << std::endl;
         std::cout << "[Queries]   " << query_filename << std::endl;
         std::cout << "[Output]    " << output_filename << std::endl;
-        std::cout << "[Algorithm] " << to_string(ps_alg, threshold)
+        std::cout << "[Algorithm] " << to_string(ps_alg, threshold, include_all_kmers)
                   << (deduplicate ? "(dedup.)" : "") << std::endl;
         std::cout << "---------------------------------\n" << std::endl;
     }

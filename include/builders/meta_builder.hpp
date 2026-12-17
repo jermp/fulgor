@@ -5,10 +5,13 @@
 #include "external/kmeans/include/kmeans.hpp"
 #include "include/index.hpp"
 #include "include/build_util.hpp"
+#include "include/profiling.hpp"
 #include <span>
 
 #include <shared_mutex>
 #include <utility>
+#include <string>
+#include <vector>
 
 namespace fulgor {
 
@@ -26,7 +29,7 @@ struct permuter {
 
         {
             util::timed_phase timer_(" step 2.1. build sketches");
-            constexpr uint64_t p = 10;  // use 2^p bytes per HLL sketch
+            constexpr uint64_t p = 7;  // use 2^p bytes per HLL sketch
             build_reference_sketches(
                 num_colors, p, m_build_config.num_threads,
                 m_build_config.tmp_filename(m_build_config.output_filename.filename()),
@@ -95,6 +98,37 @@ struct permuter {
                 uint32_t cluster_id = clustering_data.clusters[i];
                 m_permutation[i] = counts[cluster_id];
                 counts[cluster_id] += 1;
+            }
+
+            {
+                uint64_t min_p = UINT64_MAX, max_p = 0, sum_p = 0;
+                std::vector<uint64_t> hist(8, 0);
+                for (uint64_t pid = 0; pid != m_num_partitions; ++pid) {
+                    uint64_t sz = m_partition_starts[pid + 1] - m_partition_starts[pid];
+                    if (sz < min_p) min_p = sz;
+                    if (sz > max_p) max_p = sz;
+                    sum_p += sz;
+                    uint64_t b = 0;
+                    if (sz == 1) b = 0;
+                    else if (sz == 2) b = 1;
+                    else if (sz <= 5) b = 2;
+                    else if (sz <= 10) b = 3;
+                    else if (sz <= 50) b = 4;
+                    else if (sz <= 100) b = 5;
+                    else if (sz <= 500) b = 6;
+                    else b = 7;
+                    hist[b] += 1;
+                }
+                if (m_num_partitions == 0) min_p = 0;
+                double avg_p = m_num_partitions == 0 ? 0.0 : double(sum_p) / m_num_partitions;
+                std::string fields;
+                fields += "\"num_colors\":" + std::to_string(num_colors);
+                fields += ",\"num_partitions\":" + std::to_string(m_num_partitions);
+                fields += ",\"min_partition_size\":" + std::to_string(min_p);
+                fields += ",\"max_partition_size\":" + std::to_string(max_p);
+                fields += ",\"avg_partition_size\":" + std::to_string(avg_p);
+                fields += ",\"partition_size_hist\":" + profiling::array_json(hist);
+                profiling::emit("meta_cluster", fields);
             }
         }
     }

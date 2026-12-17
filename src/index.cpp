@@ -1,4 +1,5 @@
 #include "include/index.hpp"
+#include "include/profiling.hpp"
 
 namespace fulgor {
 
@@ -63,6 +64,24 @@ void index<ColorSets>::print_stats() const {
     std::cout << "Number of kmers in dBG: " << k2u.num_kmers() << " ("
               << static_cast<double>(k2u.num_bits()) / k2u.num_kmers() << " bits/kmer)\n";
     std::cout << "Number of unitigs in dBG: " << k2u.num_strings() << std::endl;
+
+    {
+        std::string fields;
+        fields += "\"num_colors\":" + std::to_string(num_colors());
+        fields += ",\"num_color_sets\":" + std::to_string(num_color_sets);
+        fields += ",\"num_unitigs\":" + std::to_string(num_unitigs());
+        fields += ",\"num_kmers\":" + std::to_string(num_kmers());
+        fields += ",\"k\":" + std::to_string(k());
+        fields += ",\"m\":" + std::to_string(k2u.m());
+        fields += ",\"total_bits\":" + std::to_string(total_bits);
+        fields += ",\"dbg_bits\":" + std::to_string(k2u.num_bits());
+        fields += ",\"color_set_bits\":" + std::to_string(color_sets.num_bits());
+        fields += ",\"u2c_bits\":" + std::to_string(u2c_bytes * 8);
+        fields += ",\"filenames_bits\":" + std::to_string(filenames.num_bits());
+        fields += ",\"other_bits\":" + std::to_string(other_bytes * 8);
+        fields += ",\"color_set_ints\":" + std::to_string(num_ints_in_color_sets);
+        profiling::emit("index_summary", fields);
+    }
 
     color_sets.print_stats();
 }

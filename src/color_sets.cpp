@@ -2,6 +2,7 @@
 #include "include/color_sets/differential.hpp"
 #include "include/color_sets/meta.hpp"
 #include "include/color_sets/meta_differential.hpp"
+#include "include/profiling.hpp"
 
 namespace fulgor {
 
@@ -265,6 +266,17 @@ void meta_differential::print_stats() const  //
     std::cout << "  other: " << essentials::vec_bytes(m_partition_endpoints) << " bytes ("
               << ((essentials::vec_bytes(m_partition_endpoints) * 8) * 100.0) / num_bits()
               << "%)\n";
+
+    std::string fields;
+    fields += "\"num_colors\":" + std::to_string(num_colors());
+    fields += ",\"num_partitions\":" + std::to_string(num_partitions());
+    fields += ",\"num_partition_sets\":" + std::to_string(num_partition_sets());
+    fields += ",\"num_color_sets\":" + std::to_string(num_color_sets());
+    fields += ",\"partial_color_bits\":" + std::to_string(num_bits_partial_color_sets);
+    fields += ",\"meta_color_bits\":" + std::to_string(num_bits_meta_color_sets);
+    fields += ",\"other_bits\":" + std::to_string(essentials::vec_bytes(m_partition_endpoints) * 8);
+    fields += ",\"total_bits\":" + std::to_string(num_bits());
+    profiling::emit("meta_differential_summary", fields);
 }
 
 }  // namespace fulgor

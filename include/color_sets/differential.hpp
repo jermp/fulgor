@@ -1,5 +1,10 @@
 #pragma once
 
+#include <array>
+#include <string>
+
+#include "include/profiling.hpp"
+
 namespace fulgor {
 
 struct differential {
@@ -13,6 +18,8 @@ struct differential {
             , m_num_colors(num_colors)
             , m_build_config(std::move(build_config)) {}
 
+        void set_profile_index(int64_t index) { m_profile_index = index; }
+
         void init_color_sets_builder(uint64_t num_colors) {
             m_num_colors = num_colors;
             m_num_total_integers = 0;
@@ -22,6 +29,7 @@ struct differential {
         void reserve_num_bits(uint64_t num_bits) { m_bvb.reserve(num_bits); }
 
         void process_partition(std::vector<uint32_t> const& representative) {
+            uint64_t profile_start = m_bvb.num_bits();
             m_representative_offsets.push_back(m_bvb.num_bits());
             m_curr_representative = representative;
             if (m_clusters.num_bits() > 0) m_clusters.set(m_clusters.num_bits() - 1);
@@ -32,6 +40,7 @@ struct differential {
             m_num_total_integers += size + 1;  // size plus size number
             m_num_sets += 1;
 
+            uint64_t profile_after_size = m_bvb.num_bits();
             if (size > 0) {
                 uint32_t prev_val = representative[0];
                 bits::util::write_delta(m_bvb, prev_val);
@@ -42,10 +51,15 @@ struct differential {
                     prev_val = val;
                 }
             }
+            m_profile_rep_streams += 1;
+            m_profile_rep_ints += size;
+            m_profile_rep_meta_bits += profile_after_size - profile_start;
+            m_profile_rep_value_bits += m_bvb.num_bits() - profile_after_size;
         }
 
         template <typename Iterator>
         void process_color_set(Iterator& it) {
+            uint64_t profile_start = m_bvb.num_bits();
             m_color_set_offsets.push_back(m_bvb.num_bits());
             uint64_t it_size = it.size();
             uint64_t rp_size = m_curr_representative.size();
@@ -88,6 +102,7 @@ struct differential {
 
             m_num_sets += 1;
 
+            uint64_t profile_after_meta = m_bvb.num_bits();
             if (size > 0) {
                 uint32_t prev_val = diff_set[0];
                 bits::util::write_delta(m_bvb, prev_val);
@@ -98,6 +113,22 @@ struct differential {
                     prev_val = val;
                 }
             }
+            m_profile_diff_sets += 1;
+            if (size > 0) m_profile_diff_nonempty += 1;
+            m_profile_diff_ints += size;
+            m_profile_diff_meta_bits += profile_after_meta - profile_start;
+            m_profile_diff_value_bits += m_bvb.num_bits() - profile_after_meta;
+            uint64_t hist_bucket = 0;
+            if (size == 0) hist_bucket = 0;
+            else if (size <= 2) hist_bucket = 1;
+            else if (size <= 5) hist_bucket = 2;
+            else if (size <= 10) hist_bucket = 3;
+            else if (size <= 20) hist_bucket = 4;
+            else if (size <= 50) hist_bucket = 5;
+            else if (size <= 100) hist_bucket = 6;
+            else if (size <= 500) hist_bucket = 7;
+            else hist_bucket = 8;
+            m_profile_diff_size_hist[hist_bucket] += 1;
         }
 
         void append(builder const& db) {
@@ -107,6 +138,18 @@ struct differential {
             m_bvb.append(db.m_bvb);
             m_num_total_integers += db.m_num_total_integers;
             m_num_sets += db.m_num_sets;
+            m_profile_rep_streams += db.m_profile_rep_streams;
+            m_profile_rep_ints += db.m_profile_rep_ints;
+            m_profile_rep_meta_bits += db.m_profile_rep_meta_bits;
+            m_profile_rep_value_bits += db.m_profile_rep_value_bits;
+            m_profile_diff_sets += db.m_profile_diff_sets;
+            m_profile_diff_nonempty += db.m_profile_diff_nonempty;
+            m_profile_diff_ints += db.m_profile_diff_ints;
+            m_profile_diff_meta_bits += db.m_profile_diff_meta_bits;
+            m_profile_diff_value_bits += db.m_profile_diff_value_bits;
+            for (size_t i = 0; i != m_profile_diff_size_hist.size(); ++i) {
+                m_profile_diff_size_hist[i] += db.m_profile_diff_size_hist[i];
+            }
             m_clusters.set(m_clusters.num_bits() - 1);
             m_clusters.append(db.m_clusters);
 
@@ -158,6 +201,33 @@ struct differential {
                       << " bits/int\n";
             std::cout << "  color sets: "
                       << (8.0 * d.m_color_sets.num_bytes()) / m_num_total_integers << " bits/int\n";
+
+            std::vector<uint64_t> diff_hist(std::begin(m_profile_diff_size_hist),
+                                            std::end(m_profile_diff_size_hist));
+            std::string fields;
+            fields += "\"partition\":" + std::to_string(m_profile_index);
+            fields += ",\"num_colors\":" + std::to_string(m_num_colors);
+            fields += ",\"num_color_sets\":" + std::to_string(m_color_set_offsets.size());
+            fields += ",\"num_clusters\":" + std::to_string(m_representative_offsets.size());
+            fields += ",\"rep_streams\":" + std::to_string(m_profile_rep_streams);
+            fields += ",\"rep_ints\":" + std::to_string(m_profile_rep_ints);
+            fields += ",\"rep_meta_bits\":" + std::to_string(m_profile_rep_meta_bits);
+            fields += ",\"rep_value_bits\":" + std::to_string(m_profile_rep_value_bits);
+            fields += ",\"diff_sets\":" + std::to_string(m_profile_diff_sets);
+            fields += ",\"diff_nonempty\":" + std::to_string(m_profile_diff_nonempty);
+            fields += ",\"diff_ints\":" + std::to_string(m_profile_diff_ints);
+            fields += ",\"diff_meta_bits\":" + std::to_string(m_profile_diff_meta_bits);
+            fields += ",\"diff_value_bits\":" + std::to_string(m_profile_diff_value_bits);
+            fields += ",\"diff_size_hist\":" + profiling::array_json(diff_hist);
+            fields += ",\"color_sets_bytes\":" + std::to_string(d.m_color_sets.num_bytes());
+            fields += ",\"rep_offsets_bytes\":" +
+                      std::to_string(d.m_representative_offsets.num_bytes());
+            fields += ",\"diff_offsets_bytes\":" +
+                      std::to_string(d.m_color_set_offsets.num_bytes());
+            fields += ",\"clusters_bytes\":" + std::to_string(d.m_clusters.num_bytes());
+            fields += ",\"clusters_rank_bytes\":" +
+                      std::to_string(d.m_clusters_rank1_index.num_bytes());
+            profiling::emit("differential_encoding", fields);
         }
 
     private:
@@ -168,6 +238,13 @@ struct differential {
         std::vector<uint64_t> m_representative_offsets, m_color_set_offsets;
 
         std::vector<uint32_t> m_curr_representative;
+        int64_t m_profile_index = -1;
+        uint64_t m_profile_rep_streams = 0, m_profile_rep_ints = 0;
+        uint64_t m_profile_rep_meta_bits = 0, m_profile_rep_value_bits = 0;
+        uint64_t m_profile_diff_sets = 0, m_profile_diff_nonempty = 0;
+        uint64_t m_profile_diff_ints = 0;
+        uint64_t m_profile_diff_meta_bits = 0, m_profile_diff_value_bits = 0;
+        std::array<uint64_t, 9> m_profile_diff_size_hist = {};
 
         build_configuration m_build_config;
     };

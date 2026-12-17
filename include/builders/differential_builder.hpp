@@ -1,12 +1,23 @@
 #pragma once
 
 #include "include/index.hpp"
+#include "include/profiling.hpp"
+#include <algorithm>
+#include <string>
 
 namespace fulgor {
 
 struct differential_permuter {
     differential_permuter(build_configuration const& build_config)
-        : m_build_config(build_config), m_num_partitions(0) {}
+        : m_build_config(build_config)
+        , m_num_partitions(0)
+        , m_profile_context("differential")
+        , m_profile_partition(-1) {}
+
+    void set_profile_context(std::string const& context, int64_t partition = -1) {
+        m_profile_context = context;
+        m_profile_partition = partition;
+    }
 
     template <typename Index>
     void permute(Index const& index) {
@@ -17,7 +28,7 @@ struct differential_permuter {
         {
             essentials::logger("step 2. build sketches");
 
-            constexpr uint64_t p = 10;
+            constexpr uint64_t p = 7;
             for (uint64_t slice_id = 0; slice_id != num_slices; slice_id++) {
                 timer.start();
                 build_colors_sketches_sliced(
@@ -117,6 +128,56 @@ struct differential_permuter {
                 m_permutation[i] = {cluster_id, color_sets_ids[i]};
             }
 
+            {
+                std::vector<uint64_t> density_counts(11, 0), density_ints(11, 0);
+                uint64_t total_input_ints = 0;
+                for (uint64_t id = 0; id != num_color_sets; ++id) {
+                    uint64_t sz = index.color_set(id).size();
+                    total_input_ints += sz;
+                    uint64_t bucket =
+                        m_num_colors == 0 ? 0 : std::min<uint64_t>(10, (sz * 10) / m_num_colors);
+                    density_counts[bucket] += 1;
+                    density_ints[bucket] += sz;
+                }
+                uint64_t min_c = UINT64_MAX, max_c = 0, singleton_clusters = 0;
+                uint64_t sum_c = 0;
+                std::vector<uint64_t> cluster_hist(8, 0);
+                for (uint64_t cid = 0; cid != m_num_partitions; ++cid) {
+                    uint64_t sz = m_partition_size[cid + 1] - m_partition_size[cid];
+                    if (sz < min_c) min_c = sz;
+                    if (sz > max_c) max_c = sz;
+                    sum_c += sz;
+                    if (sz == 1) singleton_clusters += 1;
+                    uint64_t b = 0;
+                    if (sz == 1) b = 0;
+                    else if (sz == 2) b = 1;
+                    else if (sz <= 5) b = 2;
+                    else if (sz <= 10) b = 3;
+                    else if (sz <= 50) b = 4;
+                    else if (sz <= 100) b = 5;
+                    else if (sz <= 500) b = 6;
+                    else b = 7;
+                    cluster_hist[b] += 1;
+                }
+                if (m_num_partitions == 0) min_c = 0;
+                double avg_c = m_num_partitions == 0 ? 0.0 : double(sum_c) / m_num_partitions;
+                std::string fields;
+                fields += "\"context\":\"" + m_profile_context + "\"";
+                fields += ",\"partition\":" + std::to_string(m_profile_partition);
+                fields += ",\"num_colors\":" + std::to_string(m_num_colors);
+                fields += ",\"num_color_sets\":" + std::to_string(num_color_sets);
+                fields += ",\"num_clusters\":" + std::to_string(m_num_partitions);
+                fields += ",\"min_cluster_size\":" + std::to_string(min_c);
+                fields += ",\"max_cluster_size\":" + std::to_string(max_c);
+                fields += ",\"avg_cluster_size\":" + std::to_string(avg_c);
+                fields += ",\"singleton_clusters\":" + std::to_string(singleton_clusters);
+                fields += ",\"cluster_size_hist\":" + profiling::array_json(cluster_hist);
+                fields += ",\"total_input_ints\":" + std::to_string(total_input_ints);
+                fields += ",\"density_counts\":" + profiling::array_json(density_counts);
+                fields += ",\"density_ints\":" + profiling::array_json(density_ints);
+                profiling::emit("differential_cluster", fields);
+            }
+
             timer.stop();
             std::cout << "  ** OTHER operations took " << timer.elapsed() << " seconds / "
                       << timer.elapsed() / 60 << " minutes" << std::endl;
@@ -130,6 +191,8 @@ struct differential_permuter {
 private:
     build_configuration m_build_config;
     uint64_t m_num_partitions, m_num_colors;
+    std::string m_profile_context;
+    int64_t m_profile_partition;
     std::vector<std::pair<uint32_t, uint32_t>> m_permutation;
     std::vector<uint32_t> m_partition_size;
 
@@ -218,6 +281,7 @@ struct index<ColorSets>::differential_builder {
         essentials::timer<std::chrono::high_resolution_clock, std::chrono::seconds> timer;
 
         differential_permuter p(m_build_config);
+        p.set_profile_context("diff", -1);
         p.permute(index);
         std::swap(permutation, p.permutation());
         const uint64_t num_partitions = p.num_partitions();
@@ -295,7 +359,7 @@ struct index<ColorSets>::differential_builder {
                     }
                     uint64_t g_size = g_end - g_begin;
                     for (uint64_t color = 0; color < num_colors; ++color) {
-                        if (distribution[color] >= ceil(1. * g_size / 2.))
+                        if (2ULL * distribution[color] > g_size + 1)
                             representative.push_back(color);
                     }
                     color_sets_builder.process_partition(representative);
@@ -319,6 +383,7 @@ struct index<ColorSets>::differential_builder {
             for (uint64_t thread_id = 1; thread_id < thread_builders.size(); thread_id++) {
                 thread_builders[0].append(thread_builders[thread_id]);
             }
+            thread_builders[0].set_profile_index(-1);
             thread_builders[0].build(idx.m_color_sets);
 
             timer.stop();

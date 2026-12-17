@@ -48,6 +48,7 @@ struct index<ColorSets>::meta_differential_builder {
                 const uint64_t num_partition_colors = meta_partition.num_colors();
 
                 differential_permuter dp(m_build_config);
+                dp.set_profile_context("meta_diff", meta_partition_id);
                 dp.permute(meta_partition);
                 auto const& permutation = dp.permutation();
                 partial_permutations[meta_partition_id].resize(num_partition_color_sets);
@@ -126,7 +127,7 @@ struct index<ColorSets>::meta_differential_builder {
                         }
                         uint64_t g_size = g_end - g_begin;
                         for (uint64_t color = 0; color < num_partition_colors; ++color) {
-                            if (distribution[color] >= ceil(1. * g_size / 2.))
+                            if (2ULL * distribution[color] > g_size + 1)
                                 representative.push_back(color);
                         }
                         color_sets_builder.process_partition(representative);
@@ -156,6 +157,7 @@ struct index<ColorSets>::meta_differential_builder {
                     thread_builders[0].append(thread_builders[thread_id]);
                 }
                 differential d;
+                thread_builders[0].set_profile_index(meta_partition_id);
                 thread_builders[0].build(d);
                 builder.process_partition(d);
 

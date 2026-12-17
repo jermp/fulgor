@@ -232,11 +232,11 @@ are consistent with the ones returned by the `print-filenames` tool.
 
 #### Threshold-union normalization
 
-When using threshold-union (`-r/--threshold`), by default the threshold is normalized by the number of positive k-mers in the query (those present in the index), i.e., `s = |K(Q)|`. Use `--include-unknown-kmers` to normalize by the total number of k-mer windows in the query, `s = |Q| - k + 1`, including k-mers absent from the index. Because this denominator is length-based, windows containing ambiguous or invalid characters also count toward `s`.
+When using threshold-union (`-r/--threshold`), by default the threshold is normalized by the number of positive k-mers in the query (those present in the index), i.e., `s = |K(Q)|`. Use `--include-all-kmers` to normalize by the total number of k-mer windows in the query, `s = |Q| - k + 1`, including k-mers absent from the index. Because this denominator is length-based, windows containing ambiguous or invalid characters also count toward `s`.
 
 For example:
 
-	./fulgor pseudoalign -i index.fur -q reads.fastq -o out.psa -r 0.8 --include-unknown-kmers
+	./fulgor pseudoalign -i index.fur -q reads.fastq -o out.psa -r 0.8 --include-all-kmers
 
 
 Kmer conservation output format

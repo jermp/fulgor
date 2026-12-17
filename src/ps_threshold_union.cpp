@@ -321,7 +321,7 @@ template <typename ColorSets>
 void index<ColorSets>::pseudoalign_threshold_union(std::string const& sequence,
                                                    std::vector<uint32_t>& colors,
                                                    const double threshold,
-                                                   const bool include_unknown_kmers) const {
+                                                   const bool include_all_kmers) const {
     if (sequence.length() < m_k2u.k()) return;
     colors.clear();
 
@@ -386,7 +386,7 @@ void index<ColorSets>::pseudoalign_threshold_union(std::string const& sequence,
     }
 
     uint64_t min_score;
-    if (include_unknown_kmers) {
+    if (include_all_kmers) {
         min_score = static_cast<double>(num_kmers) * threshold;
     } else {
         min_score = static_cast<double>(num_positive_kmers) * threshold;

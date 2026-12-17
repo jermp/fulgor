@@ -35,7 +35,7 @@ void pseudoalign_worker(FulgorIndex const& index, QueryReader& query_reader, For
                     break;
                 case pseudoalignment_algorithm::THRESHOLD_UNION:
                     index.pseudoalign_threshold_union(query.seq, colors, threshold,
-                                                      options.include_unknown_kmers);
+                                                      options.include_all_kmers);
                     break;
                 default:
                     break;
@@ -267,11 +267,11 @@ int pseudoalign(int argc, char** argv) {
                "in (0.0,1.0].",
                "-r", false);
     parser.add(
-        "include_unknown_kmers",
+        "include_all_kmers",
         "For threshold-union, compute the required number of matching k-mers from all k-mers "
         "in the query (|Q| - k + 1), including k-mers absent from the index. "
         "Requires -r/--threshold. Default is positive k-mers only.",
-        "--include-unknown-kmers", false, true);
+        "--include-all-kmers", false, true);
     parser.add(
         "deduplicate",
         "Removes duplicate queries before pseudoalignment (default is false)."
@@ -308,9 +308,9 @@ int pseudoalign(int argc, char** argv) {
         }
     }
 
-    bool include_unknown_kmers = parser.get<bool>("include_unknown_kmers");
-    if (include_unknown_kmers && threshold == constants::invalid_threshold) {
-        std::cerr << "--include-unknown-kmers requires -r/--threshold" << std::endl;
+    bool include_all_kmers = parser.get<bool>("include_all_kmers");
+    if (include_all_kmers && threshold == constants::invalid_threshold) {
+        std::cerr << "--include-all-kmers requires -r/--threshold" << std::endl;
         return 1;
     }
 
@@ -357,14 +357,14 @@ int pseudoalign(int argc, char** argv) {
     }
 
     std::string tmp_filename = "queries.tmp";
-    ps_options options(ps_alg, verbose, num_threads, include_unknown_kmers);
+    ps_options options(ps_alg, verbose, num_threads, include_all_kmers);
 
     if (verbose) {
         std::cout << "\n---------------------------------" << std::endl;
         std::cout << "[Index]     " << index_filename << std::endl;
         std::cout << "[Queries]   " << query_filename << std::endl;
         std::cout << "[Output]    " << output_filename << std::endl;
-        std::cout << "[Algorithm] " << to_string(ps_alg, threshold, include_unknown_kmers)
+        std::cout << "[Algorithm] " << to_string(ps_alg, threshold, include_all_kmers)
                   << (deduplicate ? "(dedup.)" : "") << std::endl;
         std::cout << "---------------------------------\n" << std::endl;
     }

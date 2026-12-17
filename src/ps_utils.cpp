@@ -12,7 +12,7 @@ namespace fulgor {
 enum class pseudoalignment_algorithm : uint8_t { FULL_INTERSECTION, THRESHOLD_UNION };
 
 std::string to_string(const pseudoalignment_algorithm algo, const double threshold,
-                      const bool include_unknown_kmers = false) {
+                      const bool include_all_kmers = false) {
     std::string o;
     switch (algo) {
         case pseudoalignment_algorithm::FULL_INTERSECTION:
@@ -20,7 +20,7 @@ std::string to_string(const pseudoalignment_algorithm algo, const double thresho
             break;
         case pseudoalignment_algorithm::THRESHOLD_UNION:
             o = "threshold-union (threshold = " + std::to_string(threshold) +
-                (include_unknown_kmers ? ", denominator = all query k-mers)" : ")");
+                (include_all_kmers ? ", denominator = all query k-mers)" : ")");
             break;
     }
     return o;
@@ -465,16 +465,16 @@ private:
 
 struct ps_options : query_options {
     explicit ps_options(const pseudoalignment_algorithm algo, const bool verbose,
-                        const uint64_t num_threads, const bool include_unknown_kmers = false)
+                        const uint64_t num_threads, const bool include_all_kmers = false)
         : query_options(verbose, num_threads)
         , algo(algo)
-        , include_unknown_kmers(include_unknown_kmers)
+        , include_all_kmers(include_all_kmers)
         , num_mapped_reads(0) {}
 
     void increment_mapped_reads(const int val = 1) { num_mapped_reads += val; }
 
     const pseudoalignment_algorithm algo;
-    const bool include_unknown_kmers;
+    const bool include_all_kmers;
     std::atomic<uint64_t> num_mapped_reads;
 };
 

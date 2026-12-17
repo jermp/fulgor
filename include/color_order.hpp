@@ -174,6 +174,17 @@ inline std::vector<uint32_t> identity_base_to_old(uint64_t num_colors) {
     return base_to_old;
 }
 
+inline uint64_t adaptive_sketch_precision(uint64_t num_colors) {
+    uint64_t bits = 0;
+    uint64_t capacity = 1;
+    while (capacity < num_colors) {
+        capacity <<= 1;
+        ++bits;
+    }
+    if (bits <= 14) return 7;
+    return std::min<uint64_t>(10, bits - 7);
+}
+
 inline std::vector<uint32_t> build_frequency_order(uint64_t num_colors,
                                                    std::vector<uint64_t> const& freq,
                                                    std::vector<uint32_t> const& base_to_old,

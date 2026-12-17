@@ -12,6 +12,7 @@ struct differential_permuter {
     differential_permuter(build_configuration const& build_config)
         : m_build_config(build_config)
         , m_num_partitions(0)
+        , m_sketch_p(7)
         , m_profile_context("differential")
         , m_profile_partition(-1) {}
 
@@ -29,7 +30,10 @@ struct differential_permuter {
         {
             essentials::logger("step 2. build sketches");
 
-            constexpr uint64_t p = 10;
+            uint64_t const p = color_order::adaptive_sketch_precision(index.num_colors());
+            m_sketch_p = p;
+            std::cout << "** sketch precision p = " << p << " for " << index.num_colors()
+                      << " colors" << std::endl;
             for (uint64_t slice_id = 0; slice_id != num_slices; slice_id++) {
                 timer.start();
                 build_colors_sketches_sliced(
@@ -166,6 +170,7 @@ struct differential_permuter {
                 fields += "\"context\":\"" + m_profile_context + "\"";
                 fields += ",\"partition\":" + std::to_string(m_profile_partition);
                 fields += ",\"num_colors\":" + std::to_string(m_num_colors);
+                fields += ",\"sketch_p\":" + std::to_string(m_sketch_p);
                 fields += ",\"num_color_sets\":" + std::to_string(num_color_sets);
                 fields += ",\"num_clusters\":" + std::to_string(m_num_partitions);
                 fields += ",\"min_cluster_size\":" + std::to_string(min_c);
@@ -191,7 +196,7 @@ struct differential_permuter {
 
 private:
     build_configuration m_build_config;
-    uint64_t m_num_partitions, m_num_colors;
+    uint64_t m_num_partitions, m_sketch_p, m_num_colors;
     std::string m_profile_context;
     int64_t m_profile_partition;
     std::vector<std::pair<uint32_t, uint32_t>> m_permutation;

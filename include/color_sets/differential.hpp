@@ -59,14 +59,10 @@ struct differential {
 
         template <typename Iterator>
         void process_color_set(Iterator& it) {
-            uint64_t profile_start = m_bvb.num_bits();
-            m_color_set_offsets.push_back(m_bvb.num_bits());
-            uint64_t it_size = it.size();
+            uint64_t const it_size = it.size();
             uint64_t rp_size = m_curr_representative.size();
             std::vector<uint32_t> diff_set;
             diff_set.reserve(m_num_colors);
-
-            m_clusters.push_back(false);
 
             uint64_t i = 0, j = 0;
             while (i < it_size && j < rp_size) {
@@ -92,6 +88,14 @@ struct differential {
                 diff_set.push_back(m_curr_representative[j]);
                 j += 1;
             }
+
+            process_color_set(diff_set, it_size);
+        }
+
+        void process_color_set(std::vector<uint32_t> const& diff_set, uint64_t it_size) {
+            uint64_t profile_start = m_bvb.num_bits();
+            m_color_set_offsets.push_back(m_bvb.num_bits());
+            m_clusters.push_back(false);
 
             uint64_t size = diff_set.size();
             bits::util::write_delta(m_bvb, size);

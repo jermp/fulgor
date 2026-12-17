@@ -1,5 +1,6 @@
 #pragma once
 
+#include "include/color_order.hpp"
 #include "include/index.hpp"
 #include "include/profiling.hpp"
 #include <algorithm>
@@ -28,7 +29,7 @@ struct differential_permuter {
         {
             essentials::logger("step 2. build sketches");
 
-            constexpr uint64_t p = 7;
+            constexpr uint64_t p = 10;
             for (uint64_t slice_id = 0; slice_id != num_slices; slice_id++) {
                 timer.start();
                 build_colors_sketches_sliced(
@@ -289,6 +290,68 @@ struct index<ColorSets>::differential_builder {
         const uint64_t num_colors = index.num_colors();
         std::cout << "num_partitions = " << num_partitions << std::endl;
 
+        std::vector<uint32_t> base_to_old = color_order::identity_base_to_old(num_colors);
+        std::vector<uint64_t> block_sizes = {num_colors};
+        std::string reorder_mode = "freq";
+        {
+            std::filesystem::path meta_path = m_build_config.index_filename_to_partition;
+            meta_path.replace_extension(constants::mfur_filename_extension);
+            if (std::filesystem::exists(meta_path)) {
+                try {
+                    mfur_index_t meta_index;
+                    util::load_index(meta_index, meta_path.string(), true, false);
+                    std::vector<uint32_t> meta_base_to_old;
+                    std::vector<uint64_t> meta_block_sizes;
+                    if (color_order::extract_meta_color_order(meta_index, index, meta_base_to_old,
+                                                              meta_block_sizes)) {
+                        base_to_old.swap(meta_base_to_old);
+                        block_sizes.swap(meta_block_sizes);
+                        reorder_mode = "meta_freq";
+                        std::cout << "** using meta color order from '" << meta_path << "' ("
+                                  << block_sizes.size() << " blocks)" << std::endl;
+                    } else {
+                        std::cerr << "warning: meta index '" << meta_path
+                                  << "' does not match the index filenames; using global "
+                                     "frequency order"
+                                  << std::endl;
+                    }
+                } catch (std::exception const& e) {
+                    std::cerr << "warning: could not use meta index '" << meta_path
+                              << "': " << e.what() << "; using global frequency order" << std::endl;
+                }
+            } else {
+                std::cout << "** meta index '" << meta_path
+                          << "' not found; using global residual-frequency order" << std::endl;
+            }
+        }
+
+        std::vector<uint32_t> color_mapping;
+        {
+            essentials::timer<std::chrono::high_resolution_clock, std::chrono::seconds> freq_timer;
+            freq_timer.start();
+            uint64_t residual_ints = 0;
+            std::vector<uint64_t> const freq = color_order::compute_residual_color_frequencies(
+                index, permutation, num_threads, residual_ints);
+            color_mapping =
+                color_order::build_frequency_order(num_colors, freq, base_to_old, block_sizes);
+            freq_timer.stop();
+            std::cout << "** computing residual color frequencies took " << freq_timer.elapsed()
+                      << " seconds / " << freq_timer.elapsed() / 60 << " minutes" << std::endl;
+
+            uint64_t max_block_size = 0;
+            for (uint64_t block_size : block_sizes) {
+                max_block_size = std::max(max_block_size, block_size);
+            }
+            std::string fields;
+            fields += "\"context\":\"diff\"";
+            fields += ",\"mode\":\"" + reorder_mode + "\"";
+            fields += ",\"num_colors\":" + std::to_string(num_colors);
+            fields += ",\"num_blocks\":" + std::to_string(block_sizes.size());
+            fields += ",\"max_block_size\":" + std::to_string(max_block_size);
+            fields += ",\"residual_occ_int_count\":" + std::to_string(residual_ints);
+            profiling::emit("color_reorder", fields);
+        }
+
         {
             essentials::logger("step 4. building differential color sets");
             timer.start();
@@ -343,11 +406,16 @@ struct index<ColorSets>::differential_builder {
                 group_endpoints.push_back(end);
 
                 std::vector<uint32_t> distribution(num_colors, 0);
+                std::vector<uint32_t> representative;
+                representative.reserve(num_colors);
+                std::vector<uint32_t> mapped_representative;
+                mapped_representative.reserve(num_colors);
+                std::vector<uint32_t> diff;
+                diff.reserve(num_colors);
                 for (uint64_t group = 0; group < group_endpoints.size() - 1; ++group) {
                     uint64_t g_begin = group_endpoints[group];
                     uint64_t g_end = group_endpoints[group + 1];
-                    std::vector<uint32_t> representative;
-                    representative.reserve(num_colors);
+                    representative.clear();
 
                     for (uint64_t i = g_begin; i < g_end; ++i) {
                         auto& [group_id, color_set_id] = permutation[i];
@@ -362,12 +430,21 @@ struct index<ColorSets>::differential_builder {
                         if (2ULL * distribution[color] > g_size + 1)
                             representative.push_back(color);
                     }
-                    color_sets_builder.process_partition(representative);
+                    mapped_representative.clear();
+                    for (uint32_t const color : representative) {
+                        mapped_representative.push_back(color_mapping[color]);
+                    }
+                    std::sort(mapped_representative.begin(), mapped_representative.end());
+                    color_sets_builder.process_partition(mapped_representative);
 
                     for (uint64_t i = g_begin; i < g_end; ++i) {
                         auto& [group_id, color_set_id] = permutation[i];
                         auto it = index.color_set(color_set_id);
-                        color_sets_builder.process_color_set(it);
+                        uint64_t const it_size =
+                            color_order::symmetric_difference(it, representative, diff);
+                        for (uint32_t& value : diff) value = color_mapping[value];
+                        std::sort(diff.begin(), diff.end());
+                        color_sets_builder.process_color_set(diff, it_size);
                     }
                     std::fill(distribution.begin(), distribution.end(), 0);
                 }
@@ -472,7 +549,14 @@ struct index<ColorSets>::differential_builder {
         {
             essentials::logger("step 6. building filenames");
             timer.start();
-            idx.m_filenames = index.get_filenames();
+            std::vector<std::string> permuted_filenames(num_colors);
+            for (uint64_t old_color = 0; old_color != num_colors; ++old_color) {
+                permuted_filenames[color_mapping[old_color]] =
+                    std::string(index.filename(old_color));
+            }
+            filenames fn;
+            fn.build(permuted_filenames);
+            idx.m_filenames = std::move(fn);
             timer.stop();
             std::cout << "** building filenames took " << timer.elapsed() << " seconds / "
                       << timer.elapsed() / 60 << " minutes" << std::endl;

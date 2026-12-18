@@ -249,7 +249,13 @@ void meta_differential::print_stats() const  //
     std::cout << "  Number of partitions: " << num_partitions() << '\n';
     std::cout << "  Number of partition sets: " << num_partition_sets() << '\n';
 
+    uint64_t num_bits_meta_codebooks = sizeof(size_t) * 8;
+    for (auto const& codebook : m_relative_color_codebooks) {
+        num_bits_meta_codebooks += codebook.num_bits();
+    }
+
     uint64_t num_bits_meta_color_sets =
+        num_bits_meta_codebooks +
         8 * (m_relative_colors_offsets.num_bytes() + m_partition_sets_offsets.num_bytes() +
              m_relative_colors.num_bytes() + m_partition_sets.num_bytes() +
              m_partition_sets_partitions.num_bytes() +
@@ -263,6 +269,8 @@ void meta_differential::print_stats() const  //
               << (num_bits_partial_color_sets * 100.0) / num_bits() << "%)\n";
     std::cout << "  meta color sets: " << num_bits_meta_color_sets / 8 << " bytes ("
               << (num_bits_meta_color_sets * 100.0) / num_bits() << "%)\n";
+    std::cout << "    meta color codebooks: " << num_bits_meta_codebooks / 8 << " bytes\n";
+    std::cout << "    relative colors: " << m_relative_colors.num_bytes() << " bytes\n";
     std::cout << "  other: " << essentials::vec_bytes(m_partition_endpoints) << " bytes ("
               << ((essentials::vec_bytes(m_partition_endpoints) * 8) * 100.0) / num_bits()
               << "%)\n";
@@ -274,6 +282,8 @@ void meta_differential::print_stats() const  //
     fields += ",\"num_color_sets\":" + std::to_string(num_color_sets());
     fields += ",\"partial_color_bits\":" + std::to_string(num_bits_partial_color_sets);
     fields += ",\"meta_color_bits\":" + std::to_string(num_bits_meta_color_sets);
+    fields += ",\"meta_codebook_bits\":" + std::to_string(num_bits_meta_codebooks);
+    fields += ",\"meta_relative_bits\":" + std::to_string(m_relative_colors.num_bytes() * 8);
     fields += ",\"other_bits\":" + std::to_string(essentials::vec_bytes(m_partition_endpoints) * 8);
     fields += ",\"total_bits\":" + std::to_string(num_bits());
     profiling::emit("meta_differential_summary", fields);

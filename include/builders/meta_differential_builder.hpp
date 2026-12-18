@@ -277,6 +277,28 @@ struct index<ColorSets>::meta_differential_builder {
             endpoints.push_back(num_color_sets);
             builder.init_meta_color_partition_sets(endpoints.size() - 1);
 
+            std::vector<std::vector<uint32_t>> relative_frequencies(num_partitions);
+            for (uint64_t partition_id = 0; partition_id != num_partitions; ++partition_id) {
+                relative_frequencies[partition_id].assign(
+                    partial_permutations[partition_id].size(), 0);
+            }
+            for (uint64_t color_set_id = 0; color_set_id != num_color_sets; ++color_set_id) {
+                auto color_it = meta_index.color_set(color_set_id);
+                const uint64_t size = color_it.meta_color_set_size();
+                for (uint64_t i = 0; i != size; ++i) {
+                    const uint64_t partition_id = color_it.partition_id();
+                    const uint64_t relative_id =
+                        color_it.meta_color() - color_it.num_color_sets_before();
+                    const uint32_t permuted_id =
+                        partial_permutations[partition_id][relative_id];
+                    relative_frequencies[partition_id][permuted_id]++;
+                    if (i + 1 != size) color_it.next_partition_id();
+                }
+            }
+            builder.init_relative_codebooks(relative_frequencies);
+            relative_frequencies.clear();
+            relative_frequencies.shrink_to_fit();
+
             for (uint64_t partition_set_id = 0; partition_set_id < endpoints.size() - 1;
                  ++partition_set_id) {
                 const uint64_t begin = endpoints[partition_set_id];
@@ -298,12 +320,12 @@ struct index<ColorSets>::meta_differential_builder {
                     std::vector<uint32_t> relative_colors;
                     relative_colors.reserve(size);
 
-                    for (uint64_t i = 0; i != size; ++i, color_it.next_partition_id()) {
-                        color_it.update_partition();
+                    for (uint64_t i = 0; i != size; ++i) {
                         const uint64_t partition_id = color_it.partition_id();
                         relative_colors.push_back(
                             partial_permutations[partition_id][color_it.meta_color() -
                                                                color_it.num_color_sets_before()]);
+                        if (i + 1 != size) color_it.next_partition_id();
                     }
                     builder.process_metacolor_set(relative_colors);
                 }

@@ -429,14 +429,17 @@ struct index<ColorSets>::meta_differential_builder {
 
         kmeans::thread_pool threads(m_build_config.num_threads);
         const uint64_t num_unitigs = idx.m_k2u.num_contigs();
-        const uint64_t load_per_thread = num_unitigs / (m_build_config.num_threads << 10);
+        const uint64_t load_per_thread =
+            std::max<uint64_t>(1, num_unitigs / (m_build_config.num_threads << 10));
         uint64_t start = 0, end = load_per_thread;
         while (end < num_unitigs) {
             threads.enqueue([&, start, end] { exe(start, std::min(end, num_unitigs)); });
             start = end;
             end = std::min(end + load_per_thread, num_unitigs);
         }
-        threads.enqueue([&, start, num_unitigs] { exe(start, num_unitigs); });  // last one
+        if (start < num_unitigs) {
+            threads.enqueue([&, start, num_unitigs] { exe(start, num_unitigs); });  // last one
+        }
         threads.wait();
 
         std::cout << "\rChecked " << num_checked_unitigs << "/" << idx.m_k2u.num_contigs()

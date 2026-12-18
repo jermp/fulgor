@@ -24,8 +24,50 @@ struct differential_permuter {
     template <typename Index>
     void permute(Index const& index) {
         essentials::timer<std::chrono::high_resolution_clock, std::chrono::seconds> timer;
-        const std::vector<float> slices = {0, 0.25, 0.5, 0.75, 1};
-        const uint64_t num_slices = slices.size() - 1;
+        const uint64_t num_colors = index.num_colors();
+        const uint64_t num_color_sets = index.num_color_sets();
+
+        // Small universes (e.g. meta partitions) contain many near-full sets, so uniform
+        // slices keep dense sets together. Larger universes can have highly skewed set
+        // sizes; quantile slices keep the slice root MSE from being dominated by the
+        // largest sets, which otherwise collapses sparse sets into one giant cluster.
+        constexpr uint64_t small_universe_threshold = 4096;
+        constexpr uint64_t num_small_slices = 16;
+        constexpr uint64_t num_large_slices = 6;
+        std::vector<std::vector<uint64_t>> slice_color_sets;
+        if (num_colors < small_universe_threshold) {
+            slice_color_sets.resize(num_small_slices);
+            for (uint64_t id = 0; id != num_color_sets; ++id) {
+                const uint64_t size = index.color_set(id).size();
+                assert(size > 0 && size <= num_colors);
+                const uint64_t slice =
+                    std::min(num_small_slices - 1, (size * num_small_slices - 1) / num_colors);
+                slice_color_sets[slice].push_back(id);
+            }
+        } else {
+            std::vector<uint32_t> sizes(num_color_sets);
+            for (uint64_t id = 0; id != num_color_sets; ++id) {
+                sizes[id] = static_cast<uint32_t>(index.color_set(id).size());
+                assert(sizes[id] > 0 && sizes[id] <= num_colors);
+            }
+            auto sorted_sizes = sizes;
+            std::sort(sorted_sizes.begin(), sorted_sizes.end());
+            std::vector<uint32_t> upper_bounds;
+            for (uint64_t q = 1; q != num_large_slices; ++q) {
+                const uint32_t bound = sorted_sizes[(q * num_color_sets) / num_large_slices];
+                if (bound < num_colors && (upper_bounds.empty() || bound > upper_bounds.back())) {
+                    upper_bounds.push_back(bound);
+                }
+            }
+            slice_color_sets.resize(upper_bounds.size() + 1);
+            for (uint64_t id = 0; id != num_color_sets; ++id) {
+                const uint64_t slice = std::lower_bound(upper_bounds.begin(), upper_bounds.end(),
+                                                        sizes[id]) -
+                                       upper_bounds.begin();
+                slice_color_sets[slice].push_back(id);
+            }
+        }
+        const uint64_t num_slices = slice_color_sets.size();
 
         {
             essentials::logger("step 2. build sketches");
@@ -36,16 +78,18 @@ struct differential_permuter {
                       << " colors" << std::endl;
             for (uint64_t slice_id = 0; slice_id != num_slices; slice_id++) {
                 timer.start();
-                build_colors_sketches_sliced(
+                build_colors_sketches(
                     index, p, m_build_config.num_threads,
                     m_build_config.tmp_filename(std::format("sketches_{}.bin", slice_id)),
-                    slices[slice_id], slices[slice_id + 1]);
+                    slice_color_sets[slice_id]);
                 timer.stop();
                 std::cout << "** building sketches took " << timer.elapsed() << " seconds / "
                           << timer.elapsed() / 60 << " minutes" << std::endl;
                 timer.reset();
             }
         }
+        slice_color_sets.clear();
+        slice_color_sets.shrink_to_fit();
 
         {
             essentials::logger("step 3. clustering sketches");
@@ -89,7 +133,6 @@ struct differential_permuter {
                 }
             }
 
-            const uint64_t num_color_sets = index.num_color_sets();
             m_num_colors = index.num_colors();
             std::vector<uint32_t> color_sets_ids;
             color_sets_ids.resize(num_color_sets);

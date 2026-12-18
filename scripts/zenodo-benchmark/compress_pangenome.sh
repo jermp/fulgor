@@ -36,6 +36,8 @@ command -v zstd >/dev/null || { echo "zstd not found" >&2; exit 1; }
 extra=()
 (( level > 19 )) && extra+=(--ultra)
 
+mkdir -p "$(dirname "$out")"
+
 python3 "$here/make_pangenome_tar.py" "$filelist" \
   | zstd "-$level" ${extra[@]+"${extra[@]}"} --long=31 -T0 -f -o "$out"
 

@@ -78,55 +78,42 @@ inline void build_reference_sketches(const uint64_t num_colors,
 }
 
 template <typename Index>
-void build_colors_sketches_sliced(
-    Index const& index,
-    uint64_t p,                   // use 2^p bytes per HLL sketch
-    uint64_t num_threads,         // num. threads for construction
-    std::string output_filename,  // where the sketches will be serialized
-    double left, double right)    //
+void build_colors_sketches(Index const& index, uint64_t p,
+                           uint64_t num_threads,           // num. threads for construction
+                           std::string output_filename,    // where sketches are serialized
+                           std::vector<uint64_t> const& color_set_ids)
 {
     assert(num_threads > 0);
-
     const uint64_t num_colors = index.num_colors();
-    const uint64_t num_color_sets = index.num_color_sets();
+    const uint64_t partition_size = color_set_ids.size();
 
-    const double min_size = left * num_colors;
-    const double max_size = right * num_colors;
-    assert(min_size >= 0);
-    assert(max_size <= num_colors);
-
-    if (num_color_sets < num_threads) {
-        num_threads = num_color_sets;
+    std::ofstream out(output_filename, std::ios::binary);
+    if (!out.is_open()) throw std::runtime_error("cannot open file");
+    const uint64_t num_bytes = 1ULL << p;
+    out.write(reinterpret_cast<char const*>(&num_bytes), 8);
+    out.write(reinterpret_cast<char const*>(&num_colors), 8);
+    out.write(reinterpret_cast<char const*>(&partition_size), 8);
+    if (partition_size == 0) {
+        out.close();
+        return;
     }
 
+    num_threads = std::min(num_threads, partition_size);
     uint64_t load = 0;
-    std::vector<uint64_t> filtered_colors_ids;
-    filtered_colors_ids.reserve(num_color_sets);
-    for (uint64_t color_id = 0; color_id != num_color_sets; ++color_id) {
-        auto it = index.color_set(color_id);
-        uint64_t size = it.size();
-        if (size > min_size && size <= max_size) {
-            load += size;
-            filtered_colors_ids.push_back(color_id);
-        }
+    for (uint64_t color_id : color_set_ids) {
+        load += index.color_set(color_id).size();
     }
-    const uint64_t partition_size = filtered_colors_ids.size();
+    const uint64_t load_per_thread = std::max<uint64_t>(1, load / num_threads);
 
     struct slice {
         uint64_t begin, end;  // [..)
     };
     std::vector<slice> thread_slices;
-
-    const uint64_t load_per_thread = std::max<uint64_t>(1, load / num_threads);
     {
-        slice s;
-        s.begin = 0;
+        slice s{.begin = 0, .end = 0};
         uint64_t curr_load = 0;
-
         for (uint64_t i = 0; i != partition_size; ++i) {
-            auto color_id = filtered_colors_ids[i];
-            auto it = index.color_set(color_id);
-            curr_load += it.size();
+            curr_load += index.color_set(color_set_ids[i]).size();
             if ((curr_load >= load_per_thread && thread_slices.size() + 1 < num_threads) ||
                 i == partition_size - 1) {
                 s.end = i + 1;
@@ -143,12 +130,11 @@ void build_colors_sketches_sliced(
     auto exe = [&](uint64_t thread_id) {
         assert(thread_id < thread_slices.size());
         auto& sketches = thread_sketches[thread_id];
-        auto s = thread_slices[thread_id];
+        auto const& s = thread_slices[thread_id];
         sketches = std::vector<sketch::hll_t>(s.end - s.begin, sketch::hll_t(p));
 
         for (uint64_t i = s.begin; i != s.end; ++i) {
-            auto color_id = filtered_colors_ids[i];
-            auto it = index.color_set(color_id);
+            auto it = index.color_set(color_set_ids[i]);
             const uint64_t size = it.size();
             assert(size > 0);
             for (uint64_t j = 0; j < size; ++j, ++it) {
@@ -167,17 +153,11 @@ void build_colors_sketches_sliced(
         if (t.joinable()) t.join();
     }
 
-    std::ofstream out(output_filename, std::ios::binary);
-    if (!out.is_open()) throw std::runtime_error("cannot open file");
-    const uint64_t num_bytes = 1ULL << p;
-    out.write(reinterpret_cast<char const*>(&num_bytes), 8);
-    out.write(reinterpret_cast<char const*>(&num_colors), 8);
-    out.write(reinterpret_cast<char const*>(&partition_size), 8);
-    for (auto const color_id : filtered_colors_ids) {
+    for (auto const color_id : color_set_ids) {
         out.write(reinterpret_cast<char const*>(&color_id), 8);
     }
-    for (auto const& sketch : thread_sketches) {
-        for (auto const& x : sketch) {
+    for (auto const& sketch_group : thread_sketches) {
+        for (auto const& x : sketch_group) {
             assert(x.m() == num_bytes);
             assert(x.m() == x.core().size());
             uint8_t const* data = x.data();

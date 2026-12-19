@@ -11,12 +11,12 @@ reads used for query benchmarks.
 
 | File | Content | Download size | Plain FASTA size | Re-gzipped size |
 |---|---|---|---|---|
-| `SE-5K.tar.zst`  | 5,000 *S. enterica* assemblies  | 108 MiB | 22.4 GiB | `<SE5K_GZ>` |
-| `SE-10K.tar.zst` | 10,000 *S. enterica* assemblies | 192 MiB | 45.0 GiB | `<SE10K_GZ>` |
-| `SE-50K.tar.zst` | 50,000 *S. enterica* assemblies | 1.09 GiB | 224.8 GiB | `<SE50K_GZ>` |
-| `EC-5K.tar.zst`  | 5,000 *E. coli* assemblies      | 192 MiB | 23.7 GiB | `<EC5K_GZ>` |
-| `EC-10K.tar.zst` | 10,000 *E. coli* assemblies     | 385 MiB | 47.2 GiB | `<EC10K_GZ>` |
-| `EC-50K.tar.zst` | 50,000 *E. coli* assemblies     | 2.03 GiB | `<EC50K_PLAIN>` | `<EC50K_GZ>` |
+| `SE-5K.tar.zst`  | 5,000 *S. enterica* assemblies  | 108 MiB | 22.4 GiB | 6.3 GiB |
+| `SE-10K.tar.zst` | 10,000 *S. enterica* assemblies | 192 MiB | 45.0 GiB | 12.7 GiB |
+| `SE-50K.tar.zst` | 50,000 *S. enterica* assemblies | 1.09 GiB | 224.8 GiB | 63.2 GiB |
+| `EC-5K.tar.zst`  | 5,000 *E. coli* assemblies      | 192 MiB | 23.7 GiB | 6.6 GiB |
+| `EC-10K.tar.zst` | 10,000 *E. coli* assemblies     | 385 MiB | 47.2 GiB | 13.3 GiB |
+| `EC-50K.tar.zst` | 50,000 *E. coli* assemblies     | 2.03 GiB | `<EC50K_PLAIN>` | 66.4 GiB |
 | `SRR801268_1.1M.fastq.gz`  | first 10^6 reads of run SRR801268 (SE queries)  | 48 MiB | — | — |
 | `SRR1928200_1.1M.fastq.gz` | first 10^6 reads of run SRR1928200 (EC queries) | 92 MiB | — | — |
 

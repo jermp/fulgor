@@ -79,66 +79,33 @@ The companion scripts `compress_pangenome.sh` and
 `make_pangenome_tar.py`, used to produce the archives, are included for
 reproducibility.
 
-## Reference performance of Fulgor
+## Reference Fulgor benchmarks
 
-As a reference point, we report the performance of the two
-repetition-aware Fulgor variants, m-Fulgor and md-Fulgor (see the
-[Fulgor](https://github.com/jermp/fulgor) repository for details), on
-every collection of this record.
+Reference benchmarks of the repetition-aware Fulgor variants (m-Fulgor
+and md-Fulgor) on all the collections of this record — index space
+(machine-independent) and pseudoalignment time (machine-dependent) —
+will be published with the upcoming Fulgor release and linked from
+here. The results are produced with the code on the `fixes/pre-v5`
+branch of the [Fulgor repository](https://github.com/jermp/fulgor),
+which will become that release.
 
-### Index space (machine-independent)
-
-Space of the indexes built with the `fulgor build` command given above
-(`-k 31 -m 19`). The k-mer dictionary ("dBG") is shared by both
-variants; "Color sets" is the space of the compressed color sets alone.
-
-| Collection | dBG (GB) | m-Fulgor color sets (GB) | m-Fulgor total (GB) | md-Fulgor color sets (GB) | md-Fulgor total (GB) |
-|---|---|---|---|---|---|
-| SE-5K  | TBD | TBD | TBD | TBD | TBD |
-| SE-10K | TBD | TBD | TBD | TBD | TBD |
-| SE-50K | TBD | TBD | TBD | TBD | TBD |
-| EC-5K  | TBD | TBD | TBD | TBD | TBD |
-| EC-10K | TBD | TBD | TBD | TBD | TBD |
-| EC-50K | TBD | TBD | TBD | TBD | TBD |
-
-### Query time (machine-dependent)
-
-Pseudoalignment over the read files of this record (SE collections are
-queried with `SRR801268_1.1M.fastq.gz`, EC collections with
-`SRR1928200_1.1M.fastq.gz`), using the following commands —
-full-intersection and threshold-union (τ = 0.8) respectively:
+To reproduce them: build the indexes with the `fulgor build` command
+given above, and query each index with the following commands —
+full-intersection and threshold-union (τ = 0.8), respectively:
 
 ```bash
-fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null -t 16 --verbose
+fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null --format binary -t 16 --verbose
 ```
 
 ```bash
-fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null -t 16 -r 0.8 --verbose
+fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null --format binary -t 16 -r 0.8 --verbose
 ```
 
-Timings are total query time, excluding index loading, on a second run
-(indexes served from the disk cache), with output written to
-`/dev/null` to exclude I/O overhead. The mapping rate is the percentage
-of reads with a non-empty result (full-intersection).
-
-Machine ("vignole"): `<CPU_MODEL>`, `<N_CORES>` cores, `<RAM>` GiB of
-RAM, `<OS_AND_KERNEL>`; Fulgor compiled with `<COMPILER_VERSION>` from
-commit `<FULGOR_COMMIT>`.
-
-| Collection | Index | Full-intersection | Threshold-union (τ = 0.8) | Mapping rate (%) |
-|---|---|---|---|---|
-| SE-5K  | m-Fulgor  | TBD | TBD | TBD |
-| SE-5K  | md-Fulgor | TBD | TBD | TBD |
-| SE-10K | m-Fulgor  | TBD | TBD | TBD |
-| SE-10K | md-Fulgor | TBD | TBD | TBD |
-| SE-50K | m-Fulgor  | TBD | TBD | TBD |
-| SE-50K | md-Fulgor | TBD | TBD | TBD |
-| EC-5K  | m-Fulgor  | TBD | TBD | TBD |
-| EC-5K  | md-Fulgor | TBD | TBD | TBD |
-| EC-10K | m-Fulgor  | TBD | TBD | TBD |
-| EC-10K | md-Fulgor | TBD | TBD | TBD |
-| EC-50K | m-Fulgor  | TBD | TBD | TBD |
-| EC-50K | md-Fulgor | TBD | TBD | TBD |
+SE collections are queried with `SRR801268_1.1M.fastq.gz`, EC
+collections with `SRR1928200_1.1M.fastq.gz`. Timings refer to a second
+run (indexes served from the disk cache), exclude index loading, and
+use the binary output format, writing to `/dev/null` to exclude I/O
+overhead.
 
 ## Credits and citation
 

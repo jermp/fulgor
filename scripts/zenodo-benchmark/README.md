@@ -7,6 +7,9 @@ experiments (e.g., with [Fulgor](https://github.com/jermp/fulgor)):
 5,000 / 10,000 / 50,000 genomes per collection, plus the sequencing
 reads used for query benchmarks.
 
+The collections are published on Zenodo:
+<https://zenodo.org/records/25414978>.
+
 ## What is in this record
 
 | File | Content | Download size | Plain FASTA size | Re-gzipped size |

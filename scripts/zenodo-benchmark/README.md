@@ -9,16 +9,22 @@ reads used for query benchmarks.
 
 ## What is in this record
 
-| File | Content | Download size | Size after extraction (plain / re-gzipped) |
-|---|---|---|---|
-| `SE-5K.tar.zst`  | 5,000 *S. enterica* assemblies  | 108 MiB | `<SE5K_PLAIN>` / `<SE5K_GZ>` |
-| `SE-10K.tar.zst` | 10,000 *S. enterica* assemblies | 192 MiB | `<SE10K_PLAIN>` / `<SE10K_GZ>` |
-| `SE-50K.tar.zst` | 50,000 *S. enterica* assemblies | 1.09 GiB | `<SE50K_PLAIN>` / `<SE50K_GZ>` |
-| `EC-5K.tar.zst`  | 5,000 *E. coli* assemblies      | 192 MiB | `<EC5K_PLAIN>` / `<EC5K_GZ>` |
-| `EC-10K.tar.zst` | 10,000 *E. coli* assemblies     | 385 MiB | `<EC10K_PLAIN>` / `<EC10K_GZ>` |
-| `EC-50K.tar.zst` | 50,000 *E. coli* assemblies     | 2.03 GiB | `<EC50K_PLAIN>` / `<EC50K_GZ>` |
-| `SRR801268_1.1M.fastq.gz`  | first 10^6 reads of run SRR801268 (SE queries)  | 48 MiB | — |
-| `SRR1928200_1.1M.fastq.gz` | first 10^6 reads of run SRR1928200 (EC queries) | 92 MiB | — |
+| File | Content | Download size | Plain FASTA size | Re-gzipped size |
+|---|---|---|---|---|
+| `SE-5K.tar.zst`  | 5,000 *S. enterica* assemblies  | 108 MiB | 22.4 GiB | `<SE5K_GZ>` |
+| `SE-10K.tar.zst` | 10,000 *S. enterica* assemblies | 192 MiB | 45.0 GiB | `<SE10K_GZ>` |
+| `SE-50K.tar.zst` | 50,000 *S. enterica* assemblies | 1.09 GiB | 224.8 GiB | `<SE50K_GZ>` |
+| `EC-5K.tar.zst`  | 5,000 *E. coli* assemblies      | 192 MiB | 23.7 GiB | `<EC5K_GZ>` |
+| `EC-10K.tar.zst` | 10,000 *E. coli* assemblies     | 385 MiB | 47.2 GiB | `<EC10K_GZ>` |
+| `EC-50K.tar.zst` | 50,000 *E. coli* assemblies     | 2.03 GiB | `<EC50K_PLAIN>` | `<EC50K_GZ>` |
+| `SRR801268_1.1M.fastq.gz`  | first 10^6 reads of run SRR801268 (SE queries)  | 48 MiB | — | — |
+| `SRR1928200_1.1M.fastq.gz` | first 10^6 reads of run SRR1928200 (EC queries) | 92 MiB | — | — |
+
+The "plain FASTA size" is the size of the extracted collection as
+uncompressed FASTA (what the archive contains); the "re-gzipped size"
+is the disk space the collection takes after extraction, since the
+extraction script recompresses each genome individually with gzip —
+this is also the peak disk space needed to extract.
 
 Each archive is accompanied by a `.sha256` file with its checksum.
 
@@ -75,19 +81,64 @@ reproducibility.
 
 ## Reference performance of Fulgor
 
-As a reference point, the table below reports the performance of Fulgor
-variants on these collections (single machine; see the
-[Fulgor](https://github.com/jermp/fulgor) repository for details on the
-variants and query modes). Queries are the read files of this record;
-times exclude index loading.
+As a reference point, we report the performance of the two
+repetition-aware Fulgor variants, m-Fulgor and md-Fulgor (see the
+[Fulgor](https://github.com/jermp/fulgor) repository for details), on
+every collection of this record.
 
-| Collection | Index | Color sets (GB) | Total (GB) | Full-intersection | Threshold-union (0.8) | Mapping rate |
-|---|---|---|---|---|---|---|
-| SE-10K | h-Fulgor  | TBD | TBD | TBD | TBD | TBD |
-| SE-10K | m-Fulgor  | TBD | TBD | TBD | TBD | TBD |
-| SE-10K | md-Fulgor | TBD | TBD | TBD | TBD | TBD |
-| SE-50K | md-Fulgor | TBD | TBD | TBD | TBD | TBD |
-| EC-50K | md-Fulgor | TBD | TBD | TBD | TBD | TBD |
+### Index space (machine-independent)
+
+Space of the indexes built with the `fulgor build` command given above
+(`-k 31 -m 19`). The k-mer dictionary ("dBG") is shared by both
+variants; "Color sets" is the space of the compressed color sets alone.
+
+| Collection | dBG (GB) | m-Fulgor color sets (GB) | m-Fulgor total (GB) | md-Fulgor color sets (GB) | md-Fulgor total (GB) |
+|---|---|---|---|---|---|
+| SE-5K  | TBD | TBD | TBD | TBD | TBD |
+| SE-10K | TBD | TBD | TBD | TBD | TBD |
+| SE-50K | TBD | TBD | TBD | TBD | TBD |
+| EC-5K  | TBD | TBD | TBD | TBD | TBD |
+| EC-10K | TBD | TBD | TBD | TBD | TBD |
+| EC-50K | TBD | TBD | TBD | TBD | TBD |
+
+### Query time (machine-dependent)
+
+Pseudoalignment over the read files of this record (SE collections are
+queried with `SRR801268_1.1M.fastq.gz`, EC collections with
+`SRR1928200_1.1M.fastq.gz`), using the following commands —
+full-intersection and threshold-union (τ = 0.8) respectively:
+
+```bash
+fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null -t 16 --verbose
+```
+
+```bash
+fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null -t 16 -r 0.8 --verbose
+```
+
+Timings are total query time, excluding index loading, on a second run
+(indexes served from the disk cache), with output written to
+`/dev/null` to exclude I/O overhead. The mapping rate is the percentage
+of reads with a non-empty result (full-intersection).
+
+Machine ("vignole"): `<CPU_MODEL>`, `<N_CORES>` cores, `<RAM>` GiB of
+RAM, `<OS_AND_KERNEL>`; Fulgor compiled with `<COMPILER_VERSION>` from
+commit `<FULGOR_COMMIT>`.
+
+| Collection | Index | Full-intersection | Threshold-union (τ = 0.8) | Mapping rate (%) |
+|---|---|---|---|---|
+| SE-5K  | m-Fulgor  | TBD | TBD | TBD |
+| SE-5K  | md-Fulgor | TBD | TBD | TBD |
+| SE-10K | m-Fulgor  | TBD | TBD | TBD |
+| SE-10K | md-Fulgor | TBD | TBD | TBD |
+| SE-50K | m-Fulgor  | TBD | TBD | TBD |
+| SE-50K | md-Fulgor | TBD | TBD | TBD |
+| EC-5K  | m-Fulgor  | TBD | TBD | TBD |
+| EC-5K  | md-Fulgor | TBD | TBD | TBD |
+| EC-10K | m-Fulgor  | TBD | TBD | TBD |
+| EC-10K | md-Fulgor | TBD | TBD | TBD |
+| EC-50K | m-Fulgor  | TBD | TBD | TBD |
+| EC-50K | md-Fulgor | TBD | TBD | TBD |
 
 ## Credits and citation
 

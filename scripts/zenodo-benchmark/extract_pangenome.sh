@@ -5,45 +5,29 @@
 #
 #   ./extract_pangenome.sh SE-10K.tar.zst /path/to/outdir
 #
+# Each genome is streamed from the archive directly into its own .gz
+# file: the plain FASTA is never staged on disk, so peak disk usage is
+# the final (gzipped) collection size. All checksums are verified.
+#
 # Then build with, e.g.:
 #   fulgor build -l /path/to/outdir/filenames.txt -o SE-10K -k 31 -m 19 ...
 #
-# Requires: zstd >= 1.4 (about 2 GiB of RAM to decompress, --long=31),
-# tar, gzip (pigz is used instead if available).
+# Requires: zstd >= 1.4 (about 2 GiB of RAM to decompress, --long=31)
+# and python3. pigz or gzip is used if available (faster); otherwise
+# Python's own gzip is the fallback.
 
 set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
-  grep '^#' "$0" | sed 's/^# \{0,1\}//' | head -12
+  grep '^#' "$0" | sed 's/^# \{0,1\}//' | head -16
   exit 2
 fi
 
-archive=$(readlink -f "$1")
+archive=$1
 outdir=$2
-mkdir -p "$outdir"
-outdir=$(readlink -f "$outdir")
+here=$(cd "$(dirname "$0")" && pwd)
 
 command -v zstd >/dev/null || { echo "zstd not found" >&2; exit 1; }
+command -v python3 >/dev/null || { echo "python3 not found" >&2; exit 1; }
 
-echo "extracting $archive ..."
-zstd -dc --long=31 -- "$archive" | tar -x -C "$outdir"
-
-[[ -f "$outdir/MANIFEST.txt" && -f "$outdir/SHA256SUMS.txt" ]] || {
-  echo "MANIFEST.txt / SHA256SUMS.txt missing: not a pangenome archive?" >&2
-  exit 1
-}
-
-echo "verifying checksums ..."
-(cd "$outdir" && sha256sum --quiet -c SHA256SUMS.txt)
-
-echo "gzipping genomes individually ..."
-gz=gzip
-command -v pigz >/dev/null && gz=pigz
-tr '\n' '\0' < "$outdir/MANIFEST.txt" \
-  | (cd "$outdir" && xargs -0 -n 64 -P "$(nproc)" "$gz" -f)
-
-awk -v d="$outdir" '{print d "/" $0 ".gz"}' "$outdir/MANIFEST.txt" \
-  > "$outdir/filenames.txt"
-
-n=$(wc -l < "$outdir/filenames.txt")
-echo "done: $n genomes; Fulgor file list: $outdir/filenames.txt"
+zstd -dc --long=31 -- "$archive" | python3 "$here/extract_pangenome.py" "$outdir"

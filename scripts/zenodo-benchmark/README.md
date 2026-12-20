@@ -29,7 +29,11 @@ is the disk space the collection takes after extraction, since the
 extraction script recompresses each genome individually with gzip —
 this is also the peak disk space needed to extract.
 
-Each archive is accompanied by a `.sha256` file with its checksum.
+Each archive is accompanied by a `.sha256` file with its SHA-256
+checksum. The files list the archive under the path it had when it was
+created, so `sha256sum -c` does not work as is: compare the first
+field instead, e.g. the output of `sha256sum SE-10K.tar.zst` against
+`cut -d' ' -f1 SE-10K.tar.zst.sha256`.
 
 Within each species, the collections are **nested prefixes**: SE-5K is
 the first 5,000 genomes of SE-10K, which is the first 10,000 of SE-50K
@@ -52,10 +56,11 @@ checksums of the plain FASTA).
 
 ## Getting the original data back
 
-Use the extraction script included in this record (also maintained in
-the Fulgor repository under `scripts/zenodo-benchmark/`). It requires
-`zstd` >= 1.4 (about 2 GiB of RAM for decompression) and `python3`;
-`pigz`/`gzip` are used automatically if present.
+Use the extraction script `extract_pangenome.sh`, available in the
+[`scripts/zenodo-benchmark/`](https://github.com/jermp/fulgor/tree/fixes/pre-v5/scripts/zenodo-benchmark)
+directory of the Fulgor repository. It requires `zstd` >= 1.4 (about 2
+GiB of RAM for decompression) and `python3`; `pigz`/`gzip` are used
+automatically if present.
 
 ```bash
 ./extract_pangenome.sh SE-10K.tar.zst SE-10K/
@@ -79,8 +84,8 @@ zstd -dc --long=31 SE-10K.tar.zst | tar -x
 ```
 
 The companion scripts `compress_pangenome.sh` and
-`make_pangenome_tar.py`, used to produce the archives, are included for
-reproducibility.
+`make_pangenome_tar.py`, used to produce the archives, are in the same
+directory, for reproducibility.
 
 ## Reference performance of Fulgor
 

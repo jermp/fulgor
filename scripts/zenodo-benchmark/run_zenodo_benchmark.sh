@@ -45,7 +45,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 
 K=31
 M=20
-RAM_GIB=${RAM_GIB:-8}
+RAM_GIB=${RAM_GIB:-16}
 FULGOR_BRANCH=${FULGOR_BRANCH:-fixes/pre-v5}
 # shellcheck disable=SC2206
 COLLECTIONS=(${COLLECTIONS:-SE-5K SE-10K SE-50K EC-5K EC-10K EC-50K})

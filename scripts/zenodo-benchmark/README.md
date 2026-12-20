@@ -68,7 +68,7 @@ verifies all checksums, and writes `SE-10K/filenames.txt` — the list of
 absolute paths, in canonical order, that Fulgor's builder takes:
 
 ```bash
-fulgor build -l SE-10K/filenames.txt -k 31 -m 20 -d tmp_dir -o SE-10K -g 8 -t 8 --verbose
+fulgor build -l SE-10K/filenames.txt -k 31 -m 20 -d tmp_dir -o SE-10K -g 16 -t 16 --verbose
 ```
 
 To decompress an archive manually instead, note that `--long=31` is

@@ -1,0 +1,4332 @@
+color -i /mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/index/EC-50K.fur -d /mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir -t 16 --verbose --meta --diff 
+.mfur file found, skipping meta partitioning
+2026-12-20 19:26:36: step 1. loading index to be partitioned
+2026-12-20 19:26:38: DONE
+2026-12-20 19:26:38: step 2. building differential partial/meta color sets
+ Partition 0 / 121
+2026-12-20 19:26:38: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:26:39: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 48.3299
+  ** ONLY clustering sketches took 13.7 seconds / 0.228333 minutes
+** clustering sketches took 14 seconds / 0.233333 minutes
+ == min_cluster_size = 0
+ == min_mse = 200.533
+  ** ONLY clustering sketches took 0.333 seconds / 0.00555 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 126.382
+  ** ONLY clustering sketches took 0.2 seconds / 0.00333333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.67286
+  ** ONLY clustering sketches took 6.838 seconds / 0.113967 minutes
+** clustering sketches took 6 seconds / 0.1 minutes
+Computed 34700 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 719733 color sets
+m_num_total_integers 34570215
+  total bits for ints = 181750528
+  total bits per offset = 7777808 (differences: 7261696, representatives: 516112)
+  offsets: 0.224986 bits/int
+  color sets: 5.25743 bits/int
+  ** building the color sets for partition 0 took 0 seconds / 0 minutes
+ Partition 1 / 121
+2026-12-20 19:27:02: step 2. build sketches
+** building sketches took 2 seconds / 0.0333333 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 1 seconds / 0.0166667 minutes
+2026-12-20 19:27:06: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 60.7424
+  ** ONLY clustering sketches took 70.754 seconds / 1.17923 minutes
+** clustering sketches took 72 seconds / 1.2 minutes
+ == min_cluster_size = 0
+ == min_mse = 199.577
+  ** ONLY clustering sketches took 1.973 seconds / 0.0328833 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 108.997
+  ** ONLY clustering sketches took 2.049 seconds / 0.03415 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 18.2019
+  ** ONLY clustering sketches took 34.316 seconds / 0.571933 minutes
+** clustering sketches took 34 seconds / 0.566667 minutes
+Computed 224602 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 3207697 color sets
+m_num_total_integers 269956908
+  total bits for ints = 1120312192
+  total bits per offset = 36224016 (differences: 32903200, representatives: 3320816)
+  offsets: 0.134184 bits/int
+  color sets: 4.14997 bits/int
+  ** building the color sets for partition 1 took 4 seconds / 0.0666667 minutes
+ Partition 2 / 121
+2026-12-20 19:29:02: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:29:03: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 44.6667
+  ** ONLY clustering sketches took 6.803 seconds / 0.113383 minutes
+** clustering sketches took 6 seconds / 0.1 minutes
+ == min_cluster_size = 0
+ == min_mse = 135.83
+  ** ONLY clustering sketches took 0.42 seconds / 0.007 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 103.921
+  ** ONLY clustering sketches took 0.072 seconds / 0.0012 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.18077
+  ** ONLY clustering sketches took 11.386 seconds / 0.189767 minutes
+** clustering sketches took 11 seconds / 0.183333 minutes
+Computed 22366 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 609675 color sets
+m_num_total_integers 36041102
+  total bits for ints = 130431808
+  total bits per offset = 6385232 (differences: 6048928, representatives: 336304)
+  offsets: 0.177165 bits/int
+  color sets: 3.61897 bits/int
+  ** building the color sets for partition 2 took 0 seconds / 0 minutes
+ Partition 3 / 121
+2026-12-20 19:29:23: step 2. build sketches
+** building sketches took 2 seconds / 0.0333333 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 1 seconds / 0.0166667 minutes
+2026-12-20 19:29:27: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 54.6367
+  ** ONLY clustering sketches took 72.429 seconds / 1.20715 minutes
+** clustering sketches took 73 seconds / 1.21667 minutes
+ == min_cluster_size = 0
+ == min_mse = 181.865
+  ** ONLY clustering sketches took 7.488 seconds / 0.1248 minutes
+** clustering sketches took 7 seconds / 0.116667 minutes
+ == min_cluster_size = 0
+ == min_mse = 130.341
+  ** ONLY clustering sketches took 5.667 seconds / 0.09445 minutes
+** clustering sketches took 5 seconds / 0.0833333 minutes
+ == min_cluster_size = 0
+ == min_mse = 23.1306
+  ** ONLY clustering sketches took 37.53 seconds / 0.6255 minutes
+** clustering sketches took 37 seconds / 0.616667 minutes
+Computed 266754 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 3351172 color sets
+m_num_total_integers 246957103
+  total bits for ints = 1035960064
+  total bits per offset = 37466272 (differences: 33542672, representatives: 3923600)
+  offsets: 0.151712 bits/int
+  color sets: 4.1949 bits/int
+  ** building the color sets for partition 3 took 3 seconds / 0.05 minutes
+ Partition 4 / 121
+2026-12-20 19:31:35: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:31:37: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 41.6631
+  ** ONLY clustering sketches took 43.266 seconds / 0.7211 minutes
+** clustering sketches took 43 seconds / 0.716667 minutes
+ == min_cluster_size = 0
+ == min_mse = 131.108
+  ** ONLY clustering sketches took 0.658 seconds / 0.0109667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 33.5377
+  ** ONLY clustering sketches took 4.26 seconds / 0.071 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+ == min_cluster_size = 0
+ == min_mse = 23.3275
+  ** ONLY clustering sketches took 25.435 seconds / 0.423917 minutes
+** clustering sketches took 25 seconds / 0.416667 minutes
+Computed 216720 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 2076765 color sets
+m_num_total_integers 184150427
+  total bits for ints = 568470144
+  total bits per offset = 23009600 (differences: 20008368, representatives: 3001232)
+  offsets: 0.12495 bits/int
+  color sets: 3.08699 bits/int
+  ** building the color sets for partition 4 took 1 seconds / 0.0166667 minutes
+ Partition 5 / 121
+2026-12-20 19:32:54: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:32:54: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 24.1511
+  ** ONLY clustering sketches took 1.942 seconds / 0.0323667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 130.029
+  ** ONLY clustering sketches took 0.047 seconds / 0.000783333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 76.3214
+  ** ONLY clustering sketches took 0.113 seconds / 0.00188333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 18.7645
+  ** ONLY clustering sketches took 1.701 seconds / 0.02835 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 5411 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 151872 color sets
+m_num_total_integers 4349435
+  total bits for ints = 20043712
+  total bits per offset = 1490800 (differences: 1411856, representatives: 78944)
+  offsets: 0.342757 bits/int
+  color sets: 4.60835 bits/int
+  ** building the color sets for partition 5 took 0 seconds / 0 minutes
+ Partition 6 / 121
+2026-12-20 19:32:58: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:32:59: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 31.6379
+  ** ONLY clustering sketches took 54.025 seconds / 0.900417 minutes
+** clustering sketches took 54 seconds / 0.9 minutes
+ == min_cluster_size = 0
+ == min_mse = 135.633
+  ** ONLY clustering sketches took 2.779 seconds / 0.0463167 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 116.155
+  ** ONLY clustering sketches took 1.475 seconds / 0.0245833 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 15.3037
+  ** ONLY clustering sketches took 17.991 seconds / 0.29985 minutes
+** clustering sketches took 18 seconds / 0.3 minutes
+Computed 165103 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 1776169 color sets
+m_num_total_integers 78874657
+  total bits for ints = 337040448
+  total bits per offset = 18668320 (differences: 16429024, representatives: 2239296)
+  offsets: 0.236683 bits/int
+  color sets: 4.27311 bits/int
+  ** building the color sets for partition 6 took 1 seconds / 0.0166667 minutes
+ Partition 7 / 121
+2026-12-20 19:34:17: step 2. build sketches
+** building sketches took 1 seconds / 0.0166667 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:34:19: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 35.1266
+  ** ONLY clustering sketches took 59.471 seconds / 0.991183 minutes
+** clustering sketches took 59 seconds / 0.983333 minutes
+ == min_cluster_size = 0
+ == min_mse = 132.69
+  ** ONLY clustering sketches took 5.96 seconds / 0.0993333 minutes
+** clustering sketches took 6 seconds / 0.1 minutes
+ == min_cluster_size = 0
+ == min_mse = 111.776
+  ** ONLY clustering sketches took 4.626 seconds / 0.0771 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+ == min_cluster_size = 0
+ == min_mse = 21.697
+  ** ONLY clustering sketches took 20.517 seconds / 0.34195 minutes
+** clustering sketches took 20 seconds / 0.333333 minutes
+Computed 239835 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 2205346 color sets
+m_num_total_integers 121296909
+  total bits for ints = 476235904
+  total bits per offset = 23856288 (differences: 20551408, representatives: 3304880)
+  offsets: 0.196677 bits/int
+  color sets: 3.9262 bits/int
+  ** building the color sets for partition 7 took 1 seconds / 0.0166667 minutes
+ Partition 8 / 121
+2026-12-20 19:35:52: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:35:54: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 35.7689
+  ** ONLY clustering sketches took 54.877 seconds / 0.914617 minutes
+** clustering sketches took 55 seconds / 0.916667 minutes
+ == min_cluster_size = 0
+ == min_mse = 132.779
+  ** ONLY clustering sketches took 5.282 seconds / 0.0880333 minutes
+** clustering sketches took 5 seconds / 0.0833333 minutes
+ == min_cluster_size = 0
+ == min_mse = 112.119
+  ** ONLY clustering sketches took 3.819 seconds / 0.06365 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 22.0254
+  ** ONLY clustering sketches took 16.194 seconds / 0.2699 minutes
+** clustering sketches took 16 seconds / 0.266667 minutes
+Computed 223641 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 1891656 color sets
+m_num_total_integers 105298403
+  total bits for ints = 397405568
+  total bits per offset = 20363312 (differences: 17388256, representatives: 2975056)
+  offsets: 0.193387 bits/int
+  color sets: 3.77409 bits/int
+  ** building the color sets for partition 8 took 0 seconds / 0 minutes
+ Partition 9 / 121
+2026-12-20 19:37:16: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:37:18: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 34.8036
+  ** ONLY clustering sketches took 38.945 seconds / 0.649083 minutes
+** clustering sketches took 39 seconds / 0.65 minutes
+ == min_cluster_size = 0
+ == min_mse = 119.467
+  ** ONLY clustering sketches took 4.554 seconds / 0.0759 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+ == min_cluster_size = 0
+ == min_mse = 86.4397
+  ** ONLY clustering sketches took 4.472 seconds / 0.0745333 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+ == min_cluster_size = 0
+ == min_mse = 23.645
+  ** ONLY clustering sketches took 22.655 seconds / 0.377583 minutes
+** clustering sketches took 22 seconds / 0.366667 minutes
+Computed 166288 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 1715225 color sets
+m_num_total_integers 83312992
+  total bits for ints = 321331776
+  total bits per offset = 18011936 (differences: 15774288, representatives: 2237648)
+  offsets: 0.216196 bits/int
+  color sets: 3.85692 bits/int
+  ** building the color sets for partition 9 took 1 seconds / 0.0166667 minutes
+ Partition 10 / 121
+2026-12-20 19:38:30: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:38:31: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 38.8568
+  ** ONLY clustering sketches took 12.7 seconds / 0.211667 minutes
+** clustering sketches took 12 seconds / 0.2 minutes
+ == min_cluster_size = 0
+ == min_mse = 118.127
+  ** ONLY clustering sketches took 1.18 seconds / 0.0196667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 88.9682
+  ** ONLY clustering sketches took 1.424 seconds / 0.0237333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 34.3143
+  ** ONLY clustering sketches took 2.361 seconds / 0.03935 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+Computed 41742 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 573509 color sets
+m_num_total_integers 18870750
+  total bits for ints = 97886016
+  total bits per offset = 5892464 (differences: 5319136, representatives: 573328)
+  offsets: 0.312254 bits/int
+  color sets: 5.18718 bits/int
+  ** building the color sets for partition 10 took 0 seconds / 0 minutes
+ Partition 11 / 121
+2026-12-20 19:38:49: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:38:50: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 27.494
+  ** ONLY clustering sketches took 25.208 seconds / 0.420133 minutes
+** clustering sketches took 25 seconds / 0.416667 minutes
+ == min_cluster_size = 0
+ == min_mse = 89.3904
+  ** ONLY clustering sketches took 1.838 seconds / 0.0306333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 82.4592
+  ** ONLY clustering sketches took 1.096 seconds / 0.0182667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 22.9984
+  ** ONLY clustering sketches took 4.768 seconds / 0.0794667 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+Computed 76080 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 851875 color sets
+m_num_total_integers 21572254
+  total bits for ints = 111689920
+  total bits per offset = 8506272 (differences: 7516416, representatives: 989856)
+  offsets: 0.394315 bits/int
+  color sets: 5.17748 bits/int
+  ** building the color sets for partition 11 took 0 seconds / 0 minutes
+ Partition 12 / 121
+2026-12-20 19:39:23: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:39:24: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 27.5671
+  ** ONLY clustering sketches took 36.049 seconds / 0.600817 minutes
+** clustering sketches took 36 seconds / 0.6 minutes
+ == min_cluster_size = 0
+ == min_mse = 92.857
+  ** ONLY clustering sketches took 5.037 seconds / 0.08395 minutes
+** clustering sketches took 5 seconds / 0.0833333 minutes
+ == min_cluster_size = 0
+ == min_mse = 82.9387
+  ** ONLY clustering sketches took 3.822 seconds / 0.0637 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 24.3985
+  ** ONLY clustering sketches took 14.618 seconds / 0.243633 minutes
+** clustering sketches took 14 seconds / 0.233333 minutes
+Computed 153887 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 1514288 color sets
+m_num_total_integers 53416666
+  total bits for ints = 225326848
+  total bits per offset = 15410336 (differences: 13409872, representatives: 2000464)
+  offsets: 0.288493 bits/int
+  color sets: 4.21829 bits/int
+  ** building the color sets for partition 12 took 0 seconds / 0 minutes
+ Partition 13 / 121
+2026-12-20 19:40:25: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:40:25: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 21.0402
+  ** ONLY clustering sketches took 2.131 seconds / 0.0355167 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 54.3312
+  ** ONLY clustering sketches took 0.09 seconds / 0.0015 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 68.6912
+  ** ONLY clustering sketches took 0.033 seconds / 0.00055 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.3144
+  ** ONLY clustering sketches took 0.771 seconds / 0.01285 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 5847 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 104883 color sets
+m_num_total_integers 2082516
+  total bits for ints = 10565952
+  total bits per offset = 994144 (differences: 915120, representatives: 79024)
+  offsets: 0.477376 bits/int
+  color sets: 5.07365 bits/int
+  ** building the color sets for partition 13 took 0 seconds / 0 minutes
+ Partition 14 / 121
+2026-12-20 19:40:29: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:40:29: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 26.1116
+  ** ONLY clustering sketches took 25.001 seconds / 0.416683 minutes
+** clustering sketches took 25 seconds / 0.416667 minutes
+ == min_cluster_size = 0
+ == min_mse = 89.2986
+  ** ONLY clustering sketches took 2.316 seconds / 0.0386 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 72.0898
+  ** ONLY clustering sketches took 1.714 seconds / 0.0285667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 18.2946
+  ** ONLY clustering sketches took 7.001 seconds / 0.116683 minutes
+** clustering sketches took 7 seconds / 0.116667 minutes
+Computed 101378 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 873405 color sets
+m_num_total_integers 29229772
+  total bits for ints = 121740736
+  total bits per offset = 8854896 (differences: 7562656, representatives: 1292240)
+  offsets: 0.302941 bits/int
+  color sets: 4.16496 bits/int
+  ** building the color sets for partition 14 took 0 seconds / 0 minutes
+ Partition 15 / 121
+2026-12-20 19:41:06: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:41:07: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 21.6783
+  ** ONLY clustering sketches took 30.672 seconds / 0.5112 minutes
+** clustering sketches took 30 seconds / 0.5 minutes
+ == min_cluster_size = 0
+ == min_mse = 78.9034
+  ** ONLY clustering sketches took 1.978 seconds / 0.0329667 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 67.1094
+  ** ONLY clustering sketches took 1.408 seconds / 0.0234667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 16.1643
+  ** ONLY clustering sketches took 11.53 seconds / 0.192167 minutes
+** clustering sketches took 11 seconds / 0.183333 minutes
+Computed 127002 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 1079956 color sets
+m_num_total_integers 36061656
+  total bits for ints = 139322944
+  total bits per offset = 10854992 (differences: 9249280, representatives: 1605712)
+  offsets: 0.301012 bits/int
+  color sets: 3.86346 bits/int
+  ** building the color sets for partition 15 took 0 seconds / 0 minutes
+ Partition 16 / 121
+2026-12-20 19:41:54: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:41:54: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 23.6398
+  ** ONLY clustering sketches took 6.698 seconds / 0.111633 minutes
+** clustering sketches took 6 seconds / 0.1 minutes
+ == min_cluster_size = 0
+ == min_mse = 73.8082
+  ** ONLY clustering sketches took 0.548 seconds / 0.00913333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 60.5231
+  ** ONLY clustering sketches took 0.667 seconds / 0.0111167 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 18.6713
+  ** ONLY clustering sketches took 3.109 seconds / 0.0518167 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+Computed 33447 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 327864 color sets
+m_num_total_integers 10375941
+  total bits for ints = 40101120
+  total bits per offset = 3262384 (differences: 2835344, representatives: 427040)
+  offsets: 0.314418 bits/int
+  color sets: 3.86482 bits/int
+  ** building the color sets for partition 16 took 0 seconds / 0 minutes
+ Partition 17 / 121
+2026-12-20 19:42:05: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:42:05: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 12.6678
+  ** ONLY clustering sketches took 1.498 seconds / 0.0249667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 51.5301
+  ** ONLY clustering sketches took 0.011 seconds / 0.000183333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 50.4716
+  ** ONLY clustering sketches took 0.03 seconds / 0.0005 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.3226
+  ** ONLY clustering sketches took 0.916 seconds / 0.0152667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 5969 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 70175 color sets
+m_num_total_integers 1483399
+  total bits for ints = 5923392
+  total bits per offset = 655008 (differences: 579248, representatives: 75760)
+  offsets: 0.441559 bits/int
+  color sets: 3.99312 bits/int
+  ** building the color sets for partition 17 took 0 seconds / 0 minutes
+ Partition 18 / 121
+2026-12-20 19:42:08: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:42:08: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 16.1253
+  ** ONLY clustering sketches took 11.949 seconds / 0.19915 minutes
+** clustering sketches took 12 seconds / 0.2 minutes
+ == min_cluster_size = 0
+ == min_mse = 57.5444
+  ** ONLY clustering sketches took 0.569 seconds / 0.00948333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 45.573
+  ** ONLY clustering sketches took 0.516 seconds / 0.0086 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 14.8108
+  ** ONLY clustering sketches took 3.172 seconds / 0.0528667 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+Computed 39877 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 459038 color sets
+m_num_total_integers 9275552
+  total bits for ints = 43777472
+  total bits per offset = 4360032 (differences: 3855088, representatives: 504944)
+  offsets: 0.470056 bits/int
+  color sets: 4.71966 bits/int
+  ** building the color sets for partition 18 took 0 seconds / 0 minutes
+ Partition 19 / 121
+2026-12-20 19:42:25: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:42:26: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 17.4192
+  ** ONLY clustering sketches took 31.96 seconds / 0.532667 minutes
+** clustering sketches took 32 seconds / 0.533333 minutes
+ == min_cluster_size = 0
+ == min_mse = 57.0314
+  ** ONLY clustering sketches took 2.864 seconds / 0.0477333 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 48.7231
+  ** ONLY clustering sketches took 2.213 seconds / 0.0368833 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 15.7926
+  ** ONLY clustering sketches took 10.127 seconds / 0.168783 minutes
+** clustering sketches took 10 seconds / 0.166667 minutes
+Computed 130696 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 1223725 color sets
+m_num_total_integers 29386135
+  total bits for ints = 130188864
+  total bits per offset = 11937264 (differences: 10301344, representatives: 1635920)
+  offsets: 0.406221 bits/int
+  color sets: 4.43028 bits/int
+  ** building the color sets for partition 19 took 0 seconds / 0 minutes
+ Partition 20 / 121
+2026-12-20 19:43:14: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:43:14: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 15.2628
+  ** ONLY clustering sketches took 22.267 seconds / 0.371117 minutes
+** clustering sketches took 22 seconds / 0.366667 minutes
+ == min_cluster_size = 0
+ == min_mse = 50.7891
+  ** ONLY clustering sketches took 2.019 seconds / 0.03365 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 53.6025
+  ** ONLY clustering sketches took 0.697 seconds / 0.0116167 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.1572
+  ** ONLY clustering sketches took 6.392 seconds / 0.106533 minutes
+** clustering sketches took 6 seconds / 0.1 minutes
+Computed 91035 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 725629 color sets
+m_num_total_integers 16565346
+  total bits for ints = 71264512
+  total bits per offset = 7015632 (differences: 5913792, representatives: 1101840)
+  offsets: 0.423513 bits/int
+  color sets: 4.30202 bits/int
+  ** building the color sets for partition 20 took 0 seconds / 0 minutes
+ Partition 21 / 121
+2026-12-20 19:43:46: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:43:47: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 20.1852
+  ** ONLY clustering sketches took 27.828 seconds / 0.4638 minutes
+** clustering sketches took 28 seconds / 0.466667 minutes
+ == min_cluster_size = 0
+ == min_mse = 51.2866
+  ** ONLY clustering sketches took 4.5 seconds / 0.075 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+ == min_cluster_size = 0
+ == min_mse = 38.8711
+  ** ONLY clustering sketches took 5.19 seconds / 0.0865 minutes
+** clustering sketches took 5 seconds / 0.0833333 minutes
+ == min_cluster_size = 0
+ == min_mse = 18.9991
+  ** ONLY clustering sketches took 13.242 seconds / 0.2207 minutes
+** clustering sketches took 13 seconds / 0.216667 minutes
+Computed 209609 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 1298344 color sets
+m_num_total_integers 48389761
+  total bits for ints = 171376576
+  total bits per offset = 13212192 (differences: 10662320, representatives: 2549872)
+  offsets: 0.273037 bits/int
+  color sets: 3.54159 bits/int
+  ** building the color sets for partition 21 took 0 seconds / 0 minutes
+ Partition 22 / 121
+2026-12-20 19:44:39: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:44:40: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 19.2688
+  ** ONLY clustering sketches took 9.314 seconds / 0.155233 minutes
+** clustering sketches took 9 seconds / 0.15 minutes
+ == min_cluster_size = 0
+ == min_mse = 54.4642
+  ** ONLY clustering sketches took 1.554 seconds / 0.0259 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 46.8393
+  ** ONLY clustering sketches took 1.29 seconds / 0.0215 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 15.3718
+  ** ONLY clustering sketches took 3.707 seconds / 0.0617833 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+Computed 35153 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 532249 color sets
+m_num_total_integers 10115294
+  total bits for ints = 54036544
+  total bits per offset = 5065056 (differences: 4604720, representatives: 460336)
+  offsets: 0.500732 bits/int
+  color sets: 5.34206 bits/int
+  ** building the color sets for partition 22 took 0 seconds / 0 minutes
+ Partition 23 / 121
+2026-12-20 19:44:56: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:44:56: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 5.81296
+  ** ONLY clustering sketches took 2.25 seconds / 0.0375 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 48.3661
+  ** ONLY clustering sketches took 0.078 seconds / 0.0013 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.0343
+  ** ONLY clustering sketches took 1.267 seconds / 0.0211167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.8331
+  ** ONLY clustering sketches took 2.098 seconds / 0.0349667 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+Computed 15519 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 142287 color sets
+m_num_total_integers 4127433
+  total bits for ints = 10808000
+  total bits per offset = 1314864 (differences: 1128672, representatives: 186192)
+  offsets: 0.318567 bits/int
+  color sets: 2.61858 bits/int
+  ** building the color sets for partition 23 took 0 seconds / 0 minutes
+ Partition 24 / 121
+2026-12-20 19:45:02: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:45:02: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 7.48806
+  ** ONLY clustering sketches took 0.533 seconds / 0.00888333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 34.5233
+  ** ONLY clustering sketches took 0.003 seconds / 5e-05 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 28.8551
+  ** ONLY clustering sketches took 0.012 seconds / 0.0002 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.20352
+  ** ONLY clustering sketches took 1.25 seconds / 0.0208333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 4168 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 66315 color sets
+m_num_total_integers 1396132
+  total bits for ints = 4437440
+  total bits per offset = 594144 (differences: 540464, representatives: 53680)
+  offsets: 0.425564 bits/int
+  color sets: 3.17838 bits/int
+  ** building the color sets for partition 24 took 0 seconds / 0 minutes
+ Partition 25 / 121
+2026-12-20 19:45:04: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:45:04: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 18.9771
+  ** ONLY clustering sketches took 13.598 seconds / 0.226633 minutes
+** clustering sketches took 13 seconds / 0.216667 minutes
+ == min_cluster_size = 0
+ == min_mse = 46.3571
+  ** ONLY clustering sketches took 1.48 seconds / 0.0246667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 35.4401
+  ** ONLY clustering sketches took 2.005 seconds / 0.0334167 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 17.7431
+  ** ONLY clustering sketches took 5.016 seconds / 0.0836 minutes
+** clustering sketches took 5 seconds / 0.0833333 minutes
+Computed 48625 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 717206 color sets
+m_num_total_integers 13407502
+  total bits for ints = 69558208
+  total bits per offset = 6775392 (differences: 6144096, representatives: 631296)
+  offsets: 0.505343 bits/int
+  color sets: 5.18801 bits/int
+  ** building the color sets for partition 25 took 0 seconds / 0 minutes
+ Partition 26 / 121
+2026-12-20 19:45:27: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:45:27: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 11.964
+  ** ONLY clustering sketches took 1.489 seconds / 0.0248167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 32.6649
+  ** ONLY clustering sketches took 0.102 seconds / 0.0017 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 26.6903
+  ** ONLY clustering sketches took 0.111 seconds / 0.00185 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.62937
+  ** ONLY clustering sketches took 0.77 seconds / 0.0128333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 6160 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 70456 color sets
+m_num_total_integers 1309378
+  total bits for ints = 5543872
+  total bits per offset = 651056 (differences: 573984, representatives: 77072)
+  offsets: 0.497225 bits/int
+  color sets: 4.23397 bits/int
+  ** building the color sets for partition 26 took 0 seconds / 0 minutes
+ Partition 27 / 121
+2026-12-20 19:45:30: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:45:30: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 11.7105
+  ** ONLY clustering sketches took 2.78 seconds / 0.0463333 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 39.553
+  ** ONLY clustering sketches took 0.104 seconds / 0.00173333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 27.1738
+  ** ONLY clustering sketches took 0.06 seconds / 0.001 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.86324
+  ** ONLY clustering sketches took 0.902 seconds / 0.0150333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 10970 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 108231 color sets
+m_num_total_integers 1895653
+  total bits for ints = 8463104
+  total bits per offset = 1002352 (differences: 868864, representatives: 133488)
+  offsets: 0.528763 bits/int
+  color sets: 4.46448 bits/int
+  ** building the color sets for partition 27 took 0 seconds / 0 minutes
+ Partition 28 / 121
+2026-12-20 19:45:34: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:45:35: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 12.5894
+  ** ONLY clustering sketches took 23.25 seconds / 0.3875 minutes
+** clustering sketches took 23 seconds / 0.383333 minutes
+ == min_cluster_size = 0
+ == min_mse = 44.961
+  ** ONLY clustering sketches took 3.565 seconds / 0.0594167 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 43.8251
+  ** ONLY clustering sketches took 2.454 seconds / 0.0409 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.5528
+  ** ONLY clustering sketches took 9.427 seconds / 0.157117 minutes
+** clustering sketches took 9 seconds / 0.15 minutes
+Computed 140205 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 910621 color sets
+m_num_total_integers 25995201
+  total bits for ints = 90677376
+  total bits per offset = 8903328 (differences: 7244224, representatives: 1659104)
+  offsets: 0.342499 bits/int
+  color sets: 3.48824 bits/int
+  ** building the color sets for partition 28 took 0 seconds / 0 minutes
+ Partition 29 / 121
+2026-12-20 19:46:14: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:46:14: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 13.4996
+  ** ONLY clustering sketches took 7.779 seconds / 0.12965 minutes
+** clustering sketches took 7 seconds / 0.116667 minutes
+ == min_cluster_size = 0
+ == min_mse = 44.4454
+  ** ONLY clustering sketches took 1.524 seconds / 0.0254 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 39.7356
+  ** ONLY clustering sketches took 0.999 seconds / 0.01665 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.7314
+  ** ONLY clustering sketches took 2.32 seconds / 0.0386667 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+Computed 40157 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 340964 color sets
+m_num_total_integers 7140973
+  total bits for ints = 31845120
+  total bits per offset = 3261056 (differences: 2773520, representatives: 487536)
+  offsets: 0.456668 bits/int
+  color sets: 4.45949 bits/int
+  ** building the color sets for partition 29 took 0 seconds / 0 minutes
+ Partition 30 / 121
+2026-12-20 19:46:27: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:46:27: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 13.247
+  ** ONLY clustering sketches took 9.51 seconds / 0.1585 minutes
+** clustering sketches took 9 seconds / 0.15 minutes
+ == min_cluster_size = 0
+ == min_mse = 43.432
+  ** ONLY clustering sketches took 1.595 seconds / 0.0265833 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 37.2124
+  ** ONLY clustering sketches took 0.851 seconds / 0.0141833 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.57787
+  ** ONLY clustering sketches took 3.896 seconds / 0.0649333 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+Computed 44766 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 399870 color sets
+m_num_total_integers 7947967
+  total bits for ints = 35192064
+  total bits per offset = 3779136 (differences: 3236432, representatives: 542704)
+  offsets: 0.475485 bits/int
+  color sets: 4.42781 bits/int
+  ** building the color sets for partition 30 took 0 seconds / 0 minutes
+ Partition 31 / 121
+2026-12-20 19:46:44: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:46:44: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 11.381
+  ** ONLY clustering sketches took 11.633 seconds / 0.193883 minutes
+** clustering sketches took 11 seconds / 0.183333 minutes
+ == min_cluster_size = 0
+ == min_mse = 43.3495
+  ** ONLY clustering sketches took 1.077 seconds / 0.01795 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 35.6377
+  ** ONLY clustering sketches took 0.842 seconds / 0.0140333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.89305
+  ** ONLY clustering sketches took 6.332 seconds / 0.105533 minutes
+** clustering sketches took 6 seconds / 0.1 minutes
+Computed 50055 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 587909 color sets
+m_num_total_integers 11607626
+  total bits for ints = 53148416
+  total bits per offset = 5530896 (differences: 4899072, representatives: 631824)
+  offsets: 0.476488 bits/int
+  color sets: 4.57875 bits/int
+  ** building the color sets for partition 31 took 0 seconds / 0 minutes
+ Partition 32 / 121
+2026-12-20 19:47:04: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:47:05: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 16.1741
+  ** ONLY clustering sketches took 14.7 seconds / 0.245 minutes
+** clustering sketches took 14 seconds / 0.233333 minutes
+ == min_cluster_size = 0
+ == min_mse = 37.638
+  ** ONLY clustering sketches took 3.444 seconds / 0.0574 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 27.5555
+  ** ONLY clustering sketches took 3.568 seconds / 0.0594667 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 15.4948
+  ** ONLY clustering sketches took 4.833 seconds / 0.08055 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+Computed 76630 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 771333 color sets
+m_num_total_integers 17414240
+  total bits for ints = 81833216
+  total bits per offset = 7500560 (differences: 6533472, representatives: 967088)
+  offsets: 0.430714 bits/int
+  color sets: 4.69921 bits/int
+  ** building the color sets for partition 32 took 0 seconds / 0 minutes
+ Partition 33 / 121
+2026-12-20 19:47:32: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:47:32: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 11.1779
+  ** ONLY clustering sketches took 1.069 seconds / 0.0178167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 35.6996
+  ** ONLY clustering sketches took 0.021 seconds / 0.00035 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 32.1811
+  ** ONLY clustering sketches took 0.011 seconds / 0.000183333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.09883
+  ** ONLY clustering sketches took 0.306 seconds / 0.0051 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 4230 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 41086 color sets
+m_num_total_integers 611973
+  total bits for ints = 2766784
+  total bits per offset = 374288 (differences: 323072, representatives: 51216)
+  offsets: 0.611609 bits/int
+  color sets: 4.52109 bits/int
+  ** building the color sets for partition 33 took 0 seconds / 0 minutes
+ Partition 34 / 121
+2026-12-20 19:47:34: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:47:34: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 12.2449
+  ** ONLY clustering sketches took 7.287 seconds / 0.12145 minutes
+** clustering sketches took 7 seconds / 0.116667 minutes
+ == min_cluster_size = 0
+ == min_mse = 42.1771
+  ** ONLY clustering sketches took 0.911 seconds / 0.0151833 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 35.979
+  ** ONLY clustering sketches took 0.748 seconds / 0.0124667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 12.3756
+  ** ONLY clustering sketches took 2.053 seconds / 0.0342167 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+Computed 30804 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 322243 color sets
+m_num_total_integers 5822629
+  total bits for ints = 28008576
+  total bits per offset = 3023984 (differences: 2642752, representatives: 381232)
+  offsets: 0.51935 bits/int
+  color sets: 4.8103 bits/int
+  ** building the color sets for partition 34 took 0 seconds / 0 minutes
+ Partition 35 / 121
+2026-12-20 19:47:45: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:47:45: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 12.1131
+  ** ONLY clustering sketches took 0.48 seconds / 0.008 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 37.9005
+  ** ONLY clustering sketches took 0.054 seconds / 0.0009 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 26.9635
+  ** ONLY clustering sketches took 0.081 seconds / 0.00135 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.13596
+  ** ONLY clustering sketches took 1.422 seconds / 0.0237 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 4764 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 71329 color sets
+m_num_total_integers 1496741
+  total bits for ints = 5323072
+  total bits per offset = 649120 (differences: 587728, representatives: 61392)
+  offsets: 0.433689 bits/int
+  color sets: 3.55644 bits/int
+  ** building the color sets for partition 35 took 0 seconds / 0 minutes
+ Partition 36 / 121
+2026-12-20 19:47:47: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:47:48: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 15.446
+  ** ONLY clustering sketches took 10.777 seconds / 0.179617 minutes
+** clustering sketches took 10 seconds / 0.166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 42.8762
+  ** ONLY clustering sketches took 2.289 seconds / 0.03815 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 35.6135
+  ** ONLY clustering sketches took 1.851 seconds / 0.03085 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 14.3004
+  ** ONLY clustering sketches took 3.371 seconds / 0.0561833 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+Computed 59274 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 530342 color sets
+m_num_total_integers 11373002
+  total bits for ints = 51862656
+  total bits per offset = 5102432 (differences: 4373968, representatives: 728464)
+  offsets: 0.448644 bits/int
+  color sets: 4.56016 bits/int
+  ** building the color sets for partition 36 took 0 seconds / 0 minutes
+ Partition 37 / 121
+2026-12-20 19:48:07: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:48:07: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 10.5439
+  ** ONLY clustering sketches took 8.132 seconds / 0.135533 minutes
+** clustering sketches took 8 seconds / 0.133333 minutes
+ == min_cluster_size = 0
+ == min_mse = 37.8232
+  ** ONLY clustering sketches took 0.643 seconds / 0.0107167 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 33.537
+  ** ONLY clustering sketches took 0.316 seconds / 0.00526667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.9161
+  ** ONLY clustering sketches took 1.687 seconds / 0.0281167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 26367 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 286275 color sets
+m_num_total_integers 4287045
+  total bits for ints = 22035776
+  total bits per offset = 2633584 (differences: 2310960, representatives: 322624)
+  offsets: 0.614312 bits/int
+  color sets: 5.14009 bits/int
+  ** building the color sets for partition 37 took 0 seconds / 0 minutes
+ Partition 38 / 121
+2026-12-20 19:48:18: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:48:18: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 12.9581
+  ** ONLY clustering sketches took 15.158 seconds / 0.252633 minutes
+** clustering sketches took 15 seconds / 0.25 minutes
+ == min_cluster_size = 0
+ == min_mse = 40.4078
+  ** ONLY clustering sketches took 2.337 seconds / 0.03895 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 37.1037
+  ** ONLY clustering sketches took 1.858 seconds / 0.0309667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.7429
+  ** ONLY clustering sketches took 6.396 seconds / 0.1066 minutes
+** clustering sketches took 6 seconds / 0.1 minutes
+Computed 94515 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 629465 color sets
+m_num_total_integers 15951821
+  total bits for ints = 58971328
+  total bits per offset = 6082752 (differences: 4968096, representatives: 1114656)
+  offsets: 0.38132 bits/int
+  color sets: 3.69684 bits/int
+  ** building the color sets for partition 38 took 0 seconds / 0 minutes
+ Partition 39 / 121
+2026-12-20 19:48:45: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:48:45: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 10.7848
+  ** ONLY clustering sketches took 3.575 seconds / 0.0595833 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 32.3187
+  ** ONLY clustering sketches took 0.23 seconds / 0.00383333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 30.7621
+  ** ONLY clustering sketches took 0.105 seconds / 0.00175 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.37764
+  ** ONLY clustering sketches took 1.028 seconds / 0.0171333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 14500 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 138529 color sets
+m_num_total_integers 2136050
+  total bits for ints = 10035456
+  total bits per offset = 1269792 (differences: 1095872, representatives: 173920)
+  offsets: 0.594458 bits/int
+  color sets: 4.69814 bits/int
+  ** building the color sets for partition 39 took 0 seconds / 0 minutes
+ Partition 40 / 121
+2026-12-20 19:48:50: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:48:50: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 10.7989
+  ** ONLY clustering sketches took 5.497 seconds / 0.0916167 minutes
+** clustering sketches took 5 seconds / 0.0833333 minutes
+ == min_cluster_size = 0
+ == min_mse = 36.6524
+  ** ONLY clustering sketches took 0.537 seconds / 0.00895 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 32.1764
+  ** ONLY clustering sketches took 0.276 seconds / 0.0046 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.89268
+  ** ONLY clustering sketches took 1.585 seconds / 0.0264167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 20057 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 233718 color sets
+m_num_total_integers 3328389
+  total bits for ints = 17395392
+  total bits per offset = 2135680 (differences: 1888720, representatives: 246960)
+  offsets: 0.641656 bits/int
+  color sets: 5.22637 bits/int
+  ** building the color sets for partition 40 took 0 seconds / 0 minutes
+ Partition 41 / 121
+2026-12-20 19:48:58: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:48:58: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 11.6837
+  ** ONLY clustering sketches took 7.795 seconds / 0.129917 minutes
+** clustering sketches took 7 seconds / 0.116667 minutes
+ == min_cluster_size = 0
+ == min_mse = 35.0101
+  ** ONLY clustering sketches took 0.97 seconds / 0.0161667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 33.3559
+  ** ONLY clustering sketches took 0.589 seconds / 0.00981667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.2486
+  ** ONLY clustering sketches took 1.897 seconds / 0.0316167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 38729 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 298805 color sets
+m_num_total_integers 5166452
+  total bits for ints = 24601088
+  total bits per offset = 2810544 (differences: 2352320, representatives: 458224)
+  offsets: 0.543999 bits/int
+  color sets: 4.7617 bits/int
+  ** building the color sets for partition 41 took 0 seconds / 0 minutes
+ Partition 42 / 121
+2026-12-20 19:49:10: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:49:10: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 13.6039
+  ** ONLY clustering sketches took 7.303 seconds / 0.121717 minutes
+** clustering sketches took 7 seconds / 0.116667 minutes
+ == min_cluster_size = 0
+ == min_mse = 37.4634
+  ** ONLY clustering sketches took 1.393 seconds / 0.0232167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 34.8782
+  ** ONLY clustering sketches took 0.992 seconds / 0.0165333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 12.0351
+  ** ONLY clustering sketches took 1.453 seconds / 0.0242167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 29752 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 357269 color sets
+m_num_total_integers 5523140
+  total bits for ints = 29796480
+  total bits per offset = 3317072 (differences: 2943472, representatives: 373600)
+  offsets: 0.600577 bits/int
+  color sets: 5.39484 bits/int
+  ** building the color sets for partition 42 took 0 seconds / 0 minutes
+ Partition 43 / 121
+2026-12-20 19:49:22: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:49:22: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 12.0891
+  ** ONLY clustering sketches took 3.011 seconds / 0.0501833 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 35.7838
+  ** ONLY clustering sketches took 0.424 seconds / 0.00706667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 34.4697
+  ** ONLY clustering sketches took 0.173 seconds / 0.00288333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.07716
+  ** ONLY clustering sketches took 1.412 seconds / 0.0235333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 12268 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 156852 color sets
+m_num_total_integers 2390839
+  total bits for ints = 11617984
+  total bits per offset = 1429488 (differences: 1276080, representatives: 153408)
+  offsets: 0.597902 bits/int
+  color sets: 4.85938 bits/int
+  ** building the color sets for partition 43 took 0 seconds / 0 minutes
+ Partition 44 / 121
+2026-12-20 19:49:27: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:49:27: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 11.8756
+  ** ONLY clustering sketches took 5.432 seconds / 0.0905333 minutes
+** clustering sketches took 5 seconds / 0.0833333 minutes
+ == min_cluster_size = 0
+ == min_mse = 35.8764
+  ** ONLY clustering sketches took 0.598 seconds / 0.00996667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 30.7
+  ** ONLY clustering sketches took 0.361 seconds / 0.00601667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.9212
+  ** ONLY clustering sketches took 1.04 seconds / 0.0173333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 26030 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 192485 color sets
+m_num_total_integers 3248082
+  total bits for ints = 15084992
+  total bits per offset = 1801216 (differences: 1495648, representatives: 305568)
+  offsets: 0.554548 bits/int
+  color sets: 4.64428 bits/int
+  ** building the color sets for partition 44 took 0 seconds / 0 minutes
+ Partition 45 / 121
+2026-12-20 19:49:35: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:49:35: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 12.5883
+  ** ONLY clustering sketches took 3.012 seconds / 0.0502 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 18.1777
+  ** ONLY clustering sketches took 0.184 seconds / 0.00306667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 12.3529
+  ** ONLY clustering sketches took 0.979 seconds / 0.0163167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.4749
+  ** ONLY clustering sketches took 1.896 seconds / 0.0316 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 16330 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 210298 color sets
+m_num_total_integers 3353725
+  total bits for ints = 15201984
+  total bits per offset = 1908880 (differences: 1705568, representatives: 203312)
+  offsets: 0.569182 bits/int
+  color sets: 4.53287 bits/int
+  ** building the color sets for partition 45 took 0 seconds / 0 minutes
+ Partition 46 / 121
+2026-12-20 19:49:41: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:49:41: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 10.0228
+  ** ONLY clustering sketches took 6.86 seconds / 0.114333 minutes
+** clustering sketches took 6 seconds / 0.1 minutes
+ == min_cluster_size = 0
+ == min_mse = 31.8369
+  ** ONLY clustering sketches took 0.696 seconds / 0.0116 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 26.1869
+  ** ONLY clustering sketches took 0.661 seconds / 0.0110167 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.76517
+  ** ONLY clustering sketches took 2.125 seconds / 0.0354167 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+Computed 30569 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 311413 color sets
+m_num_total_integers 5036877
+  total bits for ints = 23854912
+  total bits per offset = 2868368 (differences: 2497808, representatives: 370560)
+  offsets: 0.569474 bits/int
+  color sets: 4.73605 bits/int
+  ** building the color sets for partition 46 took 0 seconds / 0 minutes
+ Partition 47 / 121
+2026-12-20 19:49:52: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:49:52: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 12.1089
+  ** ONLY clustering sketches took 4.881 seconds / 0.08135 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+ == min_cluster_size = 0
+ == min_mse = 33.4973
+  ** ONLY clustering sketches took 1.269 seconds / 0.02115 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 28.753
+  ** ONLY clustering sketches took 0.912 seconds / 0.0152 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 12.5436
+  ** ONLY clustering sketches took 1.063 seconds / 0.0177167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 29295 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 225694 color sets
+m_num_total_integers 4394568
+  total bits for ints = 19040256
+  total bits per offset = 2131616 (differences: 1783904, representatives: 347712)
+  offsets: 0.485057 bits/int
+  color sets: 4.33268 bits/int
+  ** building the color sets for partition 47 took 0 seconds / 0 minutes
+ Partition 48 / 121
+2026-12-20 19:50:00: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:50:01: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 11.1831
+  ** ONLY clustering sketches took 3.35 seconds / 0.0558333 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 31.7703
+  ** ONLY clustering sketches took 0.481 seconds / 0.00801667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 29.1686
+  ** ONLY clustering sketches took 0.375 seconds / 0.00625 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.47097
+  ** ONLY clustering sketches took 1.894 seconds / 0.0315667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 17138 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 183134 color sets
+m_num_total_integers 3000795
+  total bits for ints = 13173376
+  total bits per offset = 1670208 (differences: 1462336, representatives: 207872)
+  offsets: 0.556589 bits/int
+  color sets: 4.38996 bits/int
+  ** building the color sets for partition 48 took 0 seconds / 0 minutes
+ Partition 49 / 121
+2026-12-20 19:50:07: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:50:07: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 9.66854
+  ** ONLY clustering sketches took 10.977 seconds / 0.18295 minutes
+** clustering sketches took 11 seconds / 0.183333 minutes
+ == min_cluster_size = 0
+ == min_mse = 31.5135
+  ** ONLY clustering sketches took 1.229 seconds / 0.0204833 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 30.1389
+  ** ONLY clustering sketches took 0.876 seconds / 0.0146 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.59063
+  ** ONLY clustering sketches took 5.791 seconds / 0.0965167 minutes
+** clustering sketches took 5 seconds / 0.0833333 minutes
+Computed 61087 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 481322 color sets
+m_num_total_integers 9394827
+  total bits for ints = 36563456
+  total bits per offset = 4468256 (differences: 3750480, representatives: 717776)
+  offsets: 0.475608 bits/int
+  color sets: 3.89187 bits/int
+  ** building the color sets for partition 49 took 0 seconds / 0 minutes
+ Partition 50 / 121
+2026-12-20 19:50:27: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:50:27: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 7.81686
+  ** ONLY clustering sketches took 0.984 seconds / 0.0164 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 25.7199
+  ** ONLY clustering sketches took 0.105 seconds / 0.00175 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 29.4609
+  ** ONLY clustering sketches took 0.082 seconds / 0.00136667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.26503
+  ** ONLY clustering sketches took 0.556 seconds / 0.00926667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 5324 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 50198 color sets
+m_num_total_integers 909770
+  total bits for ints = 3416320
+  total bits per offset = 457888 (differences: 393840, representatives: 64048)
+  offsets: 0.503301 bits/int
+  color sets: 3.75515 bits/int
+  ** building the color sets for partition 50 took 0 seconds / 0 minutes
+ Partition 51 / 121
+2026-12-20 19:50:28: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:50:29: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 8.15471
+  ** ONLY clustering sketches took 11.524 seconds / 0.192067 minutes
+** clustering sketches took 11 seconds / 0.183333 minutes
+ == min_cluster_size = 0
+ == min_mse = 27.1772
+  ** ONLY clustering sketches took 1.684 seconds / 0.0280667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 19.2278
+  ** ONLY clustering sketches took 1.181 seconds / 0.0196833 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.91861
+  ** ONLY clustering sketches took 3.129 seconds / 0.05215 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+Computed 54917 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 491927 color sets
+m_num_total_integers 8008513
+  total bits for ints = 37312576
+  total bits per offset = 4543008 (differences: 3888976, representatives: 654032)
+  offsets: 0.567272 bits/int
+  color sets: 4.65911 bits/int
+  ** building the color sets for partition 51 took 0 seconds / 0 minutes
+ Partition 52 / 121
+2026-12-20 19:50:47: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:50:47: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 5.78567
+  ** ONLY clustering sketches took 0.443 seconds / 0.00738333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 23.9498
+  ** ONLY clustering sketches took 0.008 seconds / 0.000133333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 22.1111
+  ** ONLY clustering sketches took 0.086 seconds / 0.00143333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.67033
+  ** ONLY clustering sketches took 0.247 seconds / 0.00411667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 2506 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 24003 color sets
+m_num_total_integers 397937
+  total bits for ints = 1488576
+  total bits per offset = 217456 (differences: 186944, representatives: 30512)
+  offsets: 0.546458 bits/int
+  color sets: 3.74073 bits/int
+  ** building the color sets for partition 52 took 0 seconds / 0 minutes
+ Partition 53 / 121
+2026-12-20 19:50:47: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:50:48: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 9.39599
+  ** ONLY clustering sketches took 2.049 seconds / 0.03415 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 26.5988
+  ** ONLY clustering sketches took 0.365 seconds / 0.00608333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 25.4961
+  ** ONLY clustering sketches took 0.161 seconds / 0.00268333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.70516
+  ** ONLY clustering sketches took 0.625 seconds / 0.0104167 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 9646 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 93944 color sets
+m_num_total_integers 1383179
+  total bits for ints = 6448832
+  total bits per offset = 854992 (differences: 739376, representatives: 115616)
+  offsets: 0.618135 bits/int
+  color sets: 4.66233 bits/int
+  ** building the color sets for partition 53 took 0 seconds / 0 minutes
+ Partition 54 / 121
+2026-12-20 19:50:51: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:50:52: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 10.9924
+  ** ONLY clustering sketches took 20.608 seconds / 0.343467 minutes
+** clustering sketches took 20 seconds / 0.333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 27.2285
+  ** ONLY clustering sketches took 4.493 seconds / 0.0748833 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+ == min_cluster_size = 0
+ == min_mse = 22.9462
+  ** ONLY clustering sketches took 4.043 seconds / 0.0673833 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.7735
+  ** ONLY clustering sketches took 8.617 seconds / 0.143617 minutes
+** clustering sketches took 8 seconds / 0.133333 minutes
+Computed 143220 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 971518 color sets
+m_num_total_integers 22135998
+  total bits for ints = 87327488
+  total bits per offset = 9314000 (differences: 7629584, representatives: 1684416)
+  offsets: 0.420763 bits/int
+  color sets: 3.94504 bits/int
+  ** building the color sets for partition 54 took 0 seconds / 0 minutes
+ Partition 55 / 121
+2026-12-20 19:51:30: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:51:30: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 9.68014
+  ** ONLY clustering sketches took 10.193 seconds / 0.169883 minutes
+** clustering sketches took 10 seconds / 0.166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 24.1438
+  ** ONLY clustering sketches took 1.175 seconds / 0.0195833 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 14.6867
+  ** ONLY clustering sketches took 0.746 seconds / 0.0124333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.15798
+  ** ONLY clustering sketches took 2.926 seconds / 0.0487667 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+Computed 58697 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 357116 color sets
+m_num_total_integers 6614814
+  total bits for ints = 26717184
+  total bits per offset = 3342160 (differences: 2675360, representatives: 666800)
+  offsets: 0.505254 bits/int
+  color sets: 4.03899 bits/int
+  ** building the color sets for partition 55 took 0 seconds / 0 minutes
+ Partition 56 / 121
+2026-12-20 19:51:46: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:51:46: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 11.3815
+  ** ONLY clustering sketches took 5.973 seconds / 0.09955 minutes
+** clustering sketches took 6 seconds / 0.1 minutes
+ == min_cluster_size = 0
+ == min_mse = 27.6645
+  ** ONLY clustering sketches took 2.37 seconds / 0.0395 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 24.6807
+  ** ONLY clustering sketches took 2.127 seconds / 0.03545 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.7643
+  ** ONLY clustering sketches took 2.824 seconds / 0.0470667 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+Computed 47832 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 394796 color sets
+m_num_total_integers 7356227
+  total bits for ints = 31904896
+  total bits per offset = 3692192 (differences: 3123504, representatives: 568688)
+  offsets: 0.501914 bits/int
+  color sets: 4.33713 bits/int
+  ** building the color sets for partition 56 took 0 seconds / 0 minutes
+ Partition 57 / 121
+2026-12-20 19:52:00: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:52:00: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 8.75751
+  ** ONLY clustering sketches took 9.6 seconds / 0.16 minutes
+** clustering sketches took 9 seconds / 0.15 minutes
+ == min_cluster_size = 0
+ == min_mse = 19.4502
+  ** ONLY clustering sketches took 2.498 seconds / 0.0416333 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.719
+  ** ONLY clustering sketches took 3.071 seconds / 0.0511833 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.63039
+  ** ONLY clustering sketches took 5.95 seconds / 0.0991667 minutes
+** clustering sketches took 6 seconds / 0.1 minutes
+Computed 68206 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 621506 color sets
+m_num_total_integers 11294934
+  total bits for ints = 44491776
+  total bits per offset = 5689072 (differences: 4880624, representatives: 808448)
+  offsets: 0.503684 bits/int
+  color sets: 3.93909 bits/int
+  ** building the color sets for partition 57 took 0 seconds / 0 minutes
+ Partition 58 / 121
+2026-12-20 19:52:22: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:52:22: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 8.74199
+  ** ONLY clustering sketches took 1.084 seconds / 0.0180667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 19.656
+  ** ONLY clustering sketches took 0.115 seconds / 0.00191667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 24.0406
+  ** ONLY clustering sketches took 0.093 seconds / 0.00155 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.35652
+  ** ONLY clustering sketches took 0.574 seconds / 0.00956667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 6763 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 48895 color sets
+m_num_total_integers 846828
+  total bits for ints = 3182976
+  total bits per offset = 447696 (differences: 369488, representatives: 78208)
+  offsets: 0.528674 bits/int
+  color sets: 3.7587 bits/int
+  ** building the color sets for partition 58 took 0 seconds / 0 minutes
+ Partition 59 / 121
+2026-12-20 19:52:24: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:52:24: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 9.79095
+  ** ONLY clustering sketches took 6.164 seconds / 0.102733 minutes
+** clustering sketches took 6 seconds / 0.1 minutes
+ == min_cluster_size = 0
+ == min_mse = 26.0808
+  ** ONLY clustering sketches took 1.265 seconds / 0.0210833 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 25.9457
+  ** ONLY clustering sketches took 0.853 seconds / 0.0142167 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.83557
+  ** ONLY clustering sketches took 1.715 seconds / 0.0285833 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 41635 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 262689 color sets
+m_num_total_integers 4819800
+  total bits for ints = 19356288
+  total bits per offset = 2450080 (differences: 1975232, representatives: 474848)
+  offsets: 0.508336 bits/int
+  color sets: 4.01599 bits/int
+  ** building the color sets for partition 59 took 0 seconds / 0 minutes
+ Partition 60 / 121
+2026-12-20 19:52:34: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:52:34: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 9.3214
+  ** ONLY clustering sketches took 4.349 seconds / 0.0724833 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+ == min_cluster_size = 0
+ == min_mse = 23.5753
+  ** ONLY clustering sketches took 0.544 seconds / 0.00906667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 15.5713
+  ** ONLY clustering sketches took 0.682 seconds / 0.0113667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.82385
+  ** ONLY clustering sketches took 1.451 seconds / 0.0241833 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 22692 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 214449 color sets
+m_num_total_integers 3030900
+  total bits for ints = 13677824
+  total bits per offset = 1932592 (differences: 1665040, representatives: 267552)
+  offsets: 0.63763 bits/int
+  color sets: 4.51279 bits/int
+  ** building the color sets for partition 60 took 0 seconds / 0 minutes
+ Partition 61 / 121
+2026-12-20 19:52:41: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:52:41: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 7.72637
+  ** ONLY clustering sketches took 1.614 seconds / 0.0269 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 23.2703
+  ** ONLY clustering sketches took 0.16 seconds / 0.00266667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 16.7631
+  ** ONLY clustering sketches took 0.209 seconds / 0.00348333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.21818
+  ** ONLY clustering sketches took 0.643 seconds / 0.0107167 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 9061 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 72275 color sets
+m_num_total_integers 1127210
+  total bits for ints = 4588992
+  total bits per offset = 656576 (differences: 550912, representatives: 105664)
+  offsets: 0.582479 bits/int
+  color sets: 4.07111 bits/int
+  ** building the color sets for partition 61 took 0 seconds / 0 minutes
+ Partition 62 / 121
+2026-12-20 19:52:44: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:52:44: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 7.64085
+  ** ONLY clustering sketches took 1.825 seconds / 0.0304167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 22.5008
+  ** ONLY clustering sketches took 0.363 seconds / 0.00605 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 20.4364
+  ** ONLY clustering sketches took 0.282 seconds / 0.0047 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.22613
+  ** ONLY clustering sketches took 1.257 seconds / 0.02095 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 11485 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 114252 color sets
+m_num_total_integers 1649269
+  total bits for ints = 6844224
+  total bits per offset = 1021104 (differences: 885248, representatives: 135856)
+  offsets: 0.619125 bits/int
+  color sets: 4.14985 bits/int
+  ** building the color sets for partition 62 took 0 seconds / 0 minutes
+ Partition 63 / 121
+2026-12-20 19:52:48: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:52:48: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 6.60572
+  ** ONLY clustering sketches took 1.832 seconds / 0.0305333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 23.4551
+  ** ONLY clustering sketches took 0.086 seconds / 0.00143333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 20.2214
+  ** ONLY clustering sketches took 0.082 seconds / 0.00136667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.57713
+  ** ONLY clustering sketches took 0.798 seconds / 0.0133 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 8496 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 75029 color sets
+m_num_total_integers 1048315
+  total bits for ints = 4208448
+  total bits per offset = 668000 (differences: 569216, representatives: 98784)
+  offsets: 0.637213 bits/int
+  color sets: 4.01449 bits/int
+  ** building the color sets for partition 63 took 0 seconds / 0 minutes
+ Partition 64 / 121
+2026-12-20 19:52:51: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:52:51: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 8.3403
+  ** ONLY clustering sketches took 2.846 seconds / 0.0474333 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 21.8671
+  ** ONLY clustering sketches took 0.492 seconds / 0.0082 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 14.2591
+  ** ONLY clustering sketches took 0.345 seconds / 0.00575 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.80376
+  ** ONLY clustering sketches took 0.425 seconds / 0.00708333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 13075 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 129090 color sets
+m_num_total_integers 1513659
+  total bits for ints = 7721472
+  total bits per offset = 1153392 (differences: 999136, representatives: 154256)
+  offsets: 0.761989 bits/int
+  color sets: 5.1012 bits/int
+  ** building the color sets for partition 64 took 0 seconds / 0 minutes
+ Partition 65 / 121
+2026-12-20 19:52:55: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:52:55: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 7.14849
+  ** ONLY clustering sketches took 1.378 seconds / 0.0229667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 20.9767
+  ** ONLY clustering sketches took 0.275 seconds / 0.00458333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 20.8416
+  ** ONLY clustering sketches took 0.19 seconds / 0.00316667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.31887
+  ** ONLY clustering sketches took 0.396 seconds / 0.0066 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 8532 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 66042 color sets
+m_num_total_integers 934192
+  total bits for ints = 4033792
+  total bits per offset = 597584 (differences: 499104, representatives: 98480)
+  offsets: 0.63968 bits/int
+  color sets: 4.31795 bits/int
+  ** building the color sets for partition 65 took 0 seconds / 0 minutes
+ Partition 66 / 121
+2026-12-20 19:52:58: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:52:58: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 8.83525
+  ** ONLY clustering sketches took 2.464 seconds / 0.0410667 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 21.2934
+  ** ONLY clustering sketches took 0.487 seconds / 0.00811667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 17.7364
+  ** ONLY clustering sketches took 0.539 seconds / 0.00898333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.27394
+  ** ONLY clustering sketches took 1.644 seconds / 0.0274 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 15282 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 162852 color sets
+m_num_total_integers 2140344
+  total bits for ints = 9840320
+  total bits per offset = 1452704 (differences: 1270912, representatives: 181792)
+  offsets: 0.678725 bits/int
+  color sets: 4.59754 bits/int
+  ** building the color sets for partition 66 took 0 seconds / 0 minutes
+ Partition 67 / 121
+2026-12-20 19:53:03: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:53:03: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 6.12864
+  ** ONLY clustering sketches took 0.239 seconds / 0.00398333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 22.5714
+  ** ONLY clustering sketches took 0.033 seconds / 0.00055 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 21.1514
+  ** ONLY clustering sketches took 0.03 seconds / 0.0005 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.16647
+  ** ONLY clustering sketches took 0.241 seconds / 0.00401667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 2304 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 13470 color sets
+m_num_total_integers 308658
+  total bits for ints = 843776
+  total bits per offset = 125136 (differences: 98704, representatives: 26432)
+  offsets: 0.40542 bits/int
+  color sets: 2.73369 bits/int
+  ** building the color sets for partition 67 took 0 seconds / 0 minutes
+ Partition 68 / 121
+2026-12-20 19:53:04: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:53:04: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 5.99585
+  ** ONLY clustering sketches took 1.395 seconds / 0.02325 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 19.5728
+  ** ONLY clustering sketches took 0.081 seconds / 0.00135 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 17.7376
+  ** ONLY clustering sketches took 0.09 seconds / 0.0015 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.73276
+  ** ONLY clustering sketches took 0.415 seconds / 0.00691667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 6365 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 55462 color sets
+m_num_total_integers 678530
+  total bits for ints = 3098176
+  total bits per offset = 494176 (differences: 420080, representatives: 74096)
+  offsets: 0.728304 bits/int
+  color sets: 4.56601 bits/int
+  ** building the color sets for partition 68 took 0 seconds / 0 minutes
+ Partition 69 / 121
+2026-12-20 19:53:06: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:53:06: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 7.97461
+  ** ONLY clustering sketches took 5.388 seconds / 0.0898 minutes
+** clustering sketches took 5 seconds / 0.0833333 minutes
+ == min_cluster_size = 0
+ == min_mse = 16.5332
+  ** ONLY clustering sketches took 1.325 seconds / 0.0220833 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.02763
+  ** ONLY clustering sketches took 1.167 seconds / 0.01945 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.17135
+  ** ONLY clustering sketches took 1.892 seconds / 0.0315333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 29112 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 315434 color sets
+m_num_total_integers 4038384
+  total bits for ints = 18821888
+  total bits per offset = 2805856 (differences: 2460480, representatives: 345376)
+  offsets: 0.694797 bits/int
+  color sets: 4.66075 bits/int
+  ** building the color sets for partition 69 took 0 seconds / 0 minutes
+ Partition 70 / 121
+2026-12-20 19:53:16: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:53:16: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.57884
+  ** ONLY clustering sketches took 0.338 seconds / 0.00563333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 15.3595
+  ** ONLY clustering sketches took 0.006 seconds / 0.0001 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 13.8655
+  ** ONLY clustering sketches took 0.014 seconds / 0.000233333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.64866
+  ** ONLY clustering sketches took 0.447 seconds / 0.00745 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 3019 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 18684 color sets
+m_num_total_integers 370876
+  total bits for ints = 1051200
+  total bits per offset = 170128 (differences: 136032, representatives: 34096)
+  offsets: 0.458719 bits/int
+  color sets: 2.83437 bits/int
+  ** building the color sets for partition 70 took 0 seconds / 0 minutes
+ Partition 71 / 121
+2026-12-20 19:53:17: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:53:17: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 6.04455
+  ** ONLY clustering sketches took 2.053 seconds / 0.0342167 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 17.5109
+  ** ONLY clustering sketches took 0.452 seconds / 0.00753333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 17.402
+  ** ONLY clustering sketches took 0.366 seconds / 0.0061 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.35791
+  ** ONLY clustering sketches took 1.039 seconds / 0.0173167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 12934 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 110436 color sets
+m_num_total_integers 1533812
+  total bits for ints = 6532288
+  total bits per offset = 990848 (differences: 840560, representatives: 150288)
+  offsets: 0.646004 bits/int
+  color sets: 4.25886 bits/int
+  ** building the color sets for partition 71 took 0 seconds / 0 minutes
+ Partition 72 / 121
+2026-12-20 19:53:21: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:53:21: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.96528
+  ** ONLY clustering sketches took 0.431 seconds / 0.00718333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 17.911
+  ** ONLY clustering sketches took 0.029 seconds / 0.000483333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 13.9904
+  ** ONLY clustering sketches took 0.044 seconds / 0.000733333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.76845
+  ** ONLY clustering sketches took 0.41 seconds / 0.00683333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 3665 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 22517 color sets
+m_num_total_integers 426262
+  total bits for ints = 1238592
+  total bits per offset = 204048 (differences: 163040, representatives: 41008)
+  offsets: 0.478692 bits/int
+  color sets: 2.90571 bits/int
+  ** building the color sets for partition 72 took 0 seconds / 0 minutes
+ Partition 73 / 121
+2026-12-20 19:53:22: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:53:22: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 7.0416
+  ** ONLY clustering sketches took 7.51 seconds / 0.125167 minutes
+** clustering sketches took 7 seconds / 0.116667 minutes
+ == min_cluster_size = 0
+ == min_mse = 16.5685
+  ** ONLY clustering sketches took 1.971 seconds / 0.03285 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 12.6968
+  ** ONLY clustering sketches took 2.288 seconds / 0.0381333 minutes
+** clustering sketches took 2 seconds / 0.0333333 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.98595
+  ** ONLY clustering sketches took 3.782 seconds / 0.0630333 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+Computed 70380 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 395324 color sets
+m_num_total_integers 7388581
+  total bits for ints = 26375744
+  total bits per offset = 3647792 (differences: 2870640, representatives: 777152)
+  offsets: 0.493707 bits/int
+  color sets: 3.5698 bits/int
+  ** building the color sets for partition 73 took 0 seconds / 0 minutes
+ Partition 74 / 121
+2026-12-20 19:53:38: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:53:38: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 6.2433
+  ** ONLY clustering sketches took 7.312 seconds / 0.121867 minutes
+** clustering sketches took 7 seconds / 0.116667 minutes
+ == min_cluster_size = 0
+ == min_mse = 16.9598
+  ** ONLY clustering sketches took 1.469 seconds / 0.0244833 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 14.7827
+  ** ONLY clustering sketches took 0.957 seconds / 0.01595 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.41983
+  ** ONLY clustering sketches took 3.041 seconds / 0.0506833 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+Computed 56884 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 328938 color sets
+m_num_total_integers 4938881
+  total bits for ints = 19763840
+  total bits per offset = 2989632 (differences: 2367328, representatives: 622304)
+  offsets: 0.605326 bits/int
+  color sets: 4.00168 bits/int
+  ** building the color sets for partition 74 took 0 seconds / 0 minutes
+ Partition 75 / 121
+2026-12-20 19:53:51: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:53:51: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 7.48711
+  ** ONLY clustering sketches took 3.208 seconds / 0.0534667 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 17.235
+  ** ONLY clustering sketches took 0.747 seconds / 0.01245 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.1131
+  ** ONLY clustering sketches took 0.711 seconds / 0.01185 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.66016
+  ** ONLY clustering sketches took 0.99 seconds / 0.0165 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 21142 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 162669 color sets
+m_num_total_integers 2006360
+  total bits for ints = 9054912
+  total bits per offset = 1451456 (differences: 1212848, representatives: 238608)
+  offsets: 0.723428 bits/int
+  color sets: 4.5131 bits/int
+  ** building the color sets for partition 75 took 0 seconds / 0 minutes
+ Partition 76 / 121
+2026-12-20 19:53:57: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:53:57: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 7.5369
+  ** ONLY clustering sketches took 3.642 seconds / 0.0607 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 16.5243
+  ** ONLY clustering sketches took 1.557 seconds / 0.02595 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.7231
+  ** ONLY clustering sketches took 1.196 seconds / 0.0199333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.9298
+  ** ONLY clustering sketches took 1.938 seconds / 0.0323 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 30267 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 255613 color sets
+m_num_total_integers 3517901
+  total bits for ints = 14810304
+  total bits per offset = 2285136 (differences: 1936752, representatives: 348384)
+  offsets: 0.649574 bits/int
+  color sets: 4.20998 bits/int
+  ** building the color sets for partition 76 took 0 seconds / 0 minutes
+ Partition 77 / 121
+2026-12-20 19:54:06: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:54:06: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 6.24244
+  ** ONLY clustering sketches took 5.398 seconds / 0.0899667 minutes
+** clustering sketches took 5 seconds / 0.0833333 minutes
+ == min_cluster_size = 0
+ == min_mse = 12.584
+  ** ONLY clustering sketches took 0.813 seconds / 0.01355 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.01078
+  ** ONLY clustering sketches took 1.436 seconds / 0.0239333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.09172
+  ** ONLY clustering sketches took 3.061 seconds / 0.0510167 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+Computed 29156 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 385170 color sets
+m_num_total_integers 4269666
+  total bits for ints = 21206080
+  total bits per offset = 3350688 (differences: 3000160, representatives: 350528)
+  offsets: 0.784766 bits/int
+  color sets: 4.96668 bits/int
+  ** building the color sets for partition 77 took 0 seconds / 0 minutes
+ Partition 78 / 121
+2026-12-20 19:54:17: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:54:17: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 5.79975
+  ** ONLY clustering sketches took 0.664 seconds / 0.0110667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 14.2677
+  ** ONLY clustering sketches took 0.051 seconds / 0.00085 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 12.1399
+  ** ONLY clustering sketches took 0.134 seconds / 0.00223333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.35802
+  ** ONLY clustering sketches took 0.522 seconds / 0.0087 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 5212 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 38851 color sets
+m_num_total_integers 539011
+  total bits for ints = 1932032
+  total bits per offset = 340784 (differences: 282240, representatives: 58544)
+  offsets: 0.632239 bits/int
+  color sets: 3.5844 bits/int
+  ** building the color sets for partition 78 took 0 seconds / 0 minutes
+ Partition 79 / 121
+2026-12-20 19:54:19: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:54:19: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 4.92143
+  ** ONLY clustering sketches took 0.946 seconds / 0.0157667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.1923
+  ** ONLY clustering sketches took 0.065 seconds / 0.00108333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 13.2965
+  ** ONLY clustering sketches took 0.049 seconds / 0.000816667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.3904
+  ** ONLY clustering sketches took 0.504 seconds / 0.0084 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 4250 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 55919 color sets
+m_num_total_integers 578096
+  total bits for ints = 2624192
+  total bits per offset = 473344 (differences: 422192, representatives: 51152)
+  offsets: 0.818798 bits/int
+  color sets: 4.53937 bits/int
+  ** building the color sets for partition 79 took 0 seconds / 0 minutes
+ Partition 80 / 121
+2026-12-20 19:54:20: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:54:21: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 6.08138
+  ** ONLY clustering sketches took 1.321 seconds / 0.0220167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 15.2028
+  ** ONLY clustering sketches took 0.197 seconds / 0.00328333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 14.7898
+  ** ONLY clustering sketches took 0.17 seconds / 0.00283333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.25134
+  ** ONLY clustering sketches took 0.519 seconds / 0.00865 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 8458 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 62679 color sets
+m_num_total_integers 770172
+  total bits for ints = 3248000
+  total bits per offset = 553216 (differences: 458480, representatives: 94736)
+  offsets: 0.718302 bits/int
+  color sets: 4.21724 bits/int
+  ** building the color sets for partition 80 took 0 seconds / 0 minutes
+ Partition 81 / 121
+2026-12-20 19:54:23: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:54:23: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 6.18189
+  ** ONLY clustering sketches took 3.914 seconds / 0.0652333 minutes
+** clustering sketches took 3 seconds / 0.05 minutes
+ == min_cluster_size = 0
+ == min_mse = 14.671
+  ** ONLY clustering sketches took 0.3 seconds / 0.005 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.3731
+  ** ONLY clustering sketches took 0.498 seconds / 0.0083 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.34946
+  ** ONLY clustering sketches took 1.846 seconds / 0.0307667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+Computed 19188 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 227787 color sets
+m_num_total_integers 2293611
+  total bits for ints = 11912576
+  total bits per offset = 1969328 (differences: 1742256, representatives: 227072)
+  offsets: 0.858615 bits/int
+  color sets: 5.19381 bits/int
+  ** building the color sets for partition 81 took 0 seconds / 0 minutes
+ Partition 82 / 121
+2026-12-20 19:54:30: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:54:30: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 6.43801
+  ** ONLY clustering sketches took 0.765 seconds / 0.01275 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 16.0906
+  ** ONLY clustering sketches took 0.25 seconds / 0.00416667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 15.4571
+  ** ONLY clustering sketches took 0.196 seconds / 0.00326667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.77149
+  ** ONLY clustering sketches took 0.343 seconds / 0.00571667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 5270 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 48814 color sets
+m_num_total_integers 596839
+  total bits for ints = 2571968
+  total bits per offset = 428832 (differences: 367248, representatives: 61584)
+  offsets: 0.718505 bits/int
+  color sets: 4.30932 bits/int
+  ** building the color sets for partition 82 took 0 seconds / 0 minutes
+ Partition 83 / 121
+2026-12-20 19:54:31: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:54:31: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 5.98702
+  ** ONLY clustering sketches took 1.31 seconds / 0.0218333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 15.0119
+  ** ONLY clustering sketches took 0.356 seconds / 0.00593333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.0403
+  ** ONLY clustering sketches took 0.201 seconds / 0.00335 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.34764
+  ** ONLY clustering sketches took 0.917 seconds / 0.0152833 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 10614 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 80411 color sets
+m_num_total_integers 984547
+  total bits for ints = 3902016
+  total bits per offset = 698912 (differences: 581088, representatives: 117824)
+  offsets: 0.709882 bits/int
+  color sets: 3.96326 bits/int
+  ** building the color sets for partition 83 took 0 seconds / 0 minutes
+ Partition 84 / 121
+2026-12-20 19:54:34: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:54:34: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 4.868
+  ** ONLY clustering sketches took 1.277 seconds / 0.0212833 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 13.8437
+  ** ONLY clustering sketches took 0.104 seconds / 0.00173333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.8437
+  ** ONLY clustering sketches took 0.112 seconds / 0.00186667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.83599
+  ** ONLY clustering sketches took 0.527 seconds / 0.00878333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 7060 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 56409 color sets
+m_num_total_integers 616308
+  total bits for ints = 2630848
+  total bits per offset = 486080 (differences: 407216, representatives: 78864)
+  offsets: 0.788697 bits/int
+  color sets: 4.26872 bits/int
+  ** building the color sets for partition 84 took 0 seconds / 0 minutes
+ Partition 85 / 121
+2026-12-20 19:54:36: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:54:36: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 6.54435
+  ** ONLY clustering sketches took 1.527 seconds / 0.02545 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 15.014
+  ** ONLY clustering sketches took 0.352 seconds / 0.00586667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 12.3538
+  ** ONLY clustering sketches took 0.283 seconds / 0.00471667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.923
+  ** ONLY clustering sketches took 0.802 seconds / 0.0133667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 11510 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 82605 color sets
+m_num_total_integers 1066471
+  total bits for ints = 4291456
+  total bits per offset = 729760 (differences: 601824, representatives: 127936)
+  offsets: 0.684276 bits/int
+  color sets: 4.02398 bits/int
+  ** building the color sets for partition 85 took 0 seconds / 0 minutes
+ Partition 86 / 121
+2026-12-20 19:54:40: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:54:40: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 4.35165
+  ** ONLY clustering sketches took 13.482 seconds / 0.2247 minutes
+** clustering sketches took 13 seconds / 0.216667 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.0638
+  ** ONLY clustering sketches took 1.843 seconds / 0.0307167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.8349
+  ** ONLY clustering sketches took 1.28 seconds / 0.0213333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.87074
+  ** ONLY clustering sketches took 4.476 seconds / 0.0746 minutes
+** clustering sketches took 4 seconds / 0.0666667 minutes
+Computed 86466 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 540176 color sets
+m_num_total_integers 6577410
+  total bits for ints = 28112064
+  total bits per offset = 4794912 (differences: 3857136, representatives: 937776)
+  offsets: 0.728997 bits/int
+  color sets: 4.27403 bits/int
+  ** building the color sets for partition 86 took 0 seconds / 0 minutes
+ Partition 87 / 121
+2026-12-20 19:55:01: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:01: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 6.11053
+  ** ONLY clustering sketches took 0.311 seconds / 0.00518333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 13.1681
+  ** ONLY clustering sketches took 0.124 seconds / 0.00206667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.4782
+  ** ONLY clustering sketches took 0.145 seconds / 0.00241667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.06054
+  ** ONLY clustering sketches took 0.351 seconds / 0.00585 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 3938 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 27069 color sets
+m_num_total_integers 393351
+  total bits for ints = 1334080
+  total bits per offset = 238576 (differences: 194608, representatives: 43968)
+  offsets: 0.606522 bits/int
+  color sets: 3.39158 bits/int
+  ** building the color sets for partition 87 took 0 seconds / 0 minutes
+ Partition 88 / 121
+2026-12-20 19:55:02: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:02: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.08032
+  ** ONLY clustering sketches took 0.353 seconds / 0.00588333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.4242
+  ** ONLY clustering sketches took 0.013 seconds / 0.000216667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 12.8615
+  ** ONLY clustering sketches took 0.026 seconds / 0.000433333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.95761
+  ** ONLY clustering sketches took 0.201 seconds / 0.00335 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 2465 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 13494 color sets
+m_num_total_integers 178233
+  total bits for ints = 571264
+  total bits per offset = 118064 (differences: 91344, representatives: 26720)
+  offsets: 0.662414 bits/int
+  color sets: 3.20515 bits/int
+  ** building the color sets for partition 88 took 0 seconds / 0 minutes
+ Partition 89 / 121
+2026-12-20 19:55:03: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:03: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 5.20415
+  ** ONLY clustering sketches took 1.033 seconds / 0.0172167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 12.2963
+  ** ONLY clustering sketches took 0.217 seconds / 0.00361667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 12.716
+  ** ONLY clustering sketches took 0.08 seconds / 0.00133333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.46765
+  ** ONLY clustering sketches took 0.368 seconds / 0.00613333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 7570 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 41588 color sets
+m_num_total_integers 526152
+  total bits for ints = 2038208
+  total bits per offset = 369552 (differences: 288064, representatives: 81488)
+  offsets: 0.702367 bits/int
+  color sets: 3.8738 bits/int
+  ** building the color sets for partition 89 took 0 seconds / 0 minutes
+ Partition 90 / 121
+2026-12-20 19:55:05: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:05: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 4.372
+  ** ONLY clustering sketches took 1.124 seconds / 0.0187333 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.6158
+  ** ONLY clustering sketches took 0.128 seconds / 0.00213333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.4101
+  ** ONLY clustering sketches took 0.082 seconds / 0.00136667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.19725
+  ** ONLY clustering sketches took 0.424 seconds / 0.00706667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 6202 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 48211 color sets
+m_num_total_integers 476133
+  total bits for ints = 2145472
+  total bits per offset = 412656 (differences: 343824, representatives: 68832)
+  offsets: 0.866682 bits/int
+  color sets: 4.50604 bits/int
+  ** building the color sets for partition 90 took 0 seconds / 0 minutes
+ Partition 91 / 121
+2026-12-20 19:55:07: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:07: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 5.40249
+  ** ONLY clustering sketches took 1.63 seconds / 0.0271667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 11.7709
+  ** ONLY clustering sketches took 0.348 seconds / 0.0058 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.3854
+  ** ONLY clustering sketches took 0.259 seconds / 0.00431667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.4699
+  ** ONLY clustering sketches took 0.682 seconds / 0.0113667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 10844 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 91335 color sets
+m_num_total_integers 925333
+  total bits for ints = 4294400
+  total bits per offset = 785136 (differences: 663552, representatives: 121584)
+  offsets: 0.84849 bits/int
+  color sets: 4.64092 bits/int
+  ** building the color sets for partition 91 took 0 seconds / 0 minutes
+ Partition 92 / 121
+2026-12-20 19:55:10: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:10: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.91968
+  ** ONLY clustering sketches took 0.125 seconds / 0.00208333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.2499
+  ** ONLY clustering sketches took 0.025 seconds / 0.000416667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.79142
+  ** ONLY clustering sketches took 0.029 seconds / 0.000483333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.59631
+  ** ONLY clustering sketches took 0.121 seconds / 0.00201667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 1330 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 9330 color sets
+m_num_total_integers 117909
+  total bits for ints = 384128
+  total bits per offset = 80960 (differences: 65568, representatives: 15392)
+  offsets: 0.686631 bits/int
+  color sets: 3.25783 bits/int
+  ** building the color sets for partition 92 took 0 seconds / 0 minutes
+ Partition 93 / 121
+2026-12-20 19:55:10: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:10: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.89137
+  ** ONLY clustering sketches took 0.611 seconds / 0.0101833 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.1383
+  ** ONLY clustering sketches took 0.14 seconds / 0.00233333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.2592
+  ** ONLY clustering sketches took 0.127 seconds / 0.00211667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.49794
+  ** ONLY clustering sketches took 0.339 seconds / 0.00565 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 5474 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 31729 color sets
+m_num_total_integers 398863
+  total bits for ints = 1444224
+  total bits per offset = 277712 (differences: 218576, representatives: 59136)
+  offsets: 0.696259 bits/int
+  color sets: 3.62085 bits/int
+  ** building the color sets for partition 93 took 0 seconds / 0 minutes
+ Partition 94 / 121
+2026-12-20 19:55:11: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:11: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 4.66994
+  ** ONLY clustering sketches took 0.316 seconds / 0.00526667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.5872
+  ** ONLY clustering sketches took 0.136 seconds / 0.00226667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.2718
+  ** ONLY clustering sketches took 0.082 seconds / 0.00136667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.56907
+  ** ONLY clustering sketches took 0.181 seconds / 0.00301667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 3401 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 20707 color sets
+m_num_total_integers 262127
+  total bits for ints = 932544
+  total bits per offset = 181184 (differences: 143824, representatives: 37360)
+  offsets: 0.691207 bits/int
+  color sets: 3.5576 bits/int
+  ** building the color sets for partition 94 took 0 seconds / 0 minutes
+ Partition 95 / 121
+2026-12-20 19:55:12: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:12: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.90387
+  ** ONLY clustering sketches took 0.306 seconds / 0.0051 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.3662
+  ** ONLY clustering sketches took 0.06 seconds / 0.001 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.3508
+  ** ONLY clustering sketches took 0.047 seconds / 0.000783333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.12202
+  ** ONLY clustering sketches took 0.351 seconds / 0.00585 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 3336 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 19551 color sets
+m_num_total_integers 279454
+  total bits for ints = 864256
+  total bits per offset = 170880 (differences: 134512, representatives: 36368)
+  offsets: 0.611478 bits/int
+  color sets: 3.09266 bits/int
+  ** building the color sets for partition 95 took 0 seconds / 0 minutes
+ Partition 96 / 121
+2026-12-20 19:55:13: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:13: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.34403
+  ** ONLY clustering sketches took 0.712 seconds / 0.0118667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.78014
+  ** ONLY clustering sketches took 0.116 seconds / 0.00193333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.81473
+  ** ONLY clustering sketches took 0.078 seconds / 0.0013 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.55357
+  ** ONLY clustering sketches took 0.234 seconds / 0.0039 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 4282 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 31784 color sets
+m_num_total_integers 306745
+  total bits for ints = 1330752
+  total bits per offset = 270496 (differences: 223168, representatives: 47328)
+  offsets: 0.881827 bits/int
+  color sets: 4.3383 bits/int
+  ** building the color sets for partition 96 took 0 seconds / 0 minutes
+ Partition 97 / 121
+2026-12-20 19:55:14: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:14: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.97759
+  ** ONLY clustering sketches took 0.743 seconds / 0.0123833 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.94084
+  ** ONLY clustering sketches took 0.121 seconds / 0.00201667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.91519
+  ** ONLY clustering sketches took 0.154 seconds / 0.00256667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.40649
+  ** ONLY clustering sketches took 0.464 seconds / 0.00773333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 5172 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 45581 color sets
+m_num_total_integers 487960
+  total bits for ints = 2022464
+  total bits per offset = 387984 (differences: 329456, representatives: 58528)
+  offsets: 0.795114 bits/int
+  color sets: 4.14473 bits/int
+  ** building the color sets for partition 97 took 0 seconds / 0 minutes
+ Partition 98 / 121
+2026-12-20 19:55:16: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:16: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 4.58213
+  ** ONLY clustering sketches took 0.316 seconds / 0.00526667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.19504
+  ** ONLY clustering sketches took 0.073 seconds / 0.00121667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.66511
+  ** ONLY clustering sketches took 0.053 seconds / 0.000883333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.93385
+  ** ONLY clustering sketches took 0.153 seconds / 0.00255 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 2563 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 16773 color sets
+m_num_total_integers 195840
+  total bits for ints = 729728
+  total bits per offset = 145696 (differences: 117200, representatives: 28496)
+  offsets: 0.743954 bits/int
+  color sets: 3.72614 bits/int
+  ** building the color sets for partition 98 took 0 seconds / 0 minutes
+ Partition 99 / 121
+2026-12-20 19:55:16: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:16: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.32722
+  ** ONLY clustering sketches took 0.186 seconds / 0.0031 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 10.185
+  ** ONLY clustering sketches took 0.021 seconds / 0.00035 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.24203
+  ** ONLY clustering sketches took 0.079 seconds / 0.00131667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.08045
+  ** ONLY clustering sketches took 0.236 seconds / 0.00393333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 2852 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 12448 color sets
+m_num_total_integers 224204
+  total bits for ints = 585536
+  total bits per offset = 112416 (differences: 82368, representatives: 30048)
+  offsets: 0.501401 bits/int
+  color sets: 2.61162 bits/int
+  ** building the color sets for partition 99 took 0 seconds / 0 minutes
+ Partition 100 / 121
+2026-12-20 19:55:17: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:17: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 4.18872
+  ** ONLY clustering sketches took 0.563 seconds / 0.00938333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.83403
+  ** ONLY clustering sketches took 0.104 seconds / 0.00173333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.82899
+  ** ONLY clustering sketches took 0.086 seconds / 0.00143333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.97244
+  ** ONLY clustering sketches took 0.352 seconds / 0.00586667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 5287 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 27670 color sets
+m_num_total_integers 350046
+  total bits for ints = 1190912
+  total bits per offset = 240928 (differences: 185216, representatives: 55712)
+  offsets: 0.688275 bits/int
+  color sets: 3.40216 bits/int
+  ** building the color sets for partition 100 took 0 seconds / 0 minutes
+ Partition 101 / 121
+2026-12-20 19:55:18: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:18: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.61579
+  ** ONLY clustering sketches took 0.954 seconds / 0.0159 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.35003
+  ** ONLY clustering sketches took 0.235 seconds / 0.00391667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.60443
+  ** ONLY clustering sketches took 0.183 seconds / 0.00305 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.08674
+  ** ONLY clustering sketches took 0.35 seconds / 0.00583333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 7261 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 49307 color sets
+m_num_total_integers 504890
+  total bits for ints = 2061376
+  total bits per offset = 420112 (differences: 341472, representatives: 78640)
+  offsets: 0.832086 bits/int
+  color sets: 4.08282 bits/int
+  ** building the color sets for partition 101 took 0 seconds / 0 minutes
+ Partition 102 / 121
+2026-12-20 19:55:20: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:20: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.72113
+  ** ONLY clustering sketches took 1.363 seconds / 0.0227167 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.98857
+  ** ONLY clustering sketches took 0.227 seconds / 0.00378333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.11249
+  ** ONLY clustering sketches took 0.272 seconds / 0.00453333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.98253
+  ** ONLY clustering sketches took 0.21 seconds / 0.0035 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 8613 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 53861 color sets
+m_num_total_integers 501353
+  total bits for ints = 2284480
+  total bits per offset = 461824 (differences: 369440, representatives: 92384)
+  offsets: 0.921155 bits/int
+  color sets: 4.55663 bits/int
+  ** building the color sets for partition 102 took 0 seconds / 0 minutes
+ Partition 103 / 121
+2026-12-20 19:55:22: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:22: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.43712
+  ** ONLY clustering sketches took 0.259 seconds / 0.00431667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 9.0529
+  ** ONLY clustering sketches took 0.032 seconds / 0.000533333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.77606
+  ** ONLY clustering sketches took 0.058 seconds / 0.000966667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.83162
+  ** ONLY clustering sketches took 0.144 seconds / 0.0024 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 2163 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 13680 color sets
+m_num_total_integers 143672
+  total bits for ints = 521152
+  total bits per offset = 116736 (differences: 92992, representatives: 23744)
+  offsets: 0.812517 bits/int
+  color sets: 3.62737 bits/int
+  ** building the color sets for partition 103 took 0 seconds / 0 minutes
+ Partition 104 / 121
+2026-12-20 19:55:22: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:22: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.69349
+  ** ONLY clustering sketches took 0.418 seconds / 0.00696667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.72521
+  ** ONLY clustering sketches took 0.227 seconds / 0.00378333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.73787
+  ** ONLY clustering sketches took 0.238 seconds / 0.00396667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.37026
+  ** ONLY clustering sketches took 0.269 seconds / 0.00448333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 5263 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 32444 color sets
+m_num_total_integers 383872
+  total bits for ints = 1482496
+  total bits per offset = 283056 (differences: 225824, representatives: 57232)
+  offsets: 0.737371 bits/int
+  color sets: 3.86195 bits/int
+  ** building the color sets for partition 104 took 0 seconds / 0 minutes
+ Partition 105 / 121
+2026-12-20 19:55:24: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:24: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.51244
+  ** ONLY clustering sketches took 1.276 seconds / 0.0212667 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.49952
+  ** ONLY clustering sketches took 0.19 seconds / 0.00316667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.22856
+  ** ONLY clustering sketches took 0.333 seconds / 0.00555 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.94401
+  ** ONLY clustering sketches took 0.948 seconds / 0.0158 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 8485 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 86168 color sets
+m_num_total_integers 773281
+  total bits for ints = 3441792
+  total bits per offset = 714144 (differences: 618432, representatives: 95712)
+  offsets: 0.923525 bits/int
+  color sets: 4.45089 bits/int
+  ** building the color sets for partition 105 took 0 seconds / 0 minutes
+ Partition 106 / 121
+2026-12-20 19:55:26: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:27: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 2.99603
+  ** ONLY clustering sketches took 0.443 seconds / 0.00738333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.19262
+  ** ONLY clustering sketches took 0.111 seconds / 0.00185 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.39537
+  ** ONLY clustering sketches took 0.06 seconds / 0.001 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.94356
+  ** ONLY clustering sketches took 0.188 seconds / 0.00313333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 3663 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 20481 color sets
+m_num_total_integers 213983
+  total bits for ints = 787840
+  total bits per offset = 174736 (differences: 136096, representatives: 38640)
+  offsets: 0.816588 bits/int
+  color sets: 3.68179 bits/int
+  ** building the color sets for partition 106 took 0 seconds / 0 minutes
+ Partition 107 / 121
+2026-12-20 19:55:27: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:27: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.39315
+  ** ONLY clustering sketches took 0.643 seconds / 0.0107167 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.96248
+  ** ONLY clustering sketches took 0.158 seconds / 0.00263333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.01553
+  ** ONLY clustering sketches took 0.158 seconds / 0.00263333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.33749
+  ** ONLY clustering sketches took 0.2 seconds / 0.00333333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 5356 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 29600 color sets
+m_num_total_integers 301158
+  total bits for ints = 1241472
+  total bits per offset = 255712 (differences: 199008, representatives: 56704)
+  offsets: 0.849096 bits/int
+  color sets: 4.12233 bits/int
+  ** building the color sets for partition 107 took 0 seconds / 0 minutes
+ Partition 108 / 121
+2026-12-20 19:55:29: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:29: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.48947
+  ** ONLY clustering sketches took 0.166 seconds / 0.00276667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 8.20572
+  ** ONLY clustering sketches took 0.073 seconds / 0.00121667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.91764
+  ** ONLY clustering sketches took 0.079 seconds / 0.00131667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.89785
+  ** ONLY clustering sketches took 0.132 seconds / 0.0022 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 2160 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 12729 color sets
+m_num_total_integers 152841
+  total bits for ints = 539200
+  total bits per offset = 111216 (differences: 87344, representatives: 23872)
+  offsets: 0.727658 bits/int
+  color sets: 3.52785 bits/int
+  ** building the color sets for partition 108 took 0 seconds / 0 minutes
+ Partition 109 / 121
+2026-12-20 19:55:29: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:29: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 2.31172
+  ** ONLY clustering sketches took 0.278 seconds / 0.00463333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.6773
+  ** ONLY clustering sketches took 0.044 seconds / 0.000733333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.59819
+  ** ONLY clustering sketches took 0.026 seconds / 0.000433333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.13147
+  ** ONLY clustering sketches took 0.193 seconds / 0.00321667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 2221 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 14018 color sets
+m_num_total_integers 143899
+  total bits for ints = 511296
+  total bits per offset = 118640 (differences: 94480, representatives: 24160)
+  offsets: 0.824467 bits/int
+  color sets: 3.55316 bits/int
+  ** building the color sets for partition 109 took 0 seconds / 0 minutes
+ Partition 110 / 121
+2026-12-20 19:55:30: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:30: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 2.68096
+  ** ONLY clustering sketches took 0.129 seconds / 0.00215 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.20354
+  ** ONLY clustering sketches took 0.043 seconds / 0.000716667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.61987
+  ** ONLY clustering sketches took 0.048 seconds / 0.0008 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.81996
+  ** ONLY clustering sketches took 0.194 seconds / 0.00323333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 2251 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 9387 color sets
+m_num_total_integers 140434
+  total bits for ints = 381888
+  total bits per offset = 83232 (differences: 59824, representatives: 23408)
+  offsets: 0.592677 bits/int
+  color sets: 2.71934 bits/int
+  ** building the color sets for partition 110 took 0 seconds / 0 minutes
+ Partition 111 / 121
+2026-12-20 19:55:30: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:30: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.20407
+  ** ONLY clustering sketches took 1.683 seconds / 0.02805 minutes
+** clustering sketches took 1 seconds / 0.0166667 minutes
+ == min_cluster_size = 0
+ == min_mse = 7.09882
+  ** ONLY clustering sketches took 0.534 seconds / 0.0089 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.99809
+  ** ONLY clustering sketches took 0.389 seconds / 0.00648333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.30589
+  ** ONLY clustering sketches took 0.895 seconds / 0.0149167 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 14136 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 101482 color sets
+m_num_total_integers 877389
+  total bits for ints = 3961984
+  total bits per offset = 849856 (differences: 698144, representatives: 151712)
+  offsets: 0.968619 bits/int
+  color sets: 4.51565 bits/int
+  ** building the color sets for partition 111 took 0 seconds / 0 minutes
+ Partition 112 / 121
+2026-12-20 19:55:34: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:34: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.22714
+  ** ONLY clustering sketches took 0.38 seconds / 0.00633333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.71803
+  ** ONLY clustering sketches took 0.113 seconds / 0.00188333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.28659
+  ** ONLY clustering sketches took 0.064 seconds / 0.00106667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.25854
+  ** ONLY clustering sketches took 0.204 seconds / 0.0034 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 3487 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 20764 color sets
+m_num_total_integers 188388
+  total bits for ints = 769408
+  total bits per offset = 175504 (differences: 138496, representatives: 37008)
+  offsets: 0.931609 bits/int
+  color sets: 4.08417 bits/int
+  ** building the color sets for partition 112 took 0 seconds / 0 minutes
+ Partition 113 / 121
+2026-12-20 19:55:34: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:34: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 3.14397
+  ** ONLY clustering sketches took 0.311 seconds / 0.00518333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.82815
+  ** ONLY clustering sketches took 0.135 seconds / 0.00225 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.71277
+  ** ONLY clustering sketches took 0.086 seconds / 0.00143333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.65232
+  ** ONLY clustering sketches took 0.127 seconds / 0.00211667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 3214 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 17597 color sets
+m_num_total_integers 162659
+  total bits for ints = 644736
+  total bits per offset = 149360 (differences: 115680, representatives: 33680)
+  offsets: 0.91824 bits/int
+  color sets: 3.96373 bits/int
+  ** building the color sets for partition 113 took 0 seconds / 0 minutes
+ Partition 114 / 121
+2026-12-20 19:55:35: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:35: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 1.40802
+  ** ONLY clustering sketches took 0.089 seconds / 0.00148333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.99744
+  ** ONLY clustering sketches took 0.002 seconds / 3.33333e-05 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.18163
+  ** ONLY clustering sketches took 0.007 seconds / 0.000116667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.11031
+  ** ONLY clustering sketches took 0.125 seconds / 0.00208333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 1195 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 4932 color sets
+m_num_total_integers 57367
+  total bits for ints = 157120
+  total bits per offset = 43120 (differences: 30544, representatives: 12576)
+  offsets: 0.751652 bits/int
+  color sets: 2.73886 bits/int
+  ** building the color sets for partition 114 took 0 seconds / 0 minutes
+ Partition 115 / 121
+2026-12-20 19:55:35: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:35: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 2.5326
+  ** ONLY clustering sketches took 0.217 seconds / 0.00361667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.294
+  ** ONLY clustering sketches took 0.043 seconds / 0.000716667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.05369
+  ** ONLY clustering sketches took 0.033 seconds / 0.00055 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.18903
+  ** ONLY clustering sketches took 0.108 seconds / 0.0018 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 1950 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 10921 color sets
+m_num_total_integers 93288
+  total bits for ints = 357824
+  total bits per offset = 91744 (differences: 71120, representatives: 20624)
+  offsets: 0.983449 bits/int
+  color sets: 3.83569 bits/int
+  ** building the color sets for partition 115 took 0 seconds / 0 minutes
+ Partition 116 / 121
+2026-12-20 19:55:36: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:36: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 2.1818
+  ** ONLY clustering sketches took 0.071 seconds / 0.00118333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.46261
+  ** ONLY clustering sketches took 0.033 seconds / 0.00055 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.4957
+  ** ONLY clustering sketches took 0.024 seconds / 0.0004 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.21908
+  ** ONLY clustering sketches took 0.12 seconds / 0.002 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 1465 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 6162 color sets
+m_num_total_integers 78900
+  total bits for ints = 223936
+  total bits per offset = 54352 (differences: 38896, representatives: 15456)
+  offsets: 0.688872 bits/int
+  color sets: 2.83823 bits/int
+  ** building the color sets for partition 116 took 0 seconds / 0 minutes
+ Partition 117 / 121
+2026-12-20 19:55:36: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:36: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 2.6604
+  ** ONLY clustering sketches took 0.245 seconds / 0.00408333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.6109
+  ** ONLY clustering sketches took 0.046 seconds / 0.000766667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.00153
+  ** ONLY clustering sketches took 0.066 seconds / 0.0011 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.50286
+  ** ONLY clustering sketches took 0.167 seconds / 0.00278333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 2453 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 13747 color sets
+m_num_total_integers 122433
+  total bits for ints = 461184
+  total bits per offset = 115424 (differences: 89680, representatives: 25744)
+  offsets: 0.942752 bits/int
+  color sets: 3.76683 bits/int
+  ** building the color sets for partition 117 took 0 seconds / 0 minutes
+ Partition 118 / 121
+2026-12-20 19:55:37: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:37: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 2.50888
+  ** ONLY clustering sketches took 0.056 seconds / 0.000933333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.9247
+  ** ONLY clustering sketches took 0.02 seconds / 0.000333333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.93344
+  ** ONLY clustering sketches took 0.024 seconds / 0.0004 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.05292
+  ** ONLY clustering sketches took 0.074 seconds / 0.00123333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 1080 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 4433 color sets
+m_num_total_integers 51319
+  total bits for ints = 155136
+  total bits per offset = 39600 (differences: 27984, representatives: 11616)
+  offsets: 0.771644 bits/int
+  color sets: 3.02297 bits/int
+  ** building the color sets for partition 118 took 0 seconds / 0 minutes
+ Partition 119 / 121
+2026-12-20 19:55:37: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:37: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 2.49699
+  ** ONLY clustering sketches took 0.216 seconds / 0.0036 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 5.62066
+  ** ONLY clustering sketches took 0.029 seconds / 0.000483333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 6.10762
+  ** ONLY clustering sketches took 0.037 seconds / 0.000616667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.6354
+  ** ONLY clustering sketches took 0.149 seconds / 0.00248333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 2361 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 10977 color sets
+m_num_total_integers 105599
+  total bits for ints = 352512
+  total bits per offset = 92800 (differences: 68704, representatives: 24096)
+  offsets: 0.878796 bits/int
+  color sets: 3.33821 bits/int
+  ** building the color sets for partition 119 took 0 seconds / 0 minutes
+ Partition 120 / 121
+2026-12-20 19:55:37: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:37: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 1.8685
+  ** ONLY clustering sketches took 0.083 seconds / 0.00138333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.5325
+  ** ONLY clustering sketches took 0.031 seconds / 0.000516667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.92607
+  ** ONLY clustering sketches took 0.05 seconds / 0.000833333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 2.03931
+  ** ONLY clustering sketches took 0.079 seconds / 0.00131667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 1394 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 6798 color sets
+m_num_total_integers 66210
+  total bits for ints = 223872
+  total bits per offset = 58448 (differences: 43600, representatives: 14848)
+  offsets: 0.882767 bits/int
+  color sets: 3.38124 bits/int
+  ** building the color sets for partition 120 took 0 seconds / 0 minutes
+ Partition 121 / 121
+2026-12-20 19:55:38: step 2. build sketches
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+** building sketches took 0 seconds / 0 minutes
+2026-12-20 19:55:38: step 3. clustering sketches
+ == min_cluster_size = 0
+ == min_mse = 1.97382
+  ** ONLY clustering sketches took 0.101 seconds / 0.00168333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 3.5329
+  ** ONLY clustering sketches took 0.011 seconds / 0.000183333 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 4.27184
+  ** ONLY clustering sketches took 0.022 seconds / 0.000366667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+ == min_cluster_size = 0
+ == min_mse = 1.86981
+  ** ONLY clustering sketches took 0.067 seconds / 0.00111667 minutes
+** clustering sketches took 0 seconds / 0 minutes
+Computed 1148 partitions
+  ** OTHER operations took 0 seconds / 0 minutes
+Processing representatives
+Processing differential sets
+processed 4960 color sets
+m_num_total_integers 43681
+  total bits for ints = 142784
+  total bits per offset = 42624 (differences: 30592, representatives: 12032)
+  offsets: 0.975802 bits/int
+  color sets: 3.26879 bits/int
+  ** building the color sets for partition 121 took 0 seconds / 0 minutes
+** building partial/meta color sets took 1739 seconds / 28.9833 minutes
+2026-12-20 19:55:38: step 5. build differential-meta color sets
+** building differential-meta color sets took 131 seconds / 2.18333 minutes
+2026-12-20 19:57:49: step 6. build u2c and k2u
+k = 31, m = 20, seed = 1, num_threads = 16, ram_limit_in_GiB = 8, lambda = 5, weighted = false, verbose = true, tmp_dirname = '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir'
+reading file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/permuted_unitigs.fa'...
+read 1000000 sequences, 31323588 bases, 1323588 kmers
+read 2000000 sequences, 62635660 bases, 2635660 kmers
+read 3000000 sequences, 94400317 bases, 4400317 kmers
+read 4000000 sequences, 126398403 bases, 6398403 kmers
+read 5000000 sequences, 158906733 bases, 8906733 kmers
+read 6000000 sequences, 192749474 bases, 12749474 kmers
+read 7000000 sequences, 226475847 bases, 16475847 kmers
+read 8000000 sequences, 262023240 bases, 22023240 kmers
+read 9000000 sequences, 302365572 bases, 32365572 kmers
+read 10000000 sequences, 342537415 bases, 42537415 kmers
+read 11000000 sequences, 380704885 bases, 50704885 kmers
+read 12000000 sequences, 421742618 bases, 61742618 kmers
+read 13000000 sequences, 468045583 bases, 78045583 kmers
+read 14000000 sequences, 515981546 bases, 95981546 kmers
+read 15000000 sequences, 571685402 bases, 121685402 kmers
+read 16000000 sequences, 618374621 bases, 138374621 kmers
+read 17000000 sequences, 671875751 bases, 161875751 kmers
+read 18000000 sequences, 722974784 bases, 182974784 kmers
+read 19000000 sequences, 776538717 bases, 206538717 kmers
+read 20000000 sequences, 835014762 bases, 235014762 kmers
+read 21000000 sequences, 892416148 bases, 262416148 kmers
+read 22000000 sequences, 947755412 bases, 287755412 kmers
+read 23000000 sequences, 1021703343 bases, 331703343 kmers
+read 24000000 sequences, 1080344147 bases, 360344147 kmers
+read 25000000 sequences, 1138530543 bases, 388530543 kmers
+read 25570542 sequences, 1177078611 bases, 409962351 kmers
+num_kmers 409962351
+cost: 2.0 + 3.74237 [bits/kmer]
+max string length = 145330
+num bits per_absolute_offset = 31
+num bits per_relative_offset = 18
+num bits per_string_id = 25
+=== step 1 (encode strings): 1.56248 [sec] (3.81127 [ns/kmer])
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.0.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.1.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.2.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.3.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.4.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.5.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.6.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.7.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.8.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.9.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.10.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.11.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.12.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.13.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.14.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.15.bin'...
+=== step 2 (compute minimizer tuples): 0.826528 [sec] (2.01611 [ns/kmer])
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.bin'
+=== step 3 (merging minimizer tuples): 4.29776 [sec] (10.4833 [ns/kmer])
+num_minimizers = 48196321
+num_minimizer_positions = 84373902
+building minimizers MPHF with 16 threads and 17 partitions (avg. partition size = 3000000)...
+=== step 4 (build mphf): 2.28024 [sec] (5.56206 [ns/kmer])
+saving to file '/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/sshash.tmp.run_1797793080707961879.minimizers.0.bin'...
+=== step 5 (replacing minimizer values with MPHF hashes): 2.26493 [sec] (5.52472 [ns/kmer])
+=== step 6 (merging minimizers tuples): 6.4286 [sec] (15.6809 [ns/kmer])
+num_bits_per_offset = 31
+max_list_id = 2397338
+bits_for_list_id = 22
+num_bits_for_control = 32
+num_buckets_larger_than_1_not_in_skew_index 7502008/48196321 (15.5655%)
+num_buckets_in_skew_index 9380/48196321 (0.0194621%)
+max_bucket_size 42372
+log2_max_bucket_size 16
+num_partitions in skew index 8
+num_minimizer_positions_of_buckets_larger_than_1 41945068/84373902 (49.7133%)
+num_minimizer_positions_of_buckets_in_skew_index 1743901/84373902 (2.06687%)
+=== step 7.1 (build sparse index): 1.66381 [sec] (4.05844 [ns/kmer])
+  partition = 0: num kmers in buckets of size > 64 and <= 128: 1970647
+  partition = 1: num kmers in buckets of size > 128 and <= 256: 650880
+  partition = 2: num kmers in buckets of size > 256 and <= 512: 430032
+  partition = 3: num kmers in buckets of size > 512 and <= 1024: 343294
+  partition = 4: num kmers in buckets of size > 1024 and <= 2048: 304397
+  partition = 5: num kmers in buckets of size > 2048 and <= 4096: 343743
+  partition = 6: num kmers in buckets of size > 4096 and <= 8192: 288259
+  partition = 7: num kmers in buckets of size > 8192 and <= 42372: 570840
+num kmers in skew index = 4902092 (1.19574%)
+  lower = 64; upper = 128; num_bits_per_pos = 7; num_kmers_in_partition = 1970647
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 1970647)...
+    built mphs[0] for 1970647 kmers; bits/key = 2.56016
+    built positions[0] for 1970647 kmers; bits/key = 7.00018
+  lower = 128; upper = 256; num_bits_per_pos = 8; num_kmers_in_partition = 650880
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 650880)...
+    built mphs[1] for 650880 kmers; bits/key = 2.41954
+    built positions[1] for 650880 kmers; bits/key = 8.00049
+  lower = 256; upper = 512; num_bits_per_pos = 9; num_kmers_in_partition = 430032
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 430032)...
+    built mphs[2] for 430032 kmers; bits/key = 2.42103
+    built positions[2] for 430032 kmers; bits/key = 9.00086
+  lower = 512; upper = 1024; num_bits_per_pos = 10; num_kmers_in_partition = 343294
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 343294)...
+    built mphs[3] for 343294 kmers; bits/key = 2.42232
+    built positions[3] for 343294 kmers; bits/key = 10.001
+  lower = 1024; upper = 2048; num_bits_per_pos = 11; num_kmers_in_partition = 304397
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 304397)...
+    built mphs[4] for 304397 kmers; bits/key = 2.56612
+    built positions[4] for 304397 kmers; bits/key = 11.0012
+  lower = 2048; upper = 4096; num_bits_per_pos = 12; num_kmers_in_partition = 343743
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 343743)...
+    built mphs[5] for 343743 kmers; bits/key = 2.56536
+    built positions[5] for 343743 kmers; bits/key = 12.001
+  lower = 4096; upper = 8192; num_bits_per_pos = 13; num_kmers_in_partition = 288259
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 288259)...
+    built mphs[6] for 288259 kmers; bits/key = 2.5663
+    built positions[6] for 288259 kmers; bits/key = 13.0012
+  lower = 8192; upper = 42372; num_bits_per_pos = 16; num_kmers_in_partition = 570840
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 570840)...
+    built mphs[7] for 570840 kmers; bits/key = 2.41987
+    built positions[7] for 570840 kmers; bits/key = 16.0006
+=== step 7.2 (build skew index): 2.35041 [sec] (5.73323 [ns/kmer])
+=== bucket statistics (less) === 
+buckets with 1 minimizer positions = 84.415%
+buckets with 2 minimizer positions = 4.0799%
+buckets with 3 minimizer positions = 4.97411%
+buckets with 4 minimizer positions = 1.17926%
+buckets with 5 minimizer positions = 1.41693%
+buckets with 6 minimizer positions = 0.57005%
+buckets with 7 minimizer positions = 0.602202%
+buckets with 8 minimizer positions = 0.347485%
+buckets with 9 minimizer positions = 0.330824%
+buckets with 10 minimizer positions = 0.235252%
+buckets with 11 minimizer positions = 0.212732%
+buckets with 12 minimizer positions = 0.169461%
+buckets with 13 minimizer positions = 0.148806%
+buckets with 14 minimizer positions = 0.126931%
+buckets with 15 minimizer positions = 0.111876%
+buckets with 16 minimizer positions = 0.100001%
+max_bucket_size = 42372
+=== step 7 (build sparse and skew index): 4.11935 [sec] (10.0481 [ns/kmer])
+=== total time: 21.7799 [sec] (53.1265 [ns/kmer])
+total index size: 727037258 [B] -- 727.037 [MB]
+SPACE BREAKDOWN:
+  mphf: 0.34757 [bits/kmer] (2.95646 [bits/key]) -- 2.44985%
+  strings_offsets: 0.888048 [bits/kmer] -- 6.25942%
+  control_codewords: 3.76201 [bits/kmer] -- 26.5166%
+  mid_load_buckets: 3.17175 [bits/kmer] -- 22.3561%
+  begin_buckets_of_size: 5.22975e-06 [bits/kmer] -- 3.68619e-05%
+  strings: 5.74237 [bits/kmer] -- 40.4752%
+  skew_index: 0.275635 [bits/kmer] -- 1.94281%
+  weights: 3.59057e-06 [bits/kmer] -- 2.53082e-05%
+  --------------
+  total: 14.1874 [bits/kmer]
+{"input_filename": "/mnt/hd1/fulgor-benchmark-20-12-2026/EC-50K/tmp_dir/permuted_unitigs.fa", "k": "31", "m": "20", "seed": "1", "num_threads": "16", "step 1 (encode strings)": "1562476", "step 2 (compute minimizer tuples)": "826528", "step 3 (merging minimizer tuples)": "4297758", "step 4 (build mphf)": "2280236", "step 5 (replacing minimizer values with MPHF hashes)": "2264928", "step 6 (merging minimizers tuples)": "6428597", "step 7.1 (build sparse index)": "1663806", "step 7.2 (build skew index)": "2350408", "step 7 (build sparse and skew index)": "4119348", "total_build_time_in_microsec": "21779871", "index_size_in_bytes": "727037258", "num_kmers": "409962351"}
+** building u2c and k2u took 33 seconds / 0.55 minutes
+2026-12-20 19:58:22: step 7. copying filenames
+** copying filenames took 0 seconds / 0 minutes
+2026-12-20 19:58:22: BUILD DONE
+** building the index took 1906 seconds / 31.7667 minutes
+2026-12-20 19:58:22: saving index to disk...
+2026-12-20 19:58:23: DONE
+Total index size:                          3640950351 B / 3.641 GB
+SPACE BREAKDOWN:
+  dBG (SSHash):                             727037258 B / 0.727 GB ( 19.97%)
+  Color sets:                              2906617902 B / 2.907 GB ( 79.83%)
+  Other:                                      7295188 B / 0.007 GB (  0.20%)
+    Map from unitig_id to color_set_id:       3995448 B / 0.004 GB (  0.11%)
+    filenames:                                3299740 B / 0.003 GB (  0.09%)
+Color id range 0..49999
+Number of distinct color sets: 16479208
+Number of ints in distinct color sets: 149667243225 (0.155364 bits/int)
+k: 31
+m: 20 (minimizer length used in SSHash)
+Number of kmers in dBG: 409962351 (14.1874 bits/kmer)
+Number of unitigs in dBG: 25570542
+Color sets statistics:
+  Number of partitions: 122
+  Number of partition sets: 4577261
+  partial color sets: 953000998 bytes (32.7873%)
+  meta color sets: 1953614928 bytes (67.2127%)
+  other: 1960 bytes (6.74323e-05%)

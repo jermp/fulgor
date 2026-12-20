@@ -1,0 +1,263 @@
+-- Build type: Release
+-- Compiling for processor: x86_64
+-- Compiling with flags: -march=x86-64-v3 -mtune=native -mbmi2 -msse4.2 -mpopcnt -O3 -ggdb -Wall -Wextra -Wno-missing-braces -Wno-unknown-attributes -Wno-unused-function -pthread
+-- k-mer width: 64-bit (k <= 31); -DCDBG_LARGE_K=ON for k <= 63
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3.1")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Build type: Release
+-- C++ flags:  -march=x86-64-v3 -mtune=native -mbmi2 -msse4.2 -mpopcnt -O3 -ggdb -Wall -Wextra -Wno-missing-braces -Wno-unknown-attributes -Wno-unused-function -pthread -march=native -mno-avx512f -mbmi2 -msse4.2 -mpopcnt -O3 -ggdb -Wall -Wextra -Wno-missing-braces -Wno-unknown-attributes -Wno-unused-function -pthread
+-- SSHash uses a maximum kmer length of 31
+-- SSHash maps {'A','a'}->0, {'C','c'}->1, {'T','t'}->2, and {'G','g'}->3
+-- Build type: Release
+-- Conda build: FALSE
+-- Installation prefix: /usr/local
+-- Compiling for processor: x86_64
+-- Compiling with flags: -march=x86-64-v3 -mtune=native -mbmi2 -msse4.2 -mpopcnt -O3 -ggdb -Wall -Wextra -Wno-missing-braces -Wno-unknown-attributes -Wno-unused-function -pthread -mbmi2 -mavx2 -O3 -ggdb -Wall -Wextra -Werror -Wno-missing-braces -Wno-unknown-attributes -Wno-unused-function -pthread
+-- Build executables: OFF
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/gpibiri/fulgor/build
+[  6%] Building C object cdbg_builder_bin/CMakeFiles/lz4_static.dir/external/lz4/lib/lz4.c.o
+[ 13%] Building CXX object external/sshash/CMakeFiles/sshash_static.dir/src/query.cpp.o
+[ 20%] Building CXX object external/sshash/CMakeFiles/sshash_static.dir/external/gz/zip_stream.cpp.o
+[ 33%] Building CXX object external/sshash/CMakeFiles/sshash_static.dir/src/builder/build.cpp.o
+[ 40%] Building CXX object external/sshash/CMakeFiles/sshash_static.dir/external/cityhash/cityhash.cpp.o
+[ 40%] Building CXX object external/sshash/CMakeFiles/sshash_static.dir/src/info.cpp.o
+[ 46%] Building CXX object external/sshash/CMakeFiles/sshash_static.dir/src/dictionary.cpp.o
+[ 53%] Linking CXX static library libsshash_static.a
+[ 53%] Built target sshash_static
+[ 60%] Linking C static library liblz4_static.a
+[ 60%] Built target lz4_static
+[ 66%] Building CXX object cdbg_builder_bin/CMakeFiles/cdbg-build.dir/src/main.cpp.o
+[ 73%] Building CXX object cdbg_builder_bin/test/CMakeFiles/test_stitch.dir/test_stitch.cpp.o
+[ 80%] Building CXX object CMakeFiles/fulgor.dir/tools/fulgor.cpp.o
+In file included from /home/gpibiri/fulgor/tools/util.cpp:425,
+                 from /home/gpibiri/fulgor/tools/fulgor.cpp:18:
+/home/gpibiri/fulgor/./src/ps_utils.cpp: In member function ‘void fulgor::psa_compressed_formatter::flush(buffer_t&, uint32_t)’:
+/home/gpibiri/fulgor/./src/ps_utils.cpp:202:49: warning: unused parameter ‘num_bytes’ [-Wunused-parameter]
+  202 |     void flush(buffer_t& buffer, const uint32_t num_bytes) {
+      |                                  ~~~~~~~~~~~~~~~^~~~~~~~~
+In file included from /home/gpibiri/fulgor/tools/fulgor.cpp:19:
+/home/gpibiri/fulgor/tools/build.cpp: In function ‘void meta_diff_color(fulgor::build_configuration&, bool)’:
+/home/gpibiri/fulgor/tools/build.cpp:101:19: warning: ‘void meta_color(fulgor::build_configuration&, bool)’ is deprecated: future work: build --meta instead [-Wdeprecated-declarations]
+  101 |         meta_color(build_config, force);
+      |         ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/gpibiri/fulgor/tools/build.cpp:6:58: note: declared here
+    6 | [[deprecated("future work: build --meta instead")]] void meta_color(
+      |                                                          ^~~~~~~~~~
+/home/gpibiri/fulgor/tools/build.cpp: In function ‘int color(int, char**)’:
+/home/gpibiri/fulgor/tools/build.cpp:350:19: warning: ‘void meta_color(fulgor::build_configuration&, bool)’ is deprecated: future work: build --meta instead [-Wdeprecated-declarations]
+  350 |         meta_color(build_config, force);
+      |         ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/gpibiri/fulgor/tools/build.cpp:6:58: note: declared here
+    6 | [[deprecated("future work: build --meta instead")]] void meta_color(
+      |                                                          ^~~~~~~~~~
+[ 86%] Linking CXX executable ../../test_stitch
+In file included from /home/gpibiri/fulgor/./include/index_types.hpp:17,
+                 from /home/gpibiri/fulgor/tools/fulgor.cpp:14:
+/home/gpibiri/fulgor/./include/builders/meta_builder.hpp: In instantiation of ‘void fulgor::meta_build_strategy<ColorSets>::build_color_sets() [with ColorSets = fulgor::meta<fulgor::hybrid>]’:
+/home/gpibiri/fulgor/./include/index.hpp:49:40:   required from ‘void fulgor::index<ColorSets>::builder::build() [with ColorSets = fulgor::meta<fulgor::hybrid>]’
+   49 |             m_strategy.build_color_sets();
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+/home/gpibiri/fulgor/tools/build.cpp:233:24:   required from ‘build(int, char**)::<lambda(Index&)> [with Index = fulgor::index<fulgor::meta<fulgor::hybrid> >]’
+  233 |                 b.build();
+      |                 ~~~~~~~^~
+/usr/include/c++/15/type_traits:2782:26:   required by substitution of ‘template<class _Fn, class ... _Args> static std::__result_of_success<decltype (declval<_Fn>()((declval<_Args>)()...)), std::__invoke_other> std::__result_of_other_impl::_S_test(int) [with _Fn = build(int, char**)::<lambda(Index&)>; _Args = {fulgor::index<fulgor::meta<fulgor::hybrid> >&}]’
+ 2782 |       std::declval<_Fn>()(std::declval<_Args>()...)
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/15/type_traits:2793:60:   required from ‘struct std::__result_of_impl<false, false, build(int, char**)::<lambda(Index&)>, fulgor::index<fulgor::meta<fulgor::hybrid> >&>’
+ 2793 |       using type = decltype(_S_test<_Functor, _ArgTypes...>(0));
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/usr/include/c++/15/type_traits:2798:12:   required from ‘struct std::__invoke_result<build(int, char**)::<lambda(Index&)>, fulgor::index<fulgor::meta<fulgor::hybrid> >&>’
+ 2798 |     struct __invoke_result
+      |            ^~~~~~~~~~~~~~~
+/usr/include/c++/15/type_traits:3285:12:   required from ‘struct std::invoke_result<build(int, char**)::<lambda(Index&)>, fulgor::index<fulgor::meta<fulgor::hybrid> >&>’
+ 3285 |     struct invoke_result
+      |            ^~~~~~~~~~~~~
+/usr/include/c++/15/variant:1129:14:   required from ‘constexpr bool std::__detail::__variant::__check_visitor_results(std::index_sequence<_Idx ...>) [with _Visitor = build(int, char**)::<lambda(Index&)>; _Variant = std::variant<fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta<fulgor::hybrid> > >&; long unsigned int ..._Idxs = {0, 1}; std::index_sequence<_Idx ...> = std::integer_sequence<long unsigned int, 0, 1>]’
+ 1129 |       return __same_types<
+      |              ^~~~~~~~~~~~~
+ 1130 |         invoke_result_t<_Visitor, __get_t<_Idxs, _Variant>>...
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1131 |         >;
+      |         ~     
+/usr/include/c++/15/variant:1944:44:   required from ‘constexpr std::__detail::__variant::__visit_result_t<_Visitor, _Variants ...> std::visit(_Visitor&&, _Variants&& ...) [with _Visitor = build(int, char**)::<lambda(Index&)>; _Variants = {variant<fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta<fulgor::hybrid> > >&}; __detail::__variant::__visit_result_t<_Visitor, _Variants ...> = void]’
+ 1943 |           constexpr bool __visit_rettypes_match = __detail::__variant::
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~
+ 1944 |             __check_visitor_results<_Visitor, _Vp>(
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+ 1945 |               make_index_sequence<variant_size_v<remove_reference_t<_Vp>>>());
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/gpibiri/fulgor/tools/build.cpp:227:15:   required from here
+  227 |     std::visit(
+      |     ~~~~~~~~~~^
+  228 |         [&]<typename Index>(Index& index_) {
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  229 |             {
+      |             ~  
+  230 |                 util::timed_phase timer("Building the index");
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  231 | 
+      |                
+  232 |                 typename Index::builder b(build_config);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  233 |                 b.build();
+      |                 ~~~~~~~~~~
+  234 | 
+      |                
+  235 |                 essentials::logger("Index stored at " + build_config.output_filename.string());
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  236 |             }
+      |             ~  
+  237 | 
+      |                
+  238 |             if (parser.get<bool>("stats")) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  239 |                 util::load_index(index_, build_config.output_filename.c_str(), true,
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  240 |                                  build_config.verbose);
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~
+  241 |                 index_.print_stats();
+      |                 ~~~~~~~~~~~~~~~~~~~~~
+  242 |             }
+      |             ~  
+  243 | 
+      |                
+  244 |             if (build_config.verbose) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  245 |                 const auto rpt_head = "---------- Build Report ----------\n";
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  246 |                 const auto rpt_ln0 =
+      |                 ~~~~~~~~~~~~~~~~~~~~
+  247 |                     std::format("Index built at: {}\n",
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  248 |                                 std::filesystem::absolute(build_config.output_filename).string());
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  249 |                 const auto rpt_ln1 = std::format(
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  250 |                     "Check correctness by using the tool \"check -i {} -q 0.01 -p 0.01 "
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  251 |                     "--verbose\"\n",
+      |                     ~~~~~~~~~~~~~~~~
+  252 |                     build_config.output_filename.string());
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  253 |                 const auto rpt_foot = "----------------------------------\n";
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  254 | 
+      |                
+  255 |                 std::cout << rpt_head + rpt_ln0 + rpt_ln1 + rpt_foot << std::endl;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  256 | 
+      |                
+  257 |                 util::timed_phase::print_breakdown();
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  258 |             }
+      |             ~  
+  259 |         },
+      |         ~~     
+  260 |         index);
+      |         ~~~~~~ 
+/home/gpibiri/fulgor/./include/builders/meta_builder.hpp:242:44: warning: ignoring return value of ‘bool std::unique_lock<_Mutex>::try_lock() [with _Mutex = std::mutex]’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  242 |                         write_lock.try_lock();
+      |                         ~~~~~~~~~~~~~~~~~~~^~
+In file included from /usr/include/c++/15/condition_variable:45,
+                 from /home/gpibiri/fulgor/./include/util.hpp:7,
+                 from /home/gpibiri/fulgor/./external/sshash/src/builder/encode_strings.cpp:1,
+                 from /home/gpibiri/fulgor/./external/sshash/src/builder/build.cpp:3,
+                 from /home/gpibiri/fulgor/tools/fulgor.cpp:7:
+/usr/include/c++/15/bits/unique_lock.h:151:7: note: declared here
+  151 |       try_lock()
+      |       ^~~~~~~~
+[ 86%] Built target test_stitch
+[ 93%] Linking CXX executable ../cdbg-build
+[ 93%] Built target cdbg-build
+In file included from /home/gpibiri/fulgor/external/sshash/include/dictionary.hpp:4,
+                 from /home/gpibiri/fulgor/external/sshash/include/builder/dictionary_builder.hpp:4,
+                 from /home/gpibiri/fulgor/./external/sshash/src/builder/build.cpp:1:
+In constructor ‘sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::spectrum_preserving_string_set(sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>&&)’,
+    inlined from ‘sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::dictionary(sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>&&)’ at /home/gpibiri/fulgor/external/sshash/include/dictionary.hpp:11:8,
+    inlined from ‘fulgor::index<fulgor::meta_differential>::index(fulgor::index<fulgor::meta_differential>&&)’ at /home/gpibiri/fulgor/./include/index.hpp:38:8,
+    inlined from ‘constexpr std::__detail::__variant::_Uninitialized<_Type, <anonymous> >::_Uninitialized(std::in_place_index_t<0>, _Args&& ...) [with _Args = {fulgor::index<fulgor::meta_differential>}; _Type = fulgor::index<fulgor::meta_differential>; bool <anonymous> = true]’ at /usr/include/c++/15/variant:229:4,
+    inlined from ‘constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = __detail::__variant::_Uninitialized<fulgor::index<fulgor::meta_differential>, true>; _Args = {const in_place_index_t<0>&, fulgor::index<fulgor::meta_differential>}]’ at /usr/include/c++/15/bits/stl_construct.h:133:7,
+    inlined from ‘constexpr void std::__detail::__variant::__emplace(_Variant_storage<_Triv, _Types ...>&, _Args&& ...) [with long unsigned int _Np = 1; bool _Triv = false; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}; _Args = {fulgor::index<fulgor::meta_differential>}]’ at /usr/include/c++/15/variant:562:22,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_constructible_v<std::variant<_Types>::__to_type<_Np, typename std::enable_if<(_Np < sizeof... (_Types)), void>::type>, _Args ...>), std::variant<_Types>::__to_type<_Np>&> std::variant<_Types>::emplace(_Args&& ...) [with long unsigned int _Np = 1; _Args = {fulgor::index<fulgor::meta_differential>}; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/variant:1604:33,
+    inlined from ‘constexpr std::enable_if_t<((bool)((__exactly_once<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type> > && is_constructible_v<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type>, _Tp>) && is_assignable_v<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type>&, _Tp>)), std::variant<_Types>&> std::variant<_Types>::operator=(_Tp&&) [with _Tp = fulgor::index<fulgor::meta_differential>; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/variant:1562:25,
+    inlined from ‘int pseudoalign(int, char**)’ at /home/gpibiri/fulgor/tools/pseudoalign.cpp:346:31:
+/home/gpibiri/fulgor/external/sshash/include/spectrum_preserving_string_set.hpp:8:8: warning: ‘*(__vector(2) short unsigned int*)((char*)&<unnamed> + offsetof(fulgor::mdfur_index_t, fulgor::index<fulgor::meta_differential>::m_k2u.sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::m_spss.sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::k))’ may be used uninitialized [-Wmaybe-uninitialized]
+    8 | struct spectrum_preserving_string_set  //
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/gpibiri/fulgor/tools/fulgor.cpp:21:
+/home/gpibiri/fulgor/tools/pseudoalign.cpp: In function ‘int pseudoalign(int, char**)’:
+/home/gpibiri/fulgor/tools/pseudoalign.cpp:346:31: note: ‘<anonymous>’ declared here
+  346 |         index = mdfur_index_t();
+      |                               ^
+In constructor ‘sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::spectrum_preserving_string_set(sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>&&)’,
+    inlined from ‘sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::dictionary(sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>&&)’ at /home/gpibiri/fulgor/external/sshash/include/dictionary.hpp:11:8,
+    inlined from ‘fulgor::index<fulgor::meta<fulgor::hybrid> >::index(fulgor::index<fulgor::meta<fulgor::hybrid> >&&)’ at /home/gpibiri/fulgor/./include/index.hpp:38:8,
+    inlined from ‘constexpr std::__detail::__variant::_Uninitialized<_Type, <anonymous> >::_Uninitialized(std::in_place_index_t<0>, _Args&& ...) [with _Args = {fulgor::index<fulgor::meta<fulgor::hybrid> >}; _Type = fulgor::index<fulgor::meta<fulgor::hybrid> >; bool <anonymous> = true]’ at /usr/include/c++/15/variant:229:4,
+    inlined from ‘constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = __detail::__variant::_Uninitialized<fulgor::index<fulgor::meta<fulgor::hybrid> >, true>; _Args = {const in_place_index_t<0>&, fulgor::index<fulgor::meta<fulgor::hybrid> >}]’ at /usr/include/c++/15/bits/stl_construct.h:133:7,
+    inlined from ‘constexpr void std::__detail::__variant::__emplace(_Variant_storage<_Triv, _Types ...>&, _Args&& ...) [with long unsigned int _Np = 2; bool _Triv = false; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}; _Args = {fulgor::index<fulgor::meta<fulgor::hybrid> >}]’ at /usr/include/c++/15/variant:562:22,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_constructible_v<std::variant<_Types>::__to_type<_Np, typename std::enable_if<(_Np < sizeof... (_Types)), void>::type>, _Args ...>), std::variant<_Types>::__to_type<_Np>&> std::variant<_Types>::emplace(_Args&& ...) [with long unsigned int _Np = 2; _Args = {fulgor::index<fulgor::meta<fulgor::hybrid> >}; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/variant:1604:33,
+    inlined from ‘constexpr std::enable_if_t<((bool)((__exactly_once<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type> > && is_constructible_v<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type>, _Tp>) && is_assignable_v<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type>&, _Tp>)), std::variant<_Types>&> std::variant<_Types>::operator=(_Tp&&) [with _Tp = fulgor::index<fulgor::meta<fulgor::hybrid> >; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/variant:1562:25,
+    inlined from ‘int pseudoalign(int, char**)’ at /home/gpibiri/fulgor/tools/pseudoalign.cpp:348:30:
+/home/gpibiri/fulgor/external/sshash/include/spectrum_preserving_string_set.hpp:8:8: warning: ‘*(__vector(2) short unsigned int*)((char*)&<unnamed> + offsetof(fulgor::mfur_index_t, fulgor::index<fulgor::meta<fulgor::hybrid> >::m_k2u.sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::m_spss.sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::k))’ may be used uninitialized [-Wmaybe-uninitialized]
+    8 | struct spectrum_preserving_string_set  //
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/gpibiri/fulgor/tools/pseudoalign.cpp: In function ‘int pseudoalign(int, char**)’:
+/home/gpibiri/fulgor/tools/pseudoalign.cpp:348:30: note: ‘<anonymous>’ declared here
+  348 |         index = mfur_index_t();
+      |                              ^
+In constructor ‘sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::spectrum_preserving_string_set(sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>&&)’,
+    inlined from ‘sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::dictionary(sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>&&)’ at /home/gpibiri/fulgor/external/sshash/include/dictionary.hpp:11:8,
+    inlined from ‘fulgor::index<fulgor::meta_differential>::index(fulgor::index<fulgor::meta_differential>&&)’ at /home/gpibiri/fulgor/./include/index.hpp:38:8,
+    inlined from ‘constexpr std::__detail::__variant::_Uninitialized<_Type, <anonymous> >::_Uninitialized(std::in_place_index_t<0>, _Args&& ...) [with _Args = {fulgor::index<fulgor::meta_differential>}; _Type = fulgor::index<fulgor::meta_differential>; bool <anonymous> = true]’ at /usr/include/c++/15/variant:229:4,
+    inlined from ‘constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = __detail::__variant::_Uninitialized<fulgor::index<fulgor::meta_differential>, true>; _Args = {const in_place_index_t<0>&, fulgor::index<fulgor::meta_differential>}]’ at /usr/include/c++/15/bits/stl_construct.h:133:7,
+    inlined from ‘constexpr void std::__detail::__variant::__emplace(_Variant_storage<_Triv, _Types ...>&, _Args&& ...) [with long unsigned int _Np = 1; bool _Triv = false; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}; _Args = {fulgor::index<fulgor::meta_differential>}]’ at /usr/include/c++/15/variant:562:22,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_constructible_v<std::variant<_Types>::__to_type<_Np, typename std::enable_if<(_Np < sizeof... (_Types)), void>::type>, _Args ...>), std::variant<_Types>::__to_type<_Np>&> std::variant<_Types>::emplace(_Args&& ...) [with long unsigned int _Np = 1; _Args = {fulgor::index<fulgor::meta_differential>}; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/variant:1604:33,
+    inlined from ‘constexpr std::enable_if_t<((bool)((__exactly_once<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type> > && is_constructible_v<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type>, _Tp>) && is_assignable_v<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type>&, _Tp>)), std::variant<_Types>&> std::variant<_Types>::operator=(_Tp&&) [with _Tp = fulgor::index<fulgor::meta_differential>; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/variant:1562:25,
+    inlined from ‘int check(int, char**)’ at /home/gpibiri/fulgor/tools/util.cpp:394:31:
+/home/gpibiri/fulgor/external/sshash/include/spectrum_preserving_string_set.hpp:8:8: warning: ‘*(__vector(2) short unsigned int*)((char*)&<unnamed> + offsetof(fulgor::mdfur_index_t, fulgor::index<fulgor::meta_differential>::m_k2u.sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::m_spss.sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::k))’ may be used uninitialized [-Wmaybe-uninitialized]
+    8 | struct spectrum_preserving_string_set  //
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/gpibiri/fulgor/tools/util.cpp: In function ‘int check(int, char**)’:
+/home/gpibiri/fulgor/tools/util.cpp:394:31: note: ‘<anonymous>’ declared here
+  394 |         index = mdfur_index_t();
+      |                               ^
+In constructor ‘sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::spectrum_preserving_string_set(sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>&&)’,
+    inlined from ‘sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::dictionary(sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>&&)’ at /home/gpibiri/fulgor/external/sshash/include/dictionary.hpp:11:8,
+    inlined from ‘fulgor::index<fulgor::meta<fulgor::hybrid> >::index(fulgor::index<fulgor::meta<fulgor::hybrid> >&&)’ at /home/gpibiri/fulgor/./include/index.hpp:38:8,
+    inlined from ‘constexpr std::__detail::__variant::_Uninitialized<_Type, <anonymous> >::_Uninitialized(std::in_place_index_t<0>, _Args&& ...) [with _Args = {fulgor::index<fulgor::meta<fulgor::hybrid> >}; _Type = fulgor::index<fulgor::meta<fulgor::hybrid> >; bool <anonymous> = true]’ at /usr/include/c++/15/variant:229:4,
+    inlined from ‘constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = __detail::__variant::_Uninitialized<fulgor::index<fulgor::meta<fulgor::hybrid> >, true>; _Args = {const in_place_index_t<0>&, fulgor::index<fulgor::meta<fulgor::hybrid> >}]’ at /usr/include/c++/15/bits/stl_construct.h:133:7,
+    inlined from ‘constexpr void std::__detail::__variant::__emplace(_Variant_storage<_Triv, _Types ...>&, _Args&& ...) [with long unsigned int _Np = 2; bool _Triv = false; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}; _Args = {fulgor::index<fulgor::meta<fulgor::hybrid> >}]’ at /usr/include/c++/15/variant:562:22,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_constructible_v<std::variant<_Types>::__to_type<_Np, typename std::enable_if<(_Np < sizeof... (_Types)), void>::type>, _Args ...>), std::variant<_Types>::__to_type<_Np>&> std::variant<_Types>::emplace(_Args&& ...) [with long unsigned int _Np = 2; _Args = {fulgor::index<fulgor::meta<fulgor::hybrid> >}; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/variant:1604:33,
+    inlined from ‘constexpr std::enable_if_t<((bool)((__exactly_once<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type> > && is_constructible_v<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type>, _Tp>) && is_assignable_v<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type>&, _Tp>)), std::variant<_Types>&> std::variant<_Types>::operator=(_Tp&&) [with _Tp = fulgor::index<fulgor::meta<fulgor::hybrid> >; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/variant:1562:25,
+    inlined from ‘int check(int, char**)’ at /home/gpibiri/fulgor/tools/util.cpp:396:30:
+/home/gpibiri/fulgor/external/sshash/include/spectrum_preserving_string_set.hpp:8:8: warning: ‘*(__vector(2) short unsigned int*)((char*)&<unnamed> + offsetof(fulgor::mfur_index_t, fulgor::index<fulgor::meta<fulgor::hybrid> >::m_k2u.sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::m_spss.sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::k))’ may be used uninitialized [-Wmaybe-uninitialized]
+    8 | struct spectrum_preserving_string_set  //
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/gpibiri/fulgor/tools/util.cpp: In function ‘int check(int, char**)’:
+/home/gpibiri/fulgor/tools/util.cpp:396:30: note: ‘<anonymous>’ declared here
+  396 |         index = mfur_index_t();
+      |                              ^
+In constructor ‘sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::spectrum_preserving_string_set(sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>&&)’,
+    inlined from ‘sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::dictionary(sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>&&)’ at /home/gpibiri/fulgor/external/sshash/include/dictionary.hpp:11:8,
+    inlined from ‘fulgor::index<fulgor::differential>::index(fulgor::index<fulgor::differential>&&)’ at /home/gpibiri/fulgor/./include/index.hpp:38:8,
+    inlined from ‘constexpr std::__detail::__variant::_Uninitialized<_Type, <anonymous> >::_Uninitialized(std::in_place_index_t<0>, _Args&& ...) [with _Args = {fulgor::index<fulgor::differential>}; _Type = fulgor::index<fulgor::differential>; bool <anonymous> = true]’ at /usr/include/c++/15/variant:229:4,
+    inlined from ‘constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = __detail::__variant::_Uninitialized<fulgor::index<fulgor::differential>, true>; _Args = {const in_place_index_t<0>&, fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/bits/stl_construct.h:133:7,
+    inlined from ‘constexpr void std::__detail::__variant::__emplace(_Variant_storage<_Triv, _Types ...>&, _Args&& ...) [with long unsigned int _Np = 3; bool _Triv = false; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}; _Args = {fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/variant:562:22,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_constructible_v<std::variant<_Types>::__to_type<_Np, typename std::enable_if<(_Np < sizeof... (_Types)), void>::type>, _Args ...>), std::variant<_Types>::__to_type<_Np>&> std::variant<_Types>::emplace(_Args&& ...) [with long unsigned int _Np = 3; _Args = {fulgor::index<fulgor::differential>}; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/variant:1604:33,
+    inlined from ‘constexpr std::enable_if_t<((bool)((__exactly_once<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type> > && is_constructible_v<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type>, _Tp>) && is_assignable_v<std::variant<_Types>::__accepted_type<_Tp&&, typename std::enable_if<__not_self<_Tp&&>, void>::type>&, _Tp>)), std::variant<_Types>&> std::variant<_Types>::operator=(_Tp&&) [with _Tp = fulgor::index<fulgor::differential>; _Types = {fulgor::index<fulgor::hybrid>, fulgor::index<fulgor::meta_differential>, fulgor::index<fulgor::meta<fulgor::hybrid> >, fulgor::index<fulgor::differential>}]’ at /usr/include/c++/15/variant:1562:25,
+    inlined from ‘int check(int, char**)’ at /home/gpibiri/fulgor/tools/util.cpp:398:30:
+/home/gpibiri/fulgor/external/sshash/include/spectrum_preserving_string_set.hpp:8:8: warning: ‘*(__vector(2) short unsigned int*)((char*)&<unnamed> + offsetof(fulgor::dfur_index_t, fulgor::index<fulgor::differential>::m_k2u.sshash::dictionary<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::m_spss.sshash::spectrum_preserving_string_set<sshash::dna_uint_kmer_t<long unsigned int>, sshash::decoded_offsets>::k))’ may be used uninitialized [-Wmaybe-uninitialized]
+    8 | struct spectrum_preserving_string_set  //
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/gpibiri/fulgor/tools/util.cpp: In function ‘int check(int, char**)’:
+/home/gpibiri/fulgor/tools/util.cpp:398:30: note: ‘<anonymous>’ declared here
+  398 |         index = dfur_index_t();
+      |                              ^
+At global scope:
+cc1plus: note: unrecognized command-line option ‘-Wno-unknown-attributes’ may have been intended to silence earlier diagnostics
+[100%] Linking CXX executable fulgor
+[100%] Built target fulgor

@@ -41,5 +41,5 @@ mkdir -p "$(dirname "$out")"
 python3 "$here/make_pangenome_tar.py" "$filelist" \
   | zstd "-$level" ${extra[@]+"${extra[@]}"} --long=31 -T0 -f -o "$out"
 
-sha256sum "$out" > "$out.sha256"
+(cd "$(dirname "$out")" && sha256sum "$(basename "$out")" > "$(basename "$out").sha256")
 echo "wrote $out ($(du -h "$out" | cut -f1)) and $out.sha256"

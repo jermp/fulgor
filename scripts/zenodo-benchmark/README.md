@@ -84,33 +84,42 @@ reproducibility.
 
 ## Reference performance of Fulgor
 
-As a reference point, we report the performance of the two
-repetition-aware Fulgor variants, m-Fulgor and md-Fulgor (see the
-[Fulgor](https://github.com/jermp/fulgor) repository for details), on
-every collection of this record. All results are produced with Fulgor
-built from the `fixes/pre-v5` branch, commit `<FULGOR_COMMIT>`.
+As a reference point, we report the performance of three Fulgor
+variants (see the [Fulgor](https://github.com/jermp/fulgor) repository
+for details) on every collection of this record: the base index
+h-Fulgor and the two repetition-aware variants m-Fulgor and md-Fulgor.
+All results were collected on 20 December 2026 with Fulgor built from
+the `fixes/pre-v5` branch, commit
+`1ef24d0912fdd8a17e3b68ffab89d91321c1ef33`, by running
+[`run_zenodo_benchmark.sh`](run_zenodo_benchmark.sh). The complete logs
+of that run are in [`results-20-12-26/`](results-20-12-26/).
 
 ### Index space (machine-independent)
 
-Space of the indexes built with the `fulgor build` command given above
-(`-k 31 -m 20`). The k-mer dictionary ("dBG") is shared by both
-variants; "Color sets" is the space of the compressed color sets alone.
+Space of the indexes built with `-k 31 -m 20`: h-Fulgor and m-Fulgor
+with `fulgor build` (the latter with `--meta`), md-Fulgor with
+`fulgor color --meta --diff` from the m-Fulgor index. The k-mer
+dictionary ("dBG") is the same for all three variants; "color sets" is
+the space of the compressed color sets alone, and "total" is the whole
+index (dBG, color sets, and the map from unitigs to color sets).
+1 GB = 10^9 bytes.
 
-| Collection | dBG (GB) | m-Fulgor color sets (GB) | m-Fulgor total (GB) | md-Fulgor color sets (GB) | md-Fulgor total (GB) |
-|---|---|---|---|---|---|
-| SE-5K  | TBD | TBD | TBD | TBD | TBD |
-| SE-10K | TBD | TBD | TBD | TBD | TBD |
-| SE-50K | TBD | TBD | TBD | TBD | TBD |
-| EC-5K  | TBD | TBD | TBD | TBD | TBD |
-| EC-10K | TBD | TBD | TBD | TBD | TBD |
-| EC-50K | TBD | TBD | TBD | TBD | TBD |
+| Collection | dBG (GB) | h-Fulgor color sets (GB) | h-Fulgor total (GB) | m-Fulgor color sets (GB) | m-Fulgor total (GB) | md-Fulgor color sets (GB) | md-Fulgor total (GB) |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| SE-5K | 0.140 | 0.787 | 0.928 | 0.168 | 0.308 | 0.111 | 0.251 |
+| SE-10K | 0.174 | 1.775 | 1.951 | 0.279 | 0.455 | 0.158 | 0.334 |
+| SE-50K | 0.493 | 19.915 | 20.414 | 1.662 | 2.161 | 1.055 | 1.554 |
+| EC-5K | 0.223 | 1.518 | 1.742 | 0.350 | 0.575 | 0.201 | 0.426 |
+| EC-10K | 0.318 | 4.070 | 4.391 | 0.721 | 1.041 | 0.414 | 0.734 |
+| EC-50K | 0.727 | 36.240 | 36.975 | 4.912 | 5.647 | 2.907 | 3.641 |
 
 ### Query time (machine-dependent)
 
 Pseudoalignment over the read files of this record (SE collections are
 queried with `SRR801268_1.1M.fastq.gz`, EC collections with
-`SRR1928200_1.1M.fastq.gz`), using the following commands —
-full-intersection and threshold-union (τ = 0.8) respectively:
+`SRR1928200_1.1M.fastq.gz`; 10^6 reads each), using the following
+commands — full-intersection and threshold-union (τ = 0.8)
+respectively:
 
 ```bash
 fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null --format binary -t 16 --verbose
@@ -120,29 +129,41 @@ fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null --format binary -t 16
 fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null --format binary -t 16 -r 0.8 --verbose
 ```
 
-Timings are total query time, excluding index loading, on a second run
-(indexes served from the disk cache), using the binary output format
-and writing to `/dev/null` to exclude I/O overhead. The mapping rate
-is the percentage of reads with a non-empty result (full-intersection).
+Timings are total query time in seconds, excluding index loading, on a
+second run (indexes served from the disk cache), using the binary
+output format and writing to `/dev/null` to exclude I/O overhead.
+Since every read file has 10^6 reads, seconds equal microseconds per
+read. Peak RSS is the maximum resident set size of the query process
+(the larger of the two algorithms), as reported by `/usr/bin/time -v`.
+The mapping rate is the percentage of reads with a non-empty result
+under full-intersection; it is identical for the three indexes.
 
-Machine ("vignole"): `<CPU_MODEL>`, `<N_CORES>` cores, `<RAM>` GiB of
-RAM, `<OS_AND_KERNEL>`; Fulgor compiled with `<COMPILER_VERSION>` from
-branch `fixes/pre-v5`, commit `<FULGOR_COMMIT>`.
+Machine ("vignole"): AMD Ryzen Threadripper PRO 7985WX (64 cores),
+Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-48-generic x86_64); Fulgor
+compiled with gcc 15.2.0 (Ubuntu 15.2.0-16ubuntu1). Indexes were built
+with 16 threads and a RAM limit of 16 GiB (`-t 16 -g 16`); queries
+were run with 16 threads (`-t 16`).
 
-| Collection | Index | Full-intersection | Threshold-union (τ = 0.8) | Mapping rate (%) |
-|---|---|---|---|---|
-| SE-5K  | m-Fulgor  | TBD | TBD | TBD |
-| SE-5K  | md-Fulgor | TBD | TBD | TBD |
-| SE-10K | m-Fulgor  | TBD | TBD | TBD |
-| SE-10K | md-Fulgor | TBD | TBD | TBD |
-| SE-50K | m-Fulgor  | TBD | TBD | TBD |
-| SE-50K | md-Fulgor | TBD | TBD | TBD |
-| EC-5K  | m-Fulgor  | TBD | TBD | TBD |
-| EC-5K  | md-Fulgor | TBD | TBD | TBD |
-| EC-10K | m-Fulgor  | TBD | TBD | TBD |
-| EC-10K | md-Fulgor | TBD | TBD | TBD |
-| EC-50K | m-Fulgor  | TBD | TBD | TBD |
-| EC-50K | md-Fulgor | TBD | TBD | TBD |
+| Collection | Index | Full-intersection (s) | Threshold-union, τ = 0.8 (s) | Peak RSS (GB) | Mapping rate (%) |
+|---|---|--:|--:|--:|--:|
+| SE-5K | h-Fulgor | 1.77 | 2.22 | 0.95 | 88.70 |
+| SE-5K | m-Fulgor | 1.44 | 2.03 | 0.33 | 88.70 |
+| SE-5K | md-Fulgor | 3.15 | 3.08 | 0.27 | 88.70 |
+| SE-10K | h-Fulgor | 3.06 | 4.27 | 1.97 | 88.76 |
+| SE-10K | m-Fulgor | 1.94 | 3.53 | 0.48 | 88.76 |
+| SE-10K | md-Fulgor | 5.68 | 5.34 | 0.36 | 88.76 |
+| SE-50K | h-Fulgor | 22.67 | 34.10 | 20.44 | 89.19 |
+| SE-50K | m-Fulgor | 6.93 | 16.61 | 2.18 | 89.19 |
+| SE-50K | md-Fulgor | 21.84 | 22.48 | 1.58 | 89.19 |
+| EC-5K | h-Fulgor | 6.91 | 8.87 | 1.78 | 99.33 |
+| EC-5K | m-Fulgor | 2.81 | 4.71 | 0.61 | 99.33 |
+| EC-5K | md-Fulgor | 7.13 | 6.64 | 0.46 | 99.33 |
+| EC-10K | h-Fulgor | 15.80 | 20.51 | 4.43 | 99.05 |
+| EC-10K | m-Fulgor | 4.65 | 8.20 | 1.08 | 99.05 |
+| EC-10K | md-Fulgor | 11.35 | 11.24 | 0.77 | 99.05 |
+| EC-50K | h-Fulgor | 121.89 | 173.78 | 37.01 | 98.46 |
+| EC-50K | m-Fulgor | 25.16 | 46.78 | 5.68 | 98.46 |
+| EC-50K | md-Fulgor | 59.81 | 67.43 | 3.69 | 98.46 |
 
 ## Credits and citation
 

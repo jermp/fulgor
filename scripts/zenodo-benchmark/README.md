@@ -56,10 +56,10 @@ checksums of the plain FASTA).
 
 ## Getting the original data back
 
-Use the extraction script included in this record (also maintained in
-the Fulgor repository under `scripts/zenodo-benchmark/`). It requires
-`zstd` >= 1.4 (about 2 GiB of RAM for decompression) and `python3`;
-`pigz`/`gzip` are used automatically if present.
+Use the extraction script [`extract_pangenome.sh`](extract_pangenome.sh)
+in this directory. It requires `zstd` >= 1.4 (about 2 GiB of RAM for
+decompression) and `python3`; `pigz`/`gzip` are used automatically if
+present.
 
 ```bash
 ./extract_pangenome.sh SE-10K.tar.zst SE-10K/
@@ -83,8 +83,8 @@ zstd -dc --long=31 SE-10K.tar.zst | tar -x
 ```
 
 The companion scripts `compress_pangenome.sh` and
-`make_pangenome_tar.py`, used to produce the archives, are included for
-reproducibility.
+`make_pangenome_tar.py`, used to produce the archives, are also in this
+directory, for reproducibility.
 
 ## Reference performance of Fulgor
 
@@ -92,10 +92,13 @@ As a reference point, we report the performance of three Fulgor
 variants (see the [Fulgor](https://github.com/jermp/fulgor) repository
 for details) on every collection of this record: the base index
 h-Fulgor and the two repetition-aware variants m-Fulgor and md-Fulgor.
-All results were collected on 20 December 2026 with Fulgor built from
-the `fixes/pre-v5` branch, commit
-`1ef24d0912fdd8a17e3b68ffab89d91321c1ef33`, by running
-[`run_zenodo_benchmark.sh`](run_zenodo_benchmark.sh). The complete logs
+
+**The results reported here were collected on 20/12/2026 and are
+relative to the branch `fixes/pre-v5`, commit
+`1ef24d0912fdd8a17e3b68ffab89d91321c1ef33`.**
+
+They were produced by running
+[`run_zenodo_benchmark.sh`](run_zenodo_benchmark.sh); the complete logs
 of that run are in [`results-20-12-26/`](results-20-12-26/).
 
 ### Index space (machine-independent)

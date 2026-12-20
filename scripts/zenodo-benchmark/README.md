@@ -136,9 +136,9 @@ from the disk cache), using the binary output format and writing to
 reads, seconds equal microseconds per read. Peak RSS is the maximum
 resident set size of the query process (the larger of the two
 algorithms), as reported by `/usr/bin/time -v`. The mapping rate is
-the percentage of reads with a non-empty result under
-full-intersection; it is identical for the three indexes, so it is
-reported once per collection.
+the percentage of reads with a non-empty result, for each of the two
+algorithms; it is identical for the three indexes, so it is reported
+once per collection.
 
 Machine ("vignole"): AMD Ryzen Threadripper PRO 7985WX (64 cores),
 Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-48-generic x86_64); Fulgor
@@ -146,26 +146,26 @@ compiled with gcc 15.2.0 (Ubuntu 15.2.0-16ubuntu1). Indexes were built
 with 16 threads and a RAM limit of 16 GiB (`-t 16 -g 16`); queries
 were run with 16 threads (`-t 16`).
 
-| Collection | Index | Full-intersection (s) | Threshold-union, τ = 0.8 (s) | Peak RSS (GB) | Mapping rate (%) |
-|---|---|--:|--:|--:|--:|
-| SE-5K | h-Fulgor | 1.77 | 2.22 | 0.95 | 88.70 |
-|  | m-Fulgor | **1.44** | **2.03** | 0.33 |  |
-|  | md-Fulgor | 3.15 | 3.08 | **0.27** |  |
-| SE-10K | h-Fulgor | 3.06 | 4.27 | 1.97 | 88.76 |
-|  | m-Fulgor | **1.94** | **3.53** | 0.48 |  |
-|  | md-Fulgor | 5.68 | 5.34 | **0.36** |  |
-| SE-50K | h-Fulgor | 22.67 | 34.10 | 20.44 | 89.19 |
-|  | m-Fulgor | **6.93** | **16.61** | 2.18 |  |
-|  | md-Fulgor | 21.84 | 22.48 | **1.58** |  |
-| EC-5K | h-Fulgor | 6.91 | 8.87 | 1.78 | 99.33 |
-|  | m-Fulgor | **2.81** | **4.71** | 0.61 |  |
-|  | md-Fulgor | 7.13 | 6.64 | **0.46** |  |
-| EC-10K | h-Fulgor | 15.80 | 20.51 | 4.43 | 99.05 |
-|  | m-Fulgor | **4.65** | **8.20** | 1.08 |  |
-|  | md-Fulgor | 11.35 | 11.24 | **0.77** |  |
-| EC-50K | h-Fulgor | 121.89 | 173.78 | 37.01 | 98.46 |
-|  | m-Fulgor | **25.16** | **46.78** | 5.68 |  |
-|  | md-Fulgor | 59.81 | 67.43 | **3.69** |  |
+| Collection | Index | Full-intersection (s) | Threshold-union, τ = 0.8 (s) | Peak RSS (GB) | Mapping rate, full-intersection (%) | Mapping rate, threshold-union (%) |
+|---|---|--:|--:|--:|--:|--:|
+| SE-5K | h-Fulgor | 1.77 | 2.22 | 0.95 | 88.70 | 88.97 |
+|  | m-Fulgor | **1.44** | **2.03** | 0.33 |  |  |
+|  | md-Fulgor | 3.15 | 3.08 | **0.27** |  |  |
+| SE-10K | h-Fulgor | 3.06 | 4.27 | 1.97 | 88.76 | 89.03 |
+|  | m-Fulgor | **1.94** | **3.53** | 0.48 |  |  |
+|  | md-Fulgor | 5.68 | 5.34 | **0.36** |  |  |
+| SE-50K | h-Fulgor | 22.67 | 34.10 | 20.44 | 89.19 | 89.75 |
+|  | m-Fulgor | **6.93** | **16.61** | 2.18 |  |  |
+|  | md-Fulgor | 21.84 | 22.48 | **1.58** |  |  |
+| EC-5K | h-Fulgor | 6.91 | 8.87 | 1.78 | 99.33 | 99.78 |
+|  | m-Fulgor | **2.81** | **4.71** | 0.61 |  |  |
+|  | md-Fulgor | 7.13 | 6.64 | **0.46** |  |  |
+| EC-10K | h-Fulgor | 15.80 | 20.51 | 4.43 | 99.05 | 99.73 |
+|  | m-Fulgor | **4.65** | **8.20** | 1.08 |  |  |
+|  | md-Fulgor | 11.35 | 11.24 | **0.77** |  |  |
+| EC-50K | h-Fulgor | 121.89 | 173.78 | 37.01 | 98.46 | 99.59 |
+|  | m-Fulgor | **25.16** | **46.78** | 5.68 |  |  |
+|  | md-Fulgor | 59.81 | 67.43 | **3.69** |  |  |
 
 ## Credits and citation
 

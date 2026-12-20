@@ -8,13 +8,13 @@
 #              (*.tar.zst, *.sha256, SRR801268_1.1M.fastq.gz,
 #               SRR1928200_1.1M.fastq.gz).
 # WORK_DIR   : working directory; receives the extracted collections, the
-#              Fulgor checkout and binary, the indexes, and logs/.
+#              indexes, and logs/ (all logs and results end up there).
 #              Needs ~200 GiB free for all six collections.
 # THREADS    : number of threads (default 16).
 #
 # For every collection (SE-5K/10K/50K, EC-5K/10K/50K) the script:
 #   1. verifies the archive checksum and extracts it (extract_pangenome.sh);
-#   2. builds the h-Fulgor index:   fulgor build -k 31 -m 19       -> .fur
+#   2. builds the h-Fulgor index:   fulgor build -k 31 -m 20       -> .fur
 #      and derives from it:         fulgor color --meta            -> .mfur
 #                                   fulgor color --meta --diff     -> .mdfur
 #   3. prints index statistics (fulgor stats) for each index;
@@ -24,9 +24,12 @@
 #      SE collections are queried with SRR801268_1.1M.fastq.gz,
 #      EC collections with SRR1928200_1.1M.fastq.gz.
 #
-# Fulgor is cloned and compiled from the branch given in FULGOR_BRANCH
-# (default fixes/pre-v5); the exact commit is printed and logged.
-# To use an existing binary instead, set FULGOR_BIN=/path/to/fulgor.
+# The script lives in scripts/zenodo-benchmark/ of the Fulgor repository and
+# compiles the very checkout it is part of (in its build/ directory), so no
+# cloning is needed: check out the branch you want to benchmark first
+# (reference results use fixes/pre-v5). The branch and exact commit are
+# printed and logged. To use an existing binary instead, set
+# FULGOR_BIN=/path/to/fulgor.
 #
 # Every command's output is saved under WORK_DIR/logs/. The script is
 # idempotent: extracted collections and already-built indexes are reused.
@@ -46,7 +49,6 @@ here=$(cd "$(dirname "$0")" && pwd)
 K=31
 M=20
 RAM_GIB=${RAM_GIB:-16}
-FULGOR_BRANCH=${FULGOR_BRANCH:-fixes/pre-v5}
 # shellcheck disable=SC2206
 COLLECTIONS=(${COLLECTIONS:-SE-5K SE-10K SE-50K EC-5K EC-10K EC-50K})
 
@@ -67,18 +69,24 @@ reads_for() {  # SE -> SRR801268, EC -> SRR1928200
 
 # ---------------------------------------------------------------- Fulgor ---
 if [[ -z ${FULGOR_BIN:-} ]]; then
-  src=$work_dir/fulgor
-  if [[ ! -d $src ]]; then
-    git clone --branch "$FULGOR_BRANCH" https://github.com/jermp/fulgor.git "$src"
-    (cd "$src" && git submodule update --init --recursive)
+  repo=$(readlink -f "$here/../..")  # the Fulgor checkout this script is part of
+  [[ -f $repo/CMakeLists.txt ]] || {
+    echo "cannot find the Fulgor repository at $repo" >&2; exit 1; }
+  branch=$(git -C "$repo" rev-parse --abbrev-ref HEAD)
+  commit=$(git -C "$repo" rev-parse HEAD)
+  echo "== Fulgor: branch $branch, commit $commit" | tee "$logs/fulgor_commit.txt"
+  if [[ $branch != fixes/pre-v5 ]]; then
+    echo "WARNING: reference results use branch fixes/pre-v5 (current: $branch)" >&2
   fi
-  commit=$(cd "$src" && git rev-parse HEAD)
-  echo "== Fulgor: branch $FULGOR_BRANCH, commit $commit" | tee "$logs/fulgor_commit.txt"
-  if [[ ! -x $src/build/fulgor ]]; then
-    (mkdir -p "$src/build" && cd "$src/build" && cmake .. && make -j "$threads") \
-      > "$logs/fulgor_compile.log" 2>&1
-  fi
-  FULGOR_BIN=$src/build/fulgor
+  echo "== compiling Fulgor (log: $logs/fulgor_compile.log)"
+  (
+    git -C "$repo" submodule update --init --recursive
+    mkdir -p "$repo/build"
+    cd "$repo/build"
+    [[ -f CMakeCache.txt ]] || cmake ..
+    make -j "$threads"
+  ) > "$logs/fulgor_compile.log" 2>&1
+  FULGOR_BIN=$repo/build/fulgor
 else
   echo "== Fulgor: using provided binary $FULGOR_BIN" | tee "$logs/fulgor_commit.txt"
 fi

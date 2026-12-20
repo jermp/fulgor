@@ -7,8 +7,10 @@
 # ZENODO_DIR : directory with the downloaded record files
 #              (*.tar.zst, *.sha256, SRR801268_1.1M.fastq.gz,
 #               SRR1928200_1.1M.fastq.gz).
-# WORK_DIR   : working directory; receives the extracted collections, the
-#              indexes, and logs/ (all logs and results end up there).
+# WORK_DIR   : working directory. Layout:
+#                WORK_DIR/<COLLECTION>/  extracted genomes + filenames.txt
+#                WORK_DIR/indexes/       <COLLECTION>.{fur,mfur,mdfur}
+#                WORK_DIR/logs/          all logs and results
 #              Needs ~200 GiB free for all six collections.
 # THREADS    : number of threads (default 16).
 #
@@ -59,7 +61,8 @@ if [[ -x /usr/bin/time ]]; then TIME_CMD=(/usr/bin/time -v); else TIME_CMD=(); f
 mkdir -p "$work_dir"
 work_dir=$(readlink -f "$work_dir")
 logs=$work_dir/logs
-mkdir -p "$logs"
+indexes=$work_dir/indexes
+mkdir -p "$logs" "$indexes"
 ulimit -n 4096 2>/dev/null || ulimit -n 2048 2>/dev/null || true
 
 reads_for() {  # SE -> SRR801268, EC -> SRR1928200
@@ -112,8 +115,7 @@ done
 
 # ------------------------------------------------------------- build -------
 for c in "${COLLECTIONS[@]}"; do
-  base=$work_dir/$c/index/$c
-  mkdir -p "$work_dir/$c/index"
+  base=$indexes/$c
   tmp=$work_dir/$c/tmp_dir
   mkdir -p "$tmp"
 
@@ -140,7 +142,7 @@ done
 
 # ------------------------------------------------------------- queries -----
 for c in "${COLLECTIONS[@]}"; do
-  base=$work_dir/$c/index/$c
+  base=$indexes/$c
   reads=$(reads_for "$c")
   for ext in fur mfur mdfur; do
     # full-intersection, then threshold-union (tau = 0.8); each run twice:

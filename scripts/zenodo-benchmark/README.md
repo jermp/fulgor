@@ -56,11 +56,10 @@ checksums of the plain FASTA).
 
 ## Getting the original data back
 
-Use the extraction script `extract_pangenome.sh`, available in the
-[`scripts/zenodo-benchmark/`](https://github.com/jermp/fulgor/tree/fixes/pre-v5/scripts/zenodo-benchmark)
-directory of the Fulgor repository. It requires `zstd` >= 1.4 (about 2
-GiB of RAM for decompression) and `python3`; `pigz`/`gzip` are used
-automatically if present.
+Use the extraction script included in this record (also maintained in
+the Fulgor repository under `scripts/zenodo-benchmark/`). It requires
+`zstd` >= 1.4 (about 2 GiB of RAM for decompression) and `python3`;
+`pigz`/`gzip` are used automatically if present.
 
 ```bash
 ./extract_pangenome.sh SE-10K.tar.zst SE-10K/
@@ -84,8 +83,8 @@ zstd -dc --long=31 SE-10K.tar.zst | tar -x
 ```
 
 The companion scripts `compress_pangenome.sh` and
-`make_pangenome_tar.py`, used to produce the archives, are in the same
-directory, for reproducibility.
+`make_pangenome_tar.py`, used to produce the archives, are included for
+reproducibility.
 
 ## Reference performance of Fulgor
 

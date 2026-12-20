@@ -44,7 +44,7 @@ threads=${3:-16}
 here=$(cd "$(dirname "$0")" && pwd)
 
 K=31
-M=19
+M=20
 RAM_GIB=${RAM_GIB:-8}
 FULGOR_BRANCH=${FULGOR_BRANCH:-fixes/pre-v5}
 # shellcheck disable=SC2206

@@ -68,7 +68,7 @@ verifies all checksums, and writes `SE-10K/filenames.txt` — the list of
 absolute paths, in canonical order, that Fulgor's builder takes:
 
 ```bash
-fulgor build -l SE-10K/filenames.txt -k 31 -m 19 -d tmp_dir -o SE-10K -g 8 -t 8 --verbose
+fulgor build -l SE-10K/filenames.txt -k 31 -m 20 -d tmp_dir -o SE-10K -g 8 -t 8 --verbose
 ```
 
 To decompress an archive manually instead, note that `--long=31` is
@@ -93,7 +93,7 @@ built from the `fixes/pre-v5` branch, commit `<FULGOR_COMMIT>`.
 ### Index space (machine-independent)
 
 Space of the indexes built with the `fulgor build` command given above
-(`-k 31 -m 19`). The k-mer dictionary ("dBG") is shared by both
+(`-k 31 -m 20`). The k-mer dictionary ("dBG") is shared by both
 variants; "Color sets" is the space of the compressed color sets alone.
 
 | Collection | dBG (GB) | m-Fulgor color sets (GB) | m-Fulgor total (GB) | md-Fulgor color sets (GB) | md-Fulgor total (GB) |

@@ -129,7 +129,7 @@ fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null --format binary -t 16
 fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null --format binary -t 16 -r 0.8 --verbose
 ```
 
-FI = full-intersection, TU = threshold-union (τ = 0.8). Best values
+**FI = full-intersection, TU = threshold-union (τ = 0.8).** Best values
 per collection are in bold. Timings (FI time, TU time) are total query
 time in seconds, excluding index loading, on a second run (indexes
 served from the disk cache), using the binary output format and

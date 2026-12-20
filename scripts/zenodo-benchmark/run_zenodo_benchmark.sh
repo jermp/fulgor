@@ -14,9 +14,11 @@
 #
 # For every collection (SE-5K/10K/50K, EC-5K/10K/50K) the script:
 #   1. verifies the archive checksum and extracts it (extract_pangenome.sh);
-#   2. builds the h-Fulgor index:   fulgor build -k 31 -m 20       -> .fur
-#      and derives from it:         fulgor color --meta            -> .mfur
-#                                   fulgor color --meta --diff     -> .mdfur
+#   2. builds the three indexes:
+#        h-Fulgor:   fulgor build -k 31 -m 20                  -> .fur
+#        m-Fulgor:   fulgor build -k 31 -m 20 --meta           -> .mfur
+#        md-Fulgor:  fulgor color -i X.fur --meta --diff       -> .mdfur
+#                    (derived from the .mfur built just before)
 #   3. prints index statistics (fulgor stats) for each index;
 #   4. runs pseudoalignment (full-intersection, and threshold-union with
 #      tau = 0.8) with binary output format written to /dev/null, TWICE:
@@ -37,7 +39,7 @@
 set -euo pipefail
 
 if [[ $# -lt 2 || $# -gt 3 ]]; then
-  grep '^#' "$0" | sed 's/^# \{0,1\}//' | head -32
+  sed -n '2,/^$/{/^#/s/^# \{0,1\}//p}' "$0"
   exit 2
 fi
 
@@ -121,7 +123,8 @@ for c in "${COLLECTIONS[@]}"; do
       2>&1 | tee "$logs/build_h_$c.log"
   fi
   if [[ ! -f $base.mfur ]]; then
-    "$FULGOR_BIN" color -i "$base.fur" -d "$tmp" -t "$threads" --verbose --meta \
+    "$FULGOR_BIN" build -l "$work_dir/$c/filenames.txt" -o "$base" \
+      -k $K -m $M -d "$tmp" -g "$RAM_GIB" -t "$threads" --meta --verbose \
       2>&1 | tee "$logs/build_m_$c.log"
   fi
   if [[ ! -f $base.mdfur ]]; then

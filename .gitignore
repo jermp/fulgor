@@ -4,3 +4,4 @@ debug_build
 test_data
 .idea
 *.swp
+__pycache__/

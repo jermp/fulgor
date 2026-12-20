@@ -118,8 +118,8 @@ index (dBG, color sets, and the map from unitigs to color sets).
 Pseudoalignment over the read files of this record (SE collections are
 queried with `SRR801268_1.1M.fastq.gz`, EC collections with
 `SRR1928200_1.1M.fastq.gz`; 10^6 reads each), using the following
-commands — full-intersection and threshold-union (τ = 0.8)
-respectively:
+commands — full-intersection (FI) and threshold-union with τ = 0.8
+(TU) respectively:
 
 ```bash
 fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null --format binary -t 16 --verbose
@@ -129,16 +129,17 @@ fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null --format binary -t 16
 fulgor pseudoalign -i INDEX -q READS.fastq.gz -o /dev/null --format binary -t 16 -r 0.8 --verbose
 ```
 
-Best values per collection are in bold. Timings are total query time
-in seconds, excluding index loading, on a second run (indexes served
-from the disk cache), using the binary output format and writing to
-`/dev/null` to exclude I/O overhead. Since every read file has 10^6
-reads, seconds equal microseconds per read. Peak RSS is the maximum
-resident set size of the query process (the larger of the two
-algorithms), as reported by `/usr/bin/time -v`. The mapping rate is
-the percentage of reads with a non-empty result, for each of the two
-algorithms; it is identical for the three indexes, so it is reported
-once per collection.
+FI = full-intersection, TU = threshold-union (τ = 0.8). Best values
+per collection are in bold. Timings (FI time, TU time) are total query
+time in seconds, excluding index loading, on a second run (indexes
+served from the disk cache), using the binary output format and
+writing to `/dev/null` to exclude I/O overhead. Since every read file
+has 10^6 reads, seconds equal microseconds per read. Peak RSS is the
+maximum resident set size of the query process (the larger of FI and
+TU), as reported by `/usr/bin/time -v`. FI mapped and TU mapped are
+the mapping rates, i.e., the percentage of reads with a non-empty
+result under each algorithm; they are identical for the three indexes,
+so they are reported once per collection.
 
 Machine ("vignole"): AMD Ryzen Threadripper PRO 7985WX (64 cores),
 Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-48-generic x86_64); Fulgor
@@ -146,7 +147,7 @@ compiled with gcc 15.2.0 (Ubuntu 15.2.0-16ubuntu1). Indexes were built
 with 16 threads and a RAM limit of 16 GiB (`-t 16 -g 16`); queries
 were run with 16 threads (`-t 16`).
 
-| Collection | Index | Full-intersection (s) | Threshold-union, τ = 0.8 (s) | Peak RSS (GB) | Mapping rate, full-intersection (%) | Mapping rate, threshold-union (%) |
+| Collection | Index | FI time (s) | TU time (s) | Peak RSS (GB) | FI mapped (%) | TU mapped (%) |
 |---|---|--:|--:|--:|--:|--:|
 | SE-5K | h-Fulgor | 1.77 | 2.22 | 0.95 | 88.70 | 88.97 |
 |  | m-Fulgor | **1.44** | **2.03** | 0.33 |  |  |

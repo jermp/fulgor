@@ -246,9 +246,13 @@ The tool `kmer-conservation` writes the result to an output file, in plain text 
 
 This file has one line for each processed read, formatted as follows:
 
-	[read-name][TAB][list-lenght][TAB][list]
+	[read-name][TAB][list-length][TAB][list]
 
-where `[list]` is a TAB-separated list of integer triples, of length `[list-length]`.
+With option `--include-query-length`, the query length is included as a second column:
+
+	[read-name][TAB][query-length][TAB][list-length][TAB][list]
+
+where `[query-length]` is the length of the read sequence, in bases, and `[list]` is a TAB-separated list of integer triples, of length `[list-length]`.
 (`[TAB]` is the character `\t`.)
 If a triple is `(p n i)`, it means that the `n` kmers starting at position `p` in the query all have color set id `i`.
 

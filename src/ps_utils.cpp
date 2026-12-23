@@ -440,8 +440,12 @@ private:
 };
 
 struct query_options {
-    explicit query_options(const bool verbose, const uint64_t num_threads)
-        : verbose(verbose), num_threads(num_threads), num_reads(0) {}
+    explicit query_options(const bool verbose, const uint64_t num_threads,
+                           const bool include_query_length = false)
+        : verbose(verbose)
+        , num_threads(num_threads)
+        , include_query_length(include_query_length)
+        , num_reads(0) {}
 
     void increment_processed_reads(const int val = 1) {
         uint64_t prev = num_reads.fetch_add(val);
@@ -454,6 +458,7 @@ struct query_options {
 
     const bool verbose;
     const uint64_t num_threads;
+    const bool include_query_length;
     std::atomic<uint64_t> num_reads;
 
 private:

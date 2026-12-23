@@ -23,15 +23,17 @@ void kmer_conservation(FulgorIndex const& index,
             assert(record.seq.length() < (uint64_t(1) << 32));
             index.kmer_conservation(record.seq, kmer_conservation_info);
             buff_size += 1;
+            ss << record.name << '\t';
+            if (options.include_query_length) ss << record.seq.length() << '\t';
             if (!kmer_conservation_info.empty()) {
-                ss << record.name << '\t' << kmer_conservation_info.size();
+                ss << kmer_conservation_info.size();
                 for (auto kct : kmer_conservation_info) {
                     ss << "\t(" << kct.start_pos_in_query << ' ' << kct.num_kmers << ' '
                        << kct.color_set_id << ')';
                 }
                 ss << '\n';
             } else {
-                ss << record.name << "\t0\n";
+                ss << "0\n";
             }
             kmer_conservation_info.clear();
             options.increment_processed_reads();
@@ -133,6 +135,9 @@ int kmer_conservation(int argc, char** argv) {
     parser.add("num_threads", "Number of threads (default is 1).", "-t", false);
     parser.add("verbose", "Verbose output during query (default is false).", "--verbose", false,
                true);
+    parser.add("include_query_length",
+               "Include the query length as the second output column (default is false).",
+               "--include-query-length", false, true);
     if (!parser.parse()) return 1;
 
     auto index_filename = parser.get<std::string>("index_filename");
@@ -149,9 +154,10 @@ int kmer_conservation(int argc, char** argv) {
     }
 
     bool verbose = parser.get<bool>("verbose");
+    bool include_query_length = parser.get<bool>("include_query_length");
     if (verbose) util::print_cmd(argc, argv);
 
-    query_options options(verbose, num_threads);
+    query_options options(verbose, num_threads, include_query_length);
 
     if (is_meta_diff(index_filename)) {
         return kmer_conservation<mdfur_index_t>(index_filename, query_filename, output_filename,

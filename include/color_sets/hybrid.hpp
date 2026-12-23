@@ -9,6 +9,67 @@ namespace fulgor {
 struct hybrid {
     static constexpr index_t type = HYBRID;
 
+    static encoding_t color_set_encoding(uint64_t size, uint32_t sparse_threshold,
+                                         uint32_t very_dense_threshold) {
+        if (size < sparse_threshold) return delta_gaps;
+        if (size < very_dense_threshold) return bitmap;
+        return complement_delta_gaps;
+    }
+
+    /* Decodes one color set whose size delta has already been consumed. When
+       skip_bitmap_padding is true, leaves the iterator at the end of the bitmap
+       encoding (needed when the same iterator continues with the next record). */
+    template <typename BitIterator>
+    static void decode_color_set(BitIterator& it, uint64_t size, uint32_t num_colors,
+                                 uint32_t sparse_threshold, uint32_t very_dense_threshold,
+                                 std::vector<uint32_t>& out, bool skip_bitmap_padding = false) {
+        out.clear();
+        if (size == 0) return;
+        out.reserve(size);
+        switch (color_set_encoding(size, sparse_threshold, very_dense_threshold)) {
+            case delta_gaps: {
+                auto prev_val = static_cast<uint32_t>(bits::util::read_delta(it));
+                out.push_back(prev_val);
+                for (uint64_t i = 1; i < size; ++i) {
+                    prev_val = static_cast<uint32_t>(bits::util::read_delta(it) + prev_val + 1);
+                    out.push_back(prev_val);
+                }
+                break;
+            }
+            case bitmap: {
+                const uint64_t bitmap_begin = it.position();
+                for (uint64_t i = 0; i < size; ++i) {
+                    out.push_back(static_cast<uint32_t>(it.next() - bitmap_begin));
+                }
+                if (skip_bitmap_padding) it.skip_to(bitmap_begin + num_colors);
+                break;
+            }
+            default: {
+                uint32_t curr = 0;
+                uint32_t next = 0;
+                const uint64_t complement_size = num_colors - size;
+                for (uint64_t i = 0; i < complement_size; ++i) {
+                    next += static_cast<uint32_t>(bits::util::read_delta(it));
+                    while (curr < next) out.push_back(curr++);
+                    curr = next + 1;
+                    ++next;
+                }
+                while (curr < num_colors) out.push_back(curr++);
+                break;
+            }
+        }
+    }
+
+    template <typename BitIterator>
+    static std::vector<uint32_t> decode_color_set(BitIterator& it, uint32_t num_colors,
+                                                  uint32_t sparse_threshold,
+                                                  uint32_t very_dense_threshold) {
+        std::vector<uint32_t> out;
+        const uint64_t size = bits::util::read_delta(it);
+        decode_color_set(it, size, num_colors, sparse_threshold, very_dense_threshold, out);
+        return out;
+    }
+
     struct builder {
         builder() = default;
 
@@ -319,18 +380,17 @@ struct hybrid {
             m_it = (m_ptr->m_color_sets).get_iterator_at(m_color_sets_begin);
             m_size = bits::util::read_delta(m_it);
             /* set m_encoding_type and read the first value */
-            if (m_size < m_ptr->m_sparse_set_threshold_size) {
-                m_encoding_type = encoding_t::delta_gaps;
+            m_encoding_type = hybrid::color_set_encoding(m_size, m_ptr->m_sparse_set_threshold_size,
+                                                         m_ptr->m_very_dense_set_threshold_size);
+            if (m_encoding_type == encoding_t::delta_gaps) {
                 m_curr_val = bits::util::read_delta(m_it);
-            } else if (m_size < m_ptr->m_very_dense_set_threshold_size) {
-                m_encoding_type = encoding_t::bitmap;
+            } else if (m_encoding_type == encoding_t::bitmap) {
                 m_bitmap_begin = m_it.position();  // after m_size
                 m_it.skip_to(m_bitmap_begin);
                 uint64_t pos = m_it.next();
                 assert(pos >= m_bitmap_begin);
                 m_curr_val = pos - m_bitmap_begin;
             } else {
-                m_encoding_type = encoding_t::complement_delta_gaps;
                 m_comp_set_size = m_num_colors - m_size;
                 if (m_comp_set_size > 0) m_comp_val = bits::util::read_delta(m_it);
                 next_comp_val();

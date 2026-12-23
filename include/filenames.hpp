@@ -9,7 +9,7 @@
 #include <string_view>
 #include <vector>
 
-#include "external/sshash/external/pthash/external/bits/external/essentials/include/essentials.hpp"
+#include "external/cdbg-builder/external/bits/external/essentials/include/essentials.hpp"
 
 namespace fulgor {
 
@@ -57,6 +57,8 @@ struct filenames {
         uint32_t end = m_offsets[i + 1];
         return {m_chars.data() + begin, end - begin};
     }
+
+    uint64_t size() const { return m_offsets.size() == 0 ? 0 : m_offsets.size() - 1; }
 
     uint64_t num_bits() const {
         return essentials::vec_bytes(m_offsets) * 8 + essentials::vec_bytes(m_chars) * 8;

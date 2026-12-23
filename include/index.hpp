@@ -4,9 +4,9 @@
 #include <utility>
 
 #include "external/sshash/include/dictionary_types.hpp"
-#include "external/sshash/external/pthash/external/bits/include/integer_codes.hpp"
-#include "external/sshash/external/pthash/external/bits/include/bit_vector.hpp"
-#include "external/sshash/external/pthash/external/bits/include/rank9.hpp"
+#include "external/cdbg-builder/external/bits/include/integer_codes.hpp"
+#include "external/cdbg-builder/external/bits/include/bit_vector.hpp"
+#include "external/cdbg-builder/external/bits/include/rank9.hpp"
 
 #include "filenames.hpp"
 #include "util.hpp"
@@ -47,9 +47,9 @@ struct index {
         void build() {
             m_strategy.build_cdbg();
             m_strategy.build_color_sets();
+            m_strategy.build_filenames();
             m_strategy.build_u2c();
             m_strategy.build_kmer_dictionary();
-            m_strategy.build_filenames();
 
             auto&& saver = m_strategy.saver();
             saver.write(constants::current_version_number::major);
@@ -70,9 +70,9 @@ struct index {
         void load() {
             load_metadata();
             load_color_sets();
+            load_filenames();
             load_u2c();
             load_kmer_dictionary();
-            load_filenames();
 
             m_saver.write(constants::current_version_number::major);
             m_saver.write(constants::current_version_number::minor);
@@ -96,8 +96,7 @@ struct index {
         void load_filenames();
     };
 
-    // struct hybrid_builder;
-    // struct meta_builder;
+    struct meta_builder;
     struct differential_builder;
     struct meta_differential_builder;
 
@@ -172,10 +171,10 @@ private:
     template <typename Visitor, typename T>
     static void visit_impl(Visitor& visitor, T&& t) {
         visitor.visit(t.m_color_sets);
+        visitor.visit(t.m_filenames);
         visitor.visit(t.m_u2c);
         visitor.visit(t.m_u2c_rank1_index);
         visitor.visit(t.m_k2u);
-        visitor.visit(t.m_filenames);
         visitor.visit(t.m_vnum);
         util::check_version_number(t.m_vnum);
     }

@@ -2,6 +2,7 @@
 
 #include <algorithm>  // for std::set_intersection
 #include <array>
+#include <cassert>
 #include <charconv>
 #include <chrono>
 #include <condition_variable>
@@ -27,7 +28,7 @@
 
 #include "external/FQFeeder/include/blockingconcurrentqueue.h"
 
-#include "external/sshash/external/pthash/external/bits/external/essentials/include/essentials.hpp"
+#include "external/cdbg-builder/external/bits/external/essentials/include/essentials.hpp"
 
 namespace fulgor {
 
@@ -45,10 +46,12 @@ static const std::string dfur_filename_extension(".dfur");
 static const std::string mdfur_filename_extension(".mdfur");
 
 namespace current_version_number {
-constexpr uint8_t major = 4;
-constexpr uint8_t minor = 2;
+constexpr uint8_t major = 5;
+constexpr uint8_t minor = 0;
 constexpr uint8_t patch = 0;
 }  // namespace current_version_number
+
+constexpr uint64_t index_version_bytes = 3;  // major, minor, patch
 
 }  // namespace constants
 
@@ -139,10 +142,12 @@ inline essentials::version_number read_version_number(std::string const& index_f
     if (!in) throw std::runtime_error("cannot open index file: " + index_filename);
 
     const auto size = static_cast<std::streamoff>(in.tellg());
-    if (size < 3) throw std::runtime_error("file too small: " + index_filename);
+    if (size < constants::index_version_bytes) {
+        throw std::runtime_error("file too small: " + index_filename);
+    }
 
-    in.seekg(size - 3);
-    uint8_t b[3];
+    in.seekg(size - constants::index_version_bytes);
+    uint8_t b[constants::index_version_bytes];
     in.read(reinterpret_cast<char*>(b), 3);
     if (!in) throw std::runtime_error("cannot read the version number: " + index_filename);
 
@@ -397,6 +402,8 @@ public:
         saver.emplace(output_stream);
     }
 
+    bool is_open() const { return output_stream.is_open(); }
+
     template <typename T>
     void visit(T const& item) {
         saver->visit(item);
@@ -432,33 +439,46 @@ public:
     }
 
     void append(std::ifstream& input_stream, const std::streamsize bytes_to_copy) {
-        if (!input_stream.is_open() || bytes_to_copy <= 0) {
-            return;
-        }
+        if (bytes_to_copy <= 0) return;
+        copy_bytes(input_stream, static_cast<uint64_t>(bytes_to_copy));
+    }
 
-        char buffer[4096];
-        std::streamsize total_bytes_written = 0;
+    void append_range(std::ifstream& input_stream, uint64_t offset, uint64_t num_bytes) {
+        if (!input_stream.is_open() || num_bytes == 0) return;
+        assert(offset <= static_cast<uint64_t>(std::numeric_limits<std::streamoff>::max()));
+        input_stream.seekg(static_cast<std::streamoff>(offset), std::ios::beg);
+        if (!input_stream) throw std::runtime_error("cannot seek input file");
+        copy_bytes(input_stream, num_bytes);
+    }
 
-        while (total_bytes_written < bytes_to_copy && input_stream) {
-            const std::streamsize bytes_to_read = std::min(
-                static_cast<std::streamsize>(sizeof(buffer)), bytes_to_copy - total_bytes_written);
-            input_stream.read(buffer, bytes_to_read);
-            const std::streamsize bytes_read = input_stream.gcount();
-
-            if (bytes_read > 0) {
-                output_stream.write(buffer, bytes_read);
-                total_bytes_written += bytes_read;
-            }
-
-            if (bytes_read < bytes_to_read) {
-                break;
-            }
-        }
+    void flush() {
+        output_stream.flush();
+        if (!output_stream) throw std::runtime_error("error writing output file");
     }
 
     void close() { output_stream.close(); }
 
 private:
+    void copy_bytes(std::ifstream& input_stream, uint64_t num_bytes) {
+        if (!input_stream.is_open() || num_bytes == 0) return;
+        constexpr uint64_t buffer_size = 1 << 20;
+        std::vector<char> buffer(buffer_size);
+
+        uint64_t remaining = num_bytes;
+        while (remaining != 0) {
+            const auto chunk = static_cast<std::streamsize>(
+                std::min<uint64_t>(remaining, buffer_size));
+            input_stream.read(buffer.data(), chunk);
+            const auto bytes_read = input_stream.gcount();
+            if (bytes_read <= 0) throw std::runtime_error("unexpected end of input file");
+
+            output_stream.write(buffer.data(), bytes_read);
+            if (!output_stream) throw std::runtime_error("error writing output file");
+
+            remaining -= static_cast<uint64_t>(bytes_read);
+        }
+    }
+
     std::ofstream output_stream;
     std::optional<essentials::generic_saver> saver;
 };

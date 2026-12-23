@@ -40,11 +40,32 @@ MESSAGE(STATUS "Compiling with flags:${CMAKE_CXX_FLAGS}")
 ### Subdirectories ###
 add_subdirectory(external/cdbg-builder cdbg_builder_bin)
 
+# Use cdbg-builder's bits copy for the whole build: sshash/pthash otherwise pin their own copy.
+set(FULGOR_BITS_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/external/cdbg-builder/external/bits/include)
+set(FULGOR_BITS_ESSENTIALS_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/external/cdbg-builder/external/bits/external/essentials/include)
+set(FULGOR_BITS_COMPAT_DIR ${CMAKE_CURRENT_BINARY_DIR}/bits_compat)
+file(REMOVE_RECURSE ${FULGOR_BITS_COMPAT_DIR})
+file(MAKE_DIRECTORY ${FULGOR_BITS_COMPAT_DIR}/external/pthash/external/bits)
+file(CREATE_LINK ${FULGOR_BITS_INCLUDE_DIR}
+     ${FULGOR_BITS_COMPAT_DIR}/external/pthash/external/bits/include SYMBOLIC)
+
 set(SSHASH_BUILD_EXECUTABLES OFF CACHE BOOL "" FORCE)
 add_subdirectory(external/sshash)
 
+target_include_directories(sshash_static BEFORE PUBLIC
+        ${FULGOR_BITS_COMPAT_DIR}
+        ${FULGOR_BITS_INCLUDE_DIR}
+        ${FULGOR_BITS_ESSENTIALS_INCLUDE_DIR}
+)
+
 ### Fulgor Target ###
 add_executable(fulgor tools/fulgor.cpp)
+
+target_include_directories(fulgor BEFORE PRIVATE
+        ${FULGOR_BITS_COMPAT_DIR}
+        ${FULGOR_BITS_INCLUDE_DIR}
+        ${FULGOR_BITS_ESSENTIALS_INCLUDE_DIR}
+)
 
 target_include_directories(fulgor PRIVATE
         .

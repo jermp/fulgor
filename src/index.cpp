@@ -182,7 +182,7 @@ void index<ColorSets>::loader::load_metadata() {
 
 template <typename ColorSets>
 void index<ColorSets>::loader::load_u2c() {
-    util::timed_phase timer("step 3. build unitig-to-color map");
+    util::timed_phase timer("step 4. build unitig-to-color map");
 
     bits::bit_vector::builder u2c_builder;
     u2c_builder.resize(m_num_unitigs, 0);
@@ -231,7 +231,7 @@ void index<ColorSets>::loader::load_u2c() {
 
 template <typename ColorSets>
 void index<ColorSets>::loader::load_kmer_dictionary() {
-    util::timed_phase timer("step 4. build SSHash");
+    util::timed_phase timer("step 5. build SSHash");
 
     std::filesystem::path unitigs_fn = m_config.base_filename;
     unitigs_fn.replace_extension("unitigs.fa");
@@ -251,7 +251,7 @@ void index<ColorSets>::loader::load_kmer_dictionary() {
 
 template <typename ColorSets>
 void index<ColorSets>::loader::load_filenames() {
-    util::timed_phase timer("step 5. permute and write filenames");
+    util::timed_phase timer("step 3. permute and write filenames");
 
     std::filesystem::path filenames_fn = m_config.base_filename;
     filenames_fn.replace_extension("filenames.txt");

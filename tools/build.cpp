@@ -1,16 +1,14 @@
 using namespace fulgor;
 
-/* TODO(future work): building a meta-colored index from an existing .fur index is not
-   implemented. Restoring it requires a builder that partitions an index instead of building
-   from the raw cdbg stream; use `build --meta` for now. */
-[[deprecated("future work: build --meta instead")]] void meta_color(
-    build_configuration& build_config, const bool force)  //
+void meta_color(build_configuration const& build_config, const bool force)  //
 {
-    build_config.output_filename.replace_extension(constants::mfur_filename_extension);
+    std::filesystem::path const input_filename = build_config.index_filename_to_partition;
+    std::filesystem::path output_filename = input_filename;
+    output_filename.replace_extension(constants::mfur_filename_extension);
 
-    if (std::filesystem::exists(build_config.output_filename)) {
-        std::cerr << "An index with the name '" << build_config.output_filename
-                  << "' already exists." << std::endl;
+    if (std::filesystem::exists(output_filename)) {
+        std::cerr << "An index with the name '" << output_filename << "' already exists."
+                  << std::endl;
         if (force) {
             std::cerr << "Option '--force' specified: re-building the index." << std::endl;
         } else {
@@ -22,21 +20,15 @@ using namespace fulgor;
     essentials::timer<std::chrono::high_resolution_clock, std::chrono::seconds> timer;
     timer.start();
 
-    mfur_index_t index;
-    // mfur_index_t::meta_builder builder(build_config);
-    // builder.build(index);
+    build_configuration config = build_config;
+    config.output_filename = output_filename;
+    mfur_index_t::meta_builder builder(config);
+    builder.build(input_filename.string());
 
     timer.stop();
     essentials::logger("BUILDING DONE");
     std::cout << "** building the index took " << timer.elapsed() << " seconds / "
               << timer.elapsed() / 60 << " minutes" << std::endl;
-
-    essentials::logger("saving index to disk...");
-    // essentials::save(index, output_filename.c_str());
-    essentials::logger("DONE");
-    essentials::load(index, build_config.output_filename.c_str());
-
-    if (build_config.verbose) index.print_stats();
 }
 
 void diff_color(build_configuration& build_config, const bool force)  //
@@ -93,9 +85,6 @@ void meta_diff_color(build_configuration& build_config, const bool force)  //
     std::filesystem::path meta_filename = build_config.index_filename_to_partition;
     meta_filename.replace_extension(constants::mfur_filename_extension);
 
-    /* TODO(future work): meta construction from an existing index is not implemented. Once
-       meta_color() works, build it from a copy of build_config: it replaces output_filename
-       with .mfur, so the .mdfur built here would be saved to the .mfur path. */
     /* first build a meta-colored Fulgor index */
     if (!std::filesystem::exists(meta_filename)) {
         meta_color(build_config, force);
@@ -286,10 +275,7 @@ int color(int argc, char** argv) {
     parser.add("verbose", "Verbose output during construction.", "--verbose", false, true);
     parser.add("force", "Re-build the index even when an index with the same name is found.",
                "--force", false, true);
-    parser.add("meta",
-               "Build a meta-colored index. Not yet implemented: use `build --meta` on the input "
-               "files instead.",
-               "--meta", false, true);
+    parser.add("meta", "Build a meta-colored index.", "--meta", false, true);
     parser.add("diff", "Build a differential-colored index.", "--diff", false, true);
 
     if (!parser.parse()) return 1;

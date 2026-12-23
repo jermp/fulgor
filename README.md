@@ -189,10 +189,8 @@ We can change the option `--meta` to `--diff` to create a differential-colored i
 both options, `--meta --diff`, to create a meta-differential-colored index.
 See the table below.
 
-**Note:** building a meta-colored index from an existing `.fur` index (`color --meta`) is not yet
-implemented. Use `build --meta` on the input files to produce the `.mfur`.
-`color --diff` works as shown. `color --meta --diff` requires an existing `.mfur` (produced by
-`build --meta`) next to the input.
+**Note:** `color --meta` builds the `.mfur` from an existing `.fur` index.
+`color --meta --diff` first builds the `.mfur` if it does not already exist next to the input.
 
 | command               | output file             | size (GB) | compression factor |
 |:----------------------|:------------------------|:---------:|:------------------:|

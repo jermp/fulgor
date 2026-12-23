@@ -42,7 +42,7 @@ struct hybrid_build_strategy {
     }
 
     void build_u2c() {
-        util::timed_phase timer("step 3. copy u2c and build rank1_index");
+        util::timed_phase timer("step 4. copy u2c and build rank1_index");
         bits::bit_vector u2c;
         bits::rank9 u2c_rank1_index;
         essentials::load(u2c, cdbg_config.u2c_filename().c_str());
@@ -61,7 +61,7 @@ struct hybrid_build_strategy {
     }
 
     void build_kmer_dictionary() {
-        util::timed_phase timer("step 4. build SSHash");
+        util::timed_phase timer("step 5. build SSHash");
         sshash::build_configuration sshash_config;
         sshash_config.k = m_build_config.k;
         sshash_config.m = m_build_config.m;
@@ -82,7 +82,7 @@ struct hybrid_build_strategy {
     }
 
     void build_filenames() {
-        util::timed_phase timer("step 5. permute and write filenames");
+        util::timed_phase timer("step 3. write filenames");
 
         filenames filenames;
         filenames.build_from_file(m_build_config.filenames_list);

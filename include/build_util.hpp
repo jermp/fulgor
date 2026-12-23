@@ -4,17 +4,14 @@
 
 namespace fulgor {
 
-inline void build_reference_sketches(const uint64_t num_colors,
-                                     const uint64_t p,            // use 2^p bytes per HLL sketch
-                                     const uint64_t num_threads,  // num. threads for construction
-                                     std::string const& input_basename,
-                                     std::string const& output_filename) {
+template <typename Stream>
+void build_reference_sketches(Stream& stream, uint64_t num_colors, uint64_t num_color_sets,
+                              uint64_t p,             // use 2^p bytes per HLL sketch
+                              uint64_t num_threads,   // num. threads for construction
+                              std::string const& output_filename) {
     assert(num_threads > 0);
 
     std::vector sketches(num_colors, sketch::hll_t(p));  // 10^6 colors & p == 10 -> 1GB
-
-    cdbg::unitigs_color_set_stream stream(input_basename);
-    const cdbg::metadata metadata(cdbg::metadata_filename(input_basename));
 
     std::atomic<uint64_t> processed_sets = 0;
 
@@ -41,7 +38,7 @@ inline void build_reference_sketches(const uint64_t num_colors,
             if (done % 10000 == 0) {
                 auto progress =
                     std::format("\r[sketch-references] {}/{} ({:.2f}%)", done,
-                                metadata.num_color_sets, 100. * done / metadata.num_color_sets);
+                                num_color_sets, 100. * done / num_color_sets);
                 std::cout << progress << std::flush;
             }
         }
@@ -57,10 +54,10 @@ inline void build_reference_sketches(const uint64_t num_colors,
         if (t.joinable()) t.join();
     }
 
-    assert(processed_sets == metadata.num_color_sets);
+    assert(processed_sets == num_color_sets);
     auto progress =
         std::format("\r[sketch-references] {}/{} ({:.2f}%)", processed_sets.load(),
-                    metadata.num_color_sets, 100. * processed_sets / metadata.num_color_sets);
+                    num_color_sets, 100. * processed_sets / num_color_sets);
     std::cout << progress << std::endl;
 
     std::ofstream out(output_filename, std::ios::binary);
@@ -75,6 +72,15 @@ inline void build_reference_sketches(const uint64_t num_colors,
         out.write(reinterpret_cast<char const*>(data), num_bytes);
     }
     out.close();
+}
+
+inline void build_reference_sketches(uint64_t num_colors, uint64_t p, uint64_t num_threads,
+                                     std::string const& input_basename,
+                                     std::string const& output_filename) {
+    cdbg::unitigs_color_set_stream stream(input_basename);
+    const cdbg::metadata metadata(cdbg::metadata_filename(input_basename));
+    build_reference_sketches(stream, num_colors, metadata.num_color_sets, p, num_threads,
+                             output_filename);
 }
 
 template <typename Index>

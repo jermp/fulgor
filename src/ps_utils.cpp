@@ -6,7 +6,7 @@
 #include <vector>
 
 #include "include/index.hpp"
-#include "external/FQFeeder/include/FastxParser.hpp"
+#include "external/fastx-parser/include/fastx_parser.hpp"
 
 namespace fulgor {
 

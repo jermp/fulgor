@@ -8,8 +8,7 @@
 #include "external/sshash/src/dictionary.cpp"
 #include "external/sshash/src/info.cpp"
 #include "external/sshash/external/pthash/external/cmd_line_parser/include/parser.hpp"
-#include "external/FQFeeder/include/FastxParser.hpp"
-#include "external/FQFeeder/src/FastxParser.cpp"
+#include "external/fastx-parser/include/fastx_parser.hpp"
 
 #include "include/index_types.hpp"
 #include "src/index.cpp"

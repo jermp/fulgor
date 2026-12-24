@@ -39,6 +39,7 @@ MESSAGE(STATUS "Compiling with flags:${CMAKE_CXX_FLAGS}")
 
 ### Subdirectories ###
 add_subdirectory(external/cdbg-builder cdbg_builder_bin)
+add_subdirectory(external/fastx-parser)
 
 # Use cdbg-builder's bits copy for the whole build: sshash/pthash otherwise pin their own copy.
 set(FULGOR_BITS_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/external/cdbg-builder/external/bits/include)
@@ -69,7 +70,6 @@ target_include_directories(fulgor BEFORE PRIVATE
 
 target_include_directories(fulgor PRIVATE
         .
-        external/FQFeeder/include
         external/sketch/include
         external/sketch/include/blaze
 )
@@ -78,6 +78,7 @@ target_link_libraries(fulgor
         PRIVATE
         cdbg_builder_headers # provides cdbg headers.
         sshash::sshash # provides sshash headers AND the single copy of bits.
+        fastx_parser::fastx_parser # FASTA/FASTQ feeder (links ISA-L or zlib for inflate).
         z
         ${CMAKE_DL_LIBS}
 )

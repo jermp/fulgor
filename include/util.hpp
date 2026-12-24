@@ -26,7 +26,7 @@
 
 #include "external/sshash/external/cityhash/cityhash.hpp"
 
-#include "external/FQFeeder/include/blockingconcurrentqueue.h"
+#include "external/moodycamel/blockingconcurrentqueue.h"
 
 #include "external/cdbg-builder/external/bits/external/essentials/include/essentials.hpp"
 

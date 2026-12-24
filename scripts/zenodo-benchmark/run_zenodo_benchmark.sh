@@ -99,18 +99,21 @@ fi
 
 # ------------------------------------------------------ verify + extract ---
 for c in "${COLLECTIONS[@]}"; do
+  # filenames.txt is written by extract_pangenome.py only after the whole
+  # archive is extracted and all per-genome checksums verified, so it marks
+  # a complete extraction: skip the archive hash and the extraction then.
+  if [[ -f $work_dir/$c/filenames.txt ]]; then
+    echo "== $c: already extracted, skipping"
+    continue
+  fi
   # compare hash values directly: the .sha256 may store the archive under
   # the path it had when produced, so `sha256sum -c` is not reliable here
   want=$(cut -d' ' -f1 "$zenodo_dir/$c.tar.zst.sha256")
   have=$(sha256sum "$zenodo_dir/$c.tar.zst" | cut -d' ' -f1)
   [[ $want == "$have" ]] || { echo "CHECKSUM MISMATCH for $c.tar.zst" >&2; exit 1; }
   echo "== $c: archive checksum OK"
-  if [[ ! -f $work_dir/$c/filenames.txt ]]; then
-    "$here/extract_pangenome.sh" "$zenodo_dir/$c.tar.zst" "$work_dir/$c" \
-      2>&1 | tee "$logs/extract_$c.log"
-  else
-    echo "== $c: already extracted, skipping"
-  fi
+  "$here/extract_pangenome.sh" "$zenodo_dir/$c.tar.zst" "$work_dir/$c" \
+    2>&1 | tee "$logs/extract_$c.log"
 done
 
 # ------------------------------------------------------------- build -------

@@ -1,0 +1,857 @@
+build -l /mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/filenames.txt -o /mnt/hd1/fulgor-benchmark-24-12-2026/indexes/SE-10K -k 31 -m 20 -d /mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir -g 16 -t 16 --verbose 
+2026-12-24 12:09:25: Building the index
+2026-12-24 12:09:25: step 1. build colored compacted dBG.
+warning: RLIMIT_NOFILE hard limit 4096 can't accommodate 14563 buckets; clamping to 4032. Raise the hard limit (e.g. ulimit -Hn) for tighter budgets.
+k = 31, m = 20, num_colors = 10000, num_threads = 16, num_buckets = 4032
+  bucket-write model: flush_bases=4.00 KiB, spill_bytes=64.00 KiB, alpha=2, beta=7
+  tmp_dir = /mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/cdbg_build_1798110565739
+[bucket-write]  0.00 GiB/13.08 GiB (  0.0%) | files     0/10000 (  0.0%) 0.0s
+[bucket-write]  0.02 GiB/13.08 GiB (  0.2%) | files    17/10000 (  0.2%) 0.5s
+[bucket-write]  0.07 GiB/13.08 GiB (  0.5%) | files    54/10000 (  0.5%) 1.0s
+[bucket-write]  0.09 GiB/13.08 GiB (  0.7%) | files    69/10000 (  0.7%) 1.5s
+[bucket-write]  0.13 GiB/13.08 GiB (  1.0%) | files   101/10000 (  1.0%) 2.0s
+[bucket-write]  0.17 GiB/13.08 GiB (  1.3%) | files   132/10000 (  1.3%) 2.5s
+[bucket-write]  0.20 GiB/13.08 GiB (  1.5%) | files   155/10000 (  1.6%) 3.0s
+[bucket-write]  0.25 GiB/13.08 GiB (  1.9%) | files   192/10000 (  1.9%) 3.5s
+[bucket-write]  0.28 GiB/13.08 GiB (  2.2%) | files   218/10000 (  2.2%) 4.0s
+[bucket-write]  0.32 GiB/13.08 GiB (  2.5%) | files   248/10000 (  2.5%) 4.5s
+[bucket-write]  0.36 GiB/13.08 GiB (  2.8%) | files   278/10000 (  2.8%) 5.0s
+[bucket-write]  0.40 GiB/13.08 GiB (  3.1%) | files   309/10000 (  3.1%) 5.5s
+[bucket-write]  0.44 GiB/13.08 GiB (  3.3%) | files   336/10000 (  3.4%) 6.0s
+[bucket-write]  0.47 GiB/13.08 GiB (  3.6%) | files   365/10000 (  3.6%) 6.5s
+[bucket-write]  0.52 GiB/13.08 GiB (  3.9%) | files   397/10000 (  4.0%) 7.0s
+[bucket-write]  0.56 GiB/13.08 GiB (  4.2%) | files   429/10000 (  4.3%) 7.5s
+[bucket-write]  0.60 GiB/13.08 GiB (  4.6%) | files   459/10000 (  4.6%) 8.0s
+[bucket-write]  0.63 GiB/13.08 GiB (  4.8%) | files   489/10000 (  4.9%) 8.5s
+[bucket-write]  0.67 GiB/13.08 GiB (  5.1%) | files   517/10000 (  5.2%) 9.0s
+[bucket-write]  0.71 GiB/13.08 GiB (  5.4%) | files   548/10000 (  5.5%) 9.5s
+[bucket-write]  0.75 GiB/13.08 GiB (  5.8%) | files   580/10000 (  5.8%) 10.0s
+[bucket-write]  0.79 GiB/13.08 GiB (  6.1%) | files   611/10000 (  6.1%) 10.5s
+[bucket-write]  0.83 GiB/13.08 GiB (  6.4%) | files   641/10000 (  6.4%) 11.0s
+[bucket-write]  0.87 GiB/13.08 GiB (  6.7%) | files   671/10000 (  6.7%) 11.5s
+[bucket-write]  0.91 GiB/13.08 GiB (  7.0%) | files   703/10000 (  7.0%) 12.0s
+[bucket-write]  0.95 GiB/13.08 GiB (  7.3%) | files   736/10000 (  7.4%) 12.5s
+[bucket-write]  1.00 GiB/13.08 GiB (  7.6%) | files   768/10000 (  7.7%) 13.0s
+[bucket-write]  1.04 GiB/13.08 GiB (  7.9%) | files   799/10000 (  8.0%) 13.5s
+[bucket-write]  1.08 GiB/13.08 GiB (  8.2%) | files   831/10000 (  8.3%) 14.0s
+[bucket-write]  1.11 GiB/13.08 GiB (  8.5%) | files   859/10000 (  8.6%) 14.5s
+[bucket-write]  1.15 GiB/13.08 GiB (  8.8%) | files   889/10000 (  8.9%) 15.0s
+[bucket-write]  1.19 GiB/13.08 GiB (  9.1%) | files   920/10000 (  9.2%) 15.5s
+[bucket-write]  1.23 GiB/13.08 GiB (  9.4%) | files   950/10000 (  9.5%) 16.0s
+[bucket-write]  1.27 GiB/13.08 GiB (  9.7%) | files   982/10000 (  9.8%) 16.5s
+[bucket-write]  1.32 GiB/13.08 GiB ( 10.1%) | files  1014/10000 ( 10.1%) 17.0s
+[bucket-write]  1.35 GiB/13.08 GiB ( 10.4%) | files  1044/10000 ( 10.4%) 17.5s
+[bucket-write]  1.40 GiB/13.08 GiB ( 10.7%) | files  1075/10000 ( 10.8%) 18.0s
+[bucket-write]  1.44 GiB/13.08 GiB ( 11.0%) | files  1107/10000 ( 11.1%) 18.5s
+[bucket-write]  1.48 GiB/13.08 GiB ( 11.3%) | files  1138/10000 ( 11.4%) 19.0s
+[bucket-write]  1.52 GiB/13.08 GiB ( 11.6%) | files  1169/10000 ( 11.7%) 19.5s
+[bucket-write]  1.55 GiB/13.08 GiB ( 11.9%) | files  1196/10000 ( 12.0%) 20.0s
+[bucket-write]  1.59 GiB/13.08 GiB ( 12.2%) | files  1227/10000 ( 12.3%) 20.5s
+[bucket-write]  1.63 GiB/13.08 GiB ( 12.5%) | files  1258/10000 ( 12.6%) 21.0s
+[bucket-write]  1.67 GiB/13.08 GiB ( 12.8%) | files  1289/10000 ( 12.9%) 21.5s
+[bucket-write]  1.71 GiB/13.08 GiB ( 13.1%) | files  1320/10000 ( 13.2%) 22.0s
+[bucket-write]  1.75 GiB/13.08 GiB ( 13.4%) | files  1348/10000 ( 13.5%) 22.5s
+[bucket-write]  1.79 GiB/13.08 GiB ( 13.7%) | files  1376/10000 ( 13.8%) 23.0s
+[bucket-write]  1.83 GiB/13.08 GiB ( 14.0%) | files  1407/10000 ( 14.1%) 23.5s
+[bucket-write]  1.87 GiB/13.08 GiB ( 14.3%) | files  1437/10000 ( 14.4%) 24.0s
+[bucket-write]  1.91 GiB/13.08 GiB ( 14.6%) | files  1468/10000 ( 14.7%) 24.5s
+[bucket-write]  1.95 GiB/13.08 GiB ( 14.9%) | files  1496/10000 ( 15.0%) 25.0s
+[bucket-write]  1.97 GiB/13.08 GiB ( 15.0%) | files  1512/10000 ( 15.1%) 25.5s
+[bucket-write]  2.01 GiB/13.08 GiB ( 15.4%) | files  1544/10000 ( 15.4%) 26.0s
+[bucket-write]  2.05 GiB/13.08 GiB ( 15.7%) | files  1574/10000 ( 15.7%) 26.5s
+[bucket-write]  2.09 GiB/13.08 GiB ( 16.0%) | files  1606/10000 ( 16.1%) 27.0s
+[bucket-write]  2.13 GiB/13.08 GiB ( 16.3%) | files  1637/10000 ( 16.4%) 27.5s
+[bucket-write]  2.17 GiB/13.08 GiB ( 16.6%) | files  1667/10000 ( 16.7%) 28.0s
+[bucket-write]  2.21 GiB/13.08 GiB ( 16.9%) | files  1699/10000 ( 17.0%) 28.5s
+[bucket-write]  2.24 GiB/13.08 GiB ( 17.1%) | files  1725/10000 ( 17.2%) 29.0s
+[bucket-write]  2.28 GiB/13.08 GiB ( 17.4%) | files  1755/10000 ( 17.6%) 29.5s
+[bucket-write]  2.32 GiB/13.08 GiB ( 17.8%) | files  1787/10000 ( 17.9%) 30.0s
+[bucket-write]  2.36 GiB/13.08 GiB ( 18.1%) | files  1818/10000 ( 18.2%) 30.5s
+[bucket-write]  2.40 GiB/13.08 GiB ( 18.4%) | files  1847/10000 ( 18.5%) 31.0s
+[bucket-write]  2.43 GiB/13.08 GiB ( 18.6%) | files  1873/10000 ( 18.7%) 31.5s
+[bucket-write]  2.47 GiB/13.08 GiB ( 18.9%) | files  1904/10000 ( 19.0%) 32.0s
+[bucket-write]  2.51 GiB/13.08 GiB ( 19.2%) | files  1932/10000 ( 19.3%) 32.5s
+[bucket-write]  2.53 GiB/13.08 GiB ( 19.4%) | files  1948/10000 ( 19.5%) 33.0s
+[bucket-write]  2.54 GiB/13.08 GiB ( 19.4%) | files  1950/10000 ( 19.5%) 34.0s
+[bucket-write]  2.58 GiB/13.08 GiB ( 19.7%) | files  1982/10000 ( 19.8%) 34.5s
+[bucket-write]  2.62 GiB/13.08 GiB ( 20.0%) | files  2014/10000 ( 20.1%) 35.0s
+[bucket-write]  2.65 GiB/13.08 GiB ( 20.3%) | files  2041/10000 ( 20.4%) 35.5s
+[bucket-write]  2.69 GiB/13.08 GiB ( 20.6%) | files  2067/10000 ( 20.7%) 36.0s
+[bucket-write]  2.72 GiB/13.08 GiB ( 20.8%) | files  2092/10000 ( 20.9%) 36.5s
+[bucket-write]  2.76 GiB/13.08 GiB ( 21.1%) | files  2120/10000 ( 21.2%) 37.0s
+[bucket-write]  2.80 GiB/13.08 GiB ( 21.4%) | files  2149/10000 ( 21.5%) 37.5s
+[bucket-write]  2.82 GiB/13.08 GiB ( 21.5%) | files  2165/10000 ( 21.6%) 38.0s
+[bucket-write]  2.82 GiB/13.08 GiB ( 21.6%) | files  2169/10000 ( 21.7%) 39.0s
+[bucket-write]  2.86 GiB/13.08 GiB ( 21.9%) | files  2199/10000 ( 22.0%) 39.5s
+[bucket-write]  2.90 GiB/13.08 GiB ( 22.2%) | files  2229/10000 ( 22.3%) 40.0s
+[bucket-write]  2.93 GiB/13.08 GiB ( 22.4%) | files  2253/10000 ( 22.5%) 40.5s
+[bucket-write]  2.97 GiB/13.08 GiB ( 22.7%) | files  2279/10000 ( 22.8%) 41.0s
+[bucket-write]  3.01 GiB/13.08 GiB ( 23.0%) | files  2310/10000 ( 23.1%) 41.5s
+[bucket-write]  3.04 GiB/13.08 GiB ( 23.2%) | files  2336/10000 ( 23.4%) 42.0s
+[bucket-write]  3.07 GiB/13.08 GiB ( 23.4%) | files  2356/10000 ( 23.6%) 42.5s
+[bucket-write]  3.09 GiB/13.08 GiB ( 23.6%) | files  2372/10000 ( 23.7%) 43.0s
+[bucket-write]  3.11 GiB/13.08 GiB ( 23.8%) | files  2390/10000 ( 23.9%) 44.0s
+[bucket-write]  3.14 GiB/13.08 GiB ( 24.0%) | files  2413/10000 ( 24.1%) 44.5s
+[bucket-write]  3.18 GiB/13.08 GiB ( 24.3%) | files  2443/10000 ( 24.4%) 45.0s
+[bucket-write]  3.20 GiB/13.08 GiB ( 24.5%) | files  2462/10000 ( 24.6%) 45.5s
+[bucket-write]  3.24 GiB/13.08 GiB ( 24.8%) | files  2491/10000 ( 24.9%) 46.0s
+[bucket-write]  3.28 GiB/13.08 GiB ( 25.1%) | files  2521/10000 ( 25.2%) 46.5s
+[bucket-write]  3.31 GiB/13.08 GiB ( 25.3%) | files  2542/10000 ( 25.4%) 47.0s
+[bucket-write]  3.35 GiB/13.08 GiB ( 25.6%) | files  2571/10000 ( 25.7%) 47.5s
+[bucket-write]  3.37 GiB/13.08 GiB ( 25.8%) | files  2587/10000 ( 25.9%) 48.0s
+[bucket-write]  3.39 GiB/13.08 GiB ( 25.9%) | files  2601/10000 ( 26.0%) 49.0s
+[bucket-write]  3.42 GiB/13.08 GiB ( 26.2%) | files  2626/10000 ( 26.3%) 49.5s
+[bucket-write]  3.45 GiB/13.08 GiB ( 26.4%) | files  2651/10000 ( 26.5%) 50.0s
+[bucket-write]  3.49 GiB/13.08 GiB ( 26.7%) | files  2682/10000 ( 26.8%) 50.5s
+[bucket-write]  3.52 GiB/13.08 GiB ( 26.9%) | files  2705/10000 ( 27.1%) 51.0s
+[bucket-write]  3.56 GiB/13.08 GiB ( 27.2%) | files  2732/10000 ( 27.3%) 51.5s
+[bucket-write]  3.59 GiB/13.08 GiB ( 27.5%) | files  2760/10000 ( 27.6%) 52.0s
+[bucket-write]  3.63 GiB/13.08 GiB ( 27.7%) | files  2784/10000 ( 27.8%) 52.5s
+[bucket-write]  3.65 GiB/13.08 GiB ( 27.9%) | files  2800/10000 ( 28.0%) 53.0s
+[bucket-write]  3.67 GiB/13.08 GiB ( 28.1%) | files  2818/10000 ( 28.2%) 54.0s
+[bucket-write]  3.71 GiB/13.08 GiB ( 28.4%) | files  2848/10000 ( 28.5%) 54.5s
+[bucket-write]  3.75 GiB/13.08 GiB ( 28.7%) | files  2878/10000 ( 28.8%) 55.0s
+[bucket-write]  3.77 GiB/13.08 GiB ( 28.9%) | files  2897/10000 ( 29.0%) 55.5s
+[bucket-write]  3.81 GiB/13.08 GiB ( 29.2%) | files  2927/10000 ( 29.3%) 56.0s
+[bucket-write]  3.85 GiB/13.08 GiB ( 29.5%) | files  2957/10000 ( 29.6%) 56.5s
+[bucket-write]  3.88 GiB/13.08 GiB ( 29.7%) | files  2981/10000 ( 29.8%) 57.0s
+[bucket-write]  3.92 GiB/13.08 GiB ( 29.9%) | files  3005/10000 ( 30.1%) 57.5s
+[bucket-write]  3.94 GiB/13.08 GiB ( 30.1%) | files  3021/10000 ( 30.2%) 58.0s
+[bucket-write]  3.96 GiB/13.08 GiB ( 30.3%) | files  3039/10000 ( 30.4%) 59.0s
+[bucket-write]  4.00 GiB/13.08 GiB ( 30.6%) | files  3068/10000 ( 30.7%) 59.5s
+[bucket-write]  4.03 GiB/13.08 GiB ( 30.8%) | files  3097/10000 ( 31.0%) 60.0s
+[bucket-write]  4.06 GiB/13.08 GiB ( 31.1%) | files  3120/10000 ( 31.2%) 60.5s
+[bucket-write]  4.10 GiB/13.08 GiB ( 31.3%) | files  3146/10000 ( 31.5%) 61.0s
+[bucket-write]  4.14 GiB/13.08 GiB ( 31.6%) | files  3174/10000 ( 31.7%) 61.5s
+[bucket-write]  4.17 GiB/13.08 GiB ( 31.9%) | files  3202/10000 ( 32.0%) 62.0s
+[bucket-write]  4.20 GiB/13.08 GiB ( 32.1%) | files  3225/10000 ( 32.2%) 62.5s
+[bucket-write]  4.22 GiB/13.08 GiB ( 32.3%) | files  3241/10000 ( 32.4%) 63.0s
+[bucket-write]  4.23 GiB/13.08 GiB ( 32.4%) | files  3248/10000 ( 32.5%) 64.0s
+[bucket-write]  4.27 GiB/13.08 GiB ( 32.6%) | files  3277/10000 ( 32.8%) 64.5s
+[bucket-write]  4.31 GiB/13.08 GiB ( 32.9%) | files  3307/10000 ( 33.1%) 65.0s
+[bucket-write]  4.33 GiB/13.08 GiB ( 33.1%) | files  3326/10000 ( 33.3%) 65.5s
+[bucket-write]  4.37 GiB/13.08 GiB ( 33.4%) | files  3357/10000 ( 33.6%) 66.0s
+[bucket-write]  4.40 GiB/13.08 GiB ( 33.7%) | files  3381/10000 ( 33.8%) 66.5s
+[bucket-write]  4.44 GiB/13.08 GiB ( 34.0%) | files  3411/10000 ( 34.1%) 67.0s
+[bucket-write]  4.48 GiB/13.08 GiB ( 34.2%) | files  3438/10000 ( 34.4%) 67.5s
+[bucket-write]  4.50 GiB/13.08 GiB ( 34.4%) | files  3455/10000 ( 34.5%) 68.0s
+[bucket-write]  4.50 GiB/13.08 GiB ( 34.4%) | files  3456/10000 ( 34.6%) 69.0s
+[bucket-write]  4.54 GiB/13.08 GiB ( 34.7%) | files  3487/10000 ( 34.9%) 69.5s
+[bucket-write]  4.57 GiB/13.08 GiB ( 34.9%) | files  3505/10000 ( 35.0%) 70.0s
+[bucket-write]  4.60 GiB/13.08 GiB ( 35.2%) | files  3534/10000 ( 35.3%) 70.5s
+[bucket-write]  4.63 GiB/13.08 GiB ( 35.4%) | files  3553/10000 ( 35.5%) 71.0s
+[bucket-write]  4.67 GiB/13.08 GiB ( 35.7%) | files  3583/10000 ( 35.8%) 71.5s
+[bucket-write]  4.69 GiB/13.08 GiB ( 35.9%) | files  3603/10000 ( 36.0%) 72.0s
+[bucket-write]  4.73 GiB/13.08 GiB ( 36.2%) | files  3632/10000 ( 36.3%) 72.5s
+[bucket-write]  4.75 GiB/13.08 GiB ( 36.3%) | files  3647/10000 ( 36.5%) 73.0s
+[bucket-write]  4.75 GiB/13.08 GiB ( 36.3%) | files  3649/10000 ( 36.5%) 74.0s
+[bucket-write]  4.79 GiB/13.08 GiB ( 36.6%) | files  3679/10000 ( 36.8%) 74.5s
+[bucket-write]  4.82 GiB/13.08 GiB ( 36.8%) | files  3699/10000 ( 37.0%) 75.0s
+[bucket-write]  4.85 GiB/13.08 GiB ( 37.1%) | files  3727/10000 ( 37.3%) 75.5s
+[bucket-write]  4.89 GiB/13.08 GiB ( 37.4%) | files  3753/10000 ( 37.5%) 76.0s
+[bucket-write]  4.91 GiB/13.08 GiB ( 37.6%) | files  3772/10000 ( 37.7%) 76.5s
+[bucket-write]  4.95 GiB/13.08 GiB ( 37.9%) | files  3801/10000 ( 38.0%) 77.0s
+[bucket-write]  4.99 GiB/13.08 GiB ( 38.1%) | files  3827/10000 ( 38.3%) 77.5s
+[bucket-write]  5.01 GiB/13.08 GiB ( 38.3%) | files  3844/10000 ( 38.4%) 78.0s
+[bucket-write]  5.01 GiB/13.08 GiB ( 38.3%) | files  3845/10000 ( 38.5%) 79.0s
+[bucket-write]  5.04 GiB/13.08 GiB ( 38.6%) | files  3872/10000 ( 38.7%) 79.5s
+[bucket-write]  5.07 GiB/13.08 GiB ( 38.8%) | files  3894/10000 ( 38.9%) 80.0s
+[bucket-write]  5.11 GiB/13.08 GiB ( 39.1%) | files  3922/10000 ( 39.2%) 80.5s
+[bucket-write]  5.13 GiB/13.08 GiB ( 39.3%) | files  3941/10000 ( 39.4%) 81.0s
+[bucket-write]  5.17 GiB/13.08 GiB ( 39.5%) | files  3966/10000 ( 39.7%) 81.5s
+[bucket-write]  5.20 GiB/13.08 GiB ( 39.8%) | files  3994/10000 ( 39.9%) 82.0s
+[bucket-write]  5.23 GiB/13.08 GiB ( 40.0%) | files  4016/10000 ( 40.2%) 82.5s
+[bucket-write]  5.25 GiB/13.08 GiB ( 40.2%) | files  4031/10000 ( 40.3%) 83.0s
+[bucket-write]  5.26 GiB/13.08 GiB ( 40.2%) | files  4034/10000 ( 40.3%) 84.0s
+[bucket-write]  5.29 GiB/13.08 GiB ( 40.5%) | files  4064/10000 ( 40.6%) 84.5s
+[bucket-write]  5.33 GiB/13.08 GiB ( 40.7%) | files  4089/10000 ( 40.9%) 85.0s
+[bucket-write]  5.36 GiB/13.08 GiB ( 41.0%) | files  4114/10000 ( 41.1%) 85.5s
+[bucket-write]  5.40 GiB/13.08 GiB ( 41.3%) | files  4141/10000 ( 41.4%) 86.0s
+[bucket-write]  5.43 GiB/13.08 GiB ( 41.6%) | files  4171/10000 ( 41.7%) 86.5s
+[bucket-write]  5.47 GiB/13.08 GiB ( 41.8%) | files  4196/10000 ( 42.0%) 87.0s
+[bucket-write]  5.50 GiB/13.08 GiB ( 42.1%) | files  4223/10000 ( 42.2%) 87.5s
+[bucket-write]  5.52 GiB/13.08 GiB ( 42.2%) | files  4236/10000 ( 42.4%) 88.0s
+[bucket-write]  5.54 GiB/13.08 GiB ( 42.4%) | files  4255/10000 ( 42.5%) 89.5s
+[bucket-write]  5.59 GiB/13.08 GiB ( 42.7%) | files  4287/10000 ( 42.9%) 90.0s
+[bucket-write]  5.61 GiB/13.08 GiB ( 42.9%) | files  4309/10000 ( 43.1%) 90.5s
+[bucket-write]  5.65 GiB/13.08 GiB ( 43.2%) | files  4338/10000 ( 43.4%) 91.0s
+[bucket-write]  5.68 GiB/13.08 GiB ( 43.4%) | files  4361/10000 ( 43.6%) 91.5s
+[bucket-write]  5.72 GiB/13.08 GiB ( 43.8%) | files  4392/10000 ( 43.9%) 92.0s
+[bucket-write]  5.76 GiB/13.08 GiB ( 44.0%) | files  4419/10000 ( 44.2%) 92.5s
+[bucket-write]  5.78 GiB/13.08 GiB ( 44.2%) | files  4435/10000 ( 44.4%) 93.0s
+[bucket-write]  5.80 GiB/13.08 GiB ( 44.3%) | files  4450/10000 ( 44.5%) 94.5s
+[bucket-write]  5.83 GiB/13.08 GiB ( 44.6%) | files  4474/10000 ( 44.7%) 95.0s
+[bucket-write]  5.86 GiB/13.08 GiB ( 44.8%) | files  4496/10000 ( 45.0%) 95.5s
+[bucket-write]  5.90 GiB/13.08 GiB ( 45.1%) | files  4525/10000 ( 45.2%) 96.0s
+[bucket-write]  5.93 GiB/13.08 GiB ( 45.4%) | files  4554/10000 ( 45.5%) 96.5s
+[bucket-write]  5.96 GiB/13.08 GiB ( 45.6%) | files  4576/10000 ( 45.8%) 97.0s
+[bucket-write]  6.00 GiB/13.08 GiB ( 45.9%) | files  4605/10000 ( 46.0%) 97.5s
+[bucket-write]  6.02 GiB/13.08 GiB ( 46.0%) | files  4621/10000 ( 46.2%) 98.0s
+[bucket-write]  6.03 GiB/13.08 GiB ( 46.1%) | files  4631/10000 ( 46.3%) 99.5s
+[bucket-write]  6.07 GiB/13.08 GiB ( 46.4%) | files  4658/10000 ( 46.6%) 100.0s
+[bucket-write]  6.11 GiB/13.08 GiB ( 46.7%) | files  4688/10000 ( 46.9%) 100.5s
+[bucket-write]  6.15 GiB/13.08 GiB ( 47.0%) | files  4719/10000 ( 47.2%) 101.0s
+[bucket-write]  6.18 GiB/13.08 GiB ( 47.3%) | files  4746/10000 ( 47.5%) 101.5s
+[bucket-write]  6.22 GiB/13.08 GiB ( 47.6%) | files  4774/10000 ( 47.7%) 102.0s
+[bucket-write]  6.25 GiB/13.08 GiB ( 47.8%) | files  4798/10000 ( 48.0%) 102.5s
+[bucket-write]  6.27 GiB/13.08 GiB ( 47.9%) | files  4814/10000 ( 48.1%) 103.0s
+[bucket-write]  6.29 GiB/13.08 GiB ( 48.1%) | files  4827/10000 ( 48.3%) 104.5s
+[bucket-write]  6.33 GiB/13.08 GiB ( 48.4%) | files  4857/10000 ( 48.6%) 105.0s
+[bucket-write]  6.36 GiB/13.08 GiB ( 48.6%) | files  4880/10000 ( 48.8%) 105.5s
+[bucket-write]  6.40 GiB/13.08 GiB ( 48.9%) | files  4912/10000 ( 49.1%) 106.0s
+[bucket-write]  6.43 GiB/13.08 GiB ( 49.2%) | files  4939/10000 ( 49.4%) 106.5s
+[bucket-write]  6.46 GiB/13.08 GiB ( 49.4%) | files  4961/10000 ( 49.6%) 107.0s
+[bucket-write]  6.50 GiB/13.08 GiB ( 49.7%) | files  4990/10000 ( 49.9%) 107.5s
+[bucket-write]  6.52 GiB/13.08 GiB ( 49.9%) | files  5006/10000 ( 50.1%) 108.0s
+[bucket-write]  6.53 GiB/13.08 GiB ( 50.0%) | files  5016/10000 ( 50.2%) 109.5s
+[bucket-write]  6.57 GiB/13.08 GiB ( 50.2%) | files  5043/10000 ( 50.4%) 110.0s
+[bucket-write]  6.61 GiB/13.08 GiB ( 50.5%) | files  5071/10000 ( 50.7%) 110.5s
+[bucket-write]  6.64 GiB/13.08 GiB ( 50.7%) | files  5095/10000 ( 51.0%) 111.0s
+[bucket-write]  6.67 GiB/13.08 GiB ( 51.0%) | files  5124/10000 ( 51.2%) 111.5s
+[bucket-write]  6.71 GiB/13.08 GiB ( 51.3%) | files  5151/10000 ( 51.5%) 112.0s
+[bucket-write]  6.74 GiB/13.08 GiB ( 51.6%) | files  5177/10000 ( 51.8%) 112.5s
+[bucket-write]  6.76 GiB/13.08 GiB ( 51.7%) | files  5186/10000 ( 51.9%) 113.0s
+[bucket-write]  6.77 GiB/13.08 GiB ( 51.8%) | files  5196/10000 ( 52.0%) 114.5s
+[bucket-write]  6.81 GiB/13.08 GiB ( 52.0%) | files  5226/10000 ( 52.3%) 115.0s
+[bucket-write]  6.84 GiB/13.08 GiB ( 52.3%) | files  5255/10000 ( 52.5%) 115.5s
+[bucket-write]  6.87 GiB/13.08 GiB ( 52.5%) | files  5275/10000 ( 52.8%) 116.0s
+[bucket-write]  6.91 GiB/13.08 GiB ( 52.8%) | files  5306/10000 ( 53.1%) 116.5s
+[bucket-write]  6.94 GiB/13.08 GiB ( 53.1%) | files  5331/10000 ( 53.3%) 117.0s
+[bucket-write]  6.98 GiB/13.08 GiB ( 53.3%) | files  5356/10000 ( 53.6%) 117.5s
+[bucket-write]  7.00 GiB/13.08 GiB ( 53.5%) | files  5373/10000 ( 53.7%) 118.0s
+[bucket-write]  7.02 GiB/13.08 GiB ( 53.6%) | files  5386/10000 ( 53.9%) 119.5s
+[bucket-write]  7.05 GiB/13.08 GiB ( 53.9%) | files  5413/10000 ( 54.1%) 120.0s
+[bucket-write]  7.08 GiB/13.08 GiB ( 54.1%) | files  5437/10000 ( 54.4%) 120.5s
+[bucket-write]  7.12 GiB/13.08 GiB ( 54.5%) | files  5468/10000 ( 54.7%) 121.0s
+[bucket-write]  7.15 GiB/13.08 GiB ( 54.7%) | files  5492/10000 ( 54.9%) 121.5s
+[bucket-write]  7.19 GiB/13.08 GiB ( 55.0%) | files  5520/10000 ( 55.2%) 122.0s
+[bucket-write]  7.23 GiB/13.08 GiB ( 55.3%) | files  5554/10000 ( 55.5%) 122.5s
+[bucket-write]  7.24 GiB/13.08 GiB ( 55.4%) | files  5563/10000 ( 55.6%) 123.0s
+[bucket-write]  7.26 GiB/13.08 GiB ( 55.5%) | files  5578/10000 ( 55.8%) 124.5s
+[bucket-write]  7.30 GiB/13.08 GiB ( 55.8%) | files  5605/10000 ( 56.0%) 125.0s
+[bucket-write]  7.34 GiB/13.08 GiB ( 56.1%) | files  5637/10000 ( 56.4%) 125.5s
+[bucket-write]  7.38 GiB/13.08 GiB ( 56.4%) | files  5665/10000 ( 56.6%) 126.0s
+[bucket-write]  7.41 GiB/13.08 GiB ( 56.7%) | files  5692/10000 ( 56.9%) 126.5s
+[bucket-write]  7.45 GiB/13.08 GiB ( 57.0%) | files  5720/10000 ( 57.2%) 127.0s
+[bucket-write]  7.49 GiB/13.08 GiB ( 57.3%) | files  5753/10000 ( 57.5%) 127.5s
+[bucket-write]  7.51 GiB/13.08 GiB ( 57.4%) | files  5766/10000 ( 57.7%) 128.0s
+[bucket-write]  7.52 GiB/13.08 GiB ( 57.5%) | files  5774/10000 ( 57.7%) 129.5s
+[bucket-write]  7.56 GiB/13.08 GiB ( 57.8%) | files  5804/10000 ( 58.0%) 130.0s
+[bucket-write]  7.60 GiB/13.08 GiB ( 58.1%) | files  5833/10000 ( 58.3%) 130.5s
+[bucket-write]  7.63 GiB/13.08 GiB ( 58.4%) | files  5862/10000 ( 58.6%) 131.0s
+[bucket-write]  7.67 GiB/13.08 GiB ( 58.6%) | files  5887/10000 ( 58.9%) 131.5s
+[bucket-write]  7.70 GiB/13.08 GiB ( 58.9%) | files  5916/10000 ( 59.2%) 132.0s
+[bucket-write]  7.74 GiB/13.08 GiB ( 59.2%) | files  5944/10000 ( 59.4%) 132.5s
+[bucket-write]  7.76 GiB/13.08 GiB ( 59.3%) | files  5960/10000 ( 59.6%) 133.0s
+[bucket-write]  7.79 GiB/13.08 GiB ( 59.5%) | files  5980/10000 ( 59.8%) 134.5s
+[bucket-write]  7.83 GiB/13.08 GiB ( 59.8%) | files  6010/10000 ( 60.1%) 135.0s
+[bucket-write]  7.87 GiB/13.08 GiB ( 60.1%) | files  6039/10000 ( 60.4%) 135.5s
+[bucket-write]  7.91 GiB/13.08 GiB ( 60.5%) | files  6071/10000 ( 60.7%) 136.0s
+[bucket-write]  7.93 GiB/13.08 GiB ( 60.7%) | files  6091/10000 ( 60.9%) 136.5s
+[bucket-write]  7.97 GiB/13.08 GiB ( 60.9%) | files  6119/10000 ( 61.2%) 137.0s
+[bucket-write]  8.01 GiB/13.08 GiB ( 61.2%) | files  6150/10000 ( 61.5%) 137.5s
+[bucket-write]  8.03 GiB/13.08 GiB ( 61.4%) | files  6161/10000 ( 61.6%) 138.0s
+[bucket-write]  8.05 GiB/13.08 GiB ( 61.6%) | files  6182/10000 ( 61.8%) 139.5s
+[bucket-write]  8.09 GiB/13.08 GiB ( 61.9%) | files  6212/10000 ( 62.1%) 140.0s
+[bucket-write]  8.12 GiB/13.08 GiB ( 62.1%) | files  6232/10000 ( 62.3%) 140.5s
+[bucket-write]  8.16 GiB/13.08 GiB ( 62.4%) | files  6264/10000 ( 62.6%) 141.0s
+[bucket-write]  8.19 GiB/13.08 GiB ( 62.6%) | files  6284/10000 ( 62.8%) 141.5s
+[bucket-write]  8.23 GiB/13.08 GiB ( 62.9%) | files  6314/10000 ( 63.1%) 142.0s
+[bucket-write]  8.25 GiB/13.08 GiB ( 63.1%) | files  6332/10000 ( 63.3%) 142.5s
+[bucket-write]  8.27 GiB/13.08 GiB ( 63.2%) | files  6347/10000 ( 63.5%) 143.0s
+[bucket-write]  8.28 GiB/13.08 GiB ( 63.3%) | files  6355/10000 ( 63.5%) 144.5s
+[bucket-write]  8.32 GiB/13.08 GiB ( 63.6%) | files  6385/10000 ( 63.9%) 145.0s
+[bucket-write]  8.35 GiB/13.08 GiB ( 63.9%) | files  6412/10000 ( 64.1%) 145.5s
+[bucket-write]  8.40 GiB/13.08 GiB ( 64.2%) | files  6444/10000 ( 64.4%) 146.0s
+[bucket-write]  8.44 GiB/13.08 GiB ( 64.5%) | files  6475/10000 ( 64.8%) 146.5s
+[bucket-write]  8.47 GiB/13.08 GiB ( 64.8%) | files  6500/10000 ( 65.0%) 147.0s
+[bucket-write]  8.50 GiB/13.08 GiB ( 65.0%) | files  6524/10000 ( 65.2%) 147.5s
+[bucket-write]  8.52 GiB/13.08 GiB ( 65.2%) | files  6540/10000 ( 65.4%) 148.0s
+[bucket-write]  8.53 GiB/13.08 GiB ( 65.2%) | files  6547/10000 ( 65.5%) 149.5s
+[bucket-write]  8.57 GiB/13.08 GiB ( 65.5%) | files  6575/10000 ( 65.8%) 150.0s
+[bucket-write]  8.61 GiB/13.08 GiB ( 65.8%) | files  6607/10000 ( 66.1%) 150.5s
+[bucket-write]  8.63 GiB/13.08 GiB ( 66.0%) | files  6624/10000 ( 66.2%) 151.0s
+[bucket-write]  8.67 GiB/13.08 GiB ( 66.3%) | files  6655/10000 ( 66.5%) 151.5s
+[bucket-write]  8.70 GiB/13.08 GiB ( 66.5%) | files  6680/10000 ( 66.8%) 152.0s
+[bucket-write]  8.74 GiB/13.08 GiB ( 66.8%) | files  6710/10000 ( 67.1%) 152.5s
+[bucket-write]  8.76 GiB/13.08 GiB ( 67.0%) | files  6723/10000 ( 67.2%) 153.0s
+[bucket-write]  8.76 GiB/13.08 GiB ( 67.0%) | files  6726/10000 ( 67.3%) 154.5s
+[bucket-write]  8.80 GiB/13.08 GiB ( 67.3%) | files  6755/10000 ( 67.5%) 155.0s
+[bucket-write]  8.84 GiB/13.08 GiB ( 67.6%) | files  6783/10000 ( 67.8%) 155.5s
+[bucket-write]  8.88 GiB/13.08 GiB ( 67.9%) | files  6813/10000 ( 68.1%) 156.0s
+[bucket-write]  8.92 GiB/13.08 GiB ( 68.2%) | files  6843/10000 ( 68.4%) 156.5s
+[bucket-write]  8.96 GiB/13.08 GiB ( 68.5%) | files  6874/10000 ( 68.7%) 157.0s
+[bucket-write]  9.00 GiB/13.08 GiB ( 68.8%) | files  6905/10000 ( 69.0%) 157.5s
+[bucket-write]  9.02 GiB/13.08 GiB ( 69.0%) | files  6921/10000 ( 69.2%) 158.0s
+[bucket-write]  9.04 GiB/13.08 GiB ( 69.1%) | files  6937/10000 ( 69.4%) 158.5s
+[bucket-write]  9.08 GiB/13.08 GiB ( 69.4%) | files  6968/10000 ( 69.7%) 159.0s
+[bucket-write]  9.12 GiB/13.08 GiB ( 69.7%) | files  6999/10000 ( 70.0%) 159.5s
+[bucket-write]  9.16 GiB/13.08 GiB ( 70.0%) | files  7027/10000 ( 70.3%) 160.0s
+[bucket-write]  9.20 GiB/13.08 GiB ( 70.3%) | files  7057/10000 ( 70.6%) 160.5s
+[bucket-write]  9.23 GiB/13.08 GiB ( 70.6%) | files  7086/10000 ( 70.9%) 161.0s
+[bucket-write]  9.26 GiB/13.08 GiB ( 70.8%) | files  7109/10000 ( 71.1%) 161.5s
+[bucket-write]  9.30 GiB/13.08 GiB ( 71.1%) | files  7137/10000 ( 71.4%) 162.0s
+[bucket-write]  9.34 GiB/13.08 GiB ( 71.4%) | files  7166/10000 ( 71.7%) 162.5s
+[bucket-write]  9.36 GiB/13.08 GiB ( 71.5%) | files  7181/10000 ( 71.8%) 163.0s
+[bucket-write]  9.36 GiB/13.08 GiB ( 71.6%) | files  7182/10000 ( 71.8%) 164.5s
+[bucket-write]  9.39 GiB/13.08 GiB ( 71.8%) | files  7208/10000 ( 72.1%) 165.0s
+[bucket-write]  9.43 GiB/13.08 GiB ( 72.1%) | files  7238/10000 ( 72.4%) 165.5s
+[bucket-write]  9.46 GiB/13.08 GiB ( 72.4%) | files  7263/10000 ( 72.6%) 166.0s
+[bucket-write]  9.50 GiB/13.08 GiB ( 72.6%) | files  7291/10000 ( 72.9%) 166.5s
+[bucket-write]  9.53 GiB/13.08 GiB ( 72.9%) | files  7314/10000 ( 73.1%) 167.0s
+[bucket-write]  9.57 GiB/13.08 GiB ( 73.2%) | files  7343/10000 ( 73.4%) 167.5s
+[bucket-write]  9.59 GiB/13.08 GiB ( 73.3%) | files  7359/10000 ( 73.6%) 168.0s
+[bucket-write]  9.63 GiB/13.08 GiB ( 73.6%) | files  7388/10000 ( 73.9%) 170.0s
+[bucket-write]  9.66 GiB/13.08 GiB ( 73.9%) | files  7415/10000 ( 74.2%) 170.5s
+[bucket-write]  9.70 GiB/13.08 GiB ( 74.1%) | files  7442/10000 ( 74.4%) 171.0s
+[bucket-write]  9.73 GiB/13.08 GiB ( 74.4%) | files  7470/10000 ( 74.7%) 171.5s
+[bucket-write]  9.77 GiB/13.08 GiB ( 74.7%) | files  7499/10000 ( 75.0%) 172.0s
+[bucket-write]  9.81 GiB/13.08 GiB ( 75.0%) | files  7529/10000 ( 75.3%) 172.5s
+[bucket-write]  9.82 GiB/13.08 GiB ( 75.1%) | files  7535/10000 ( 75.3%) 173.0s
+[bucket-write]  9.85 GiB/13.08 GiB ( 75.3%) | files  7560/10000 ( 75.6%) 175.0s
+[bucket-write]  9.89 GiB/13.08 GiB ( 75.6%) | files  7590/10000 ( 75.9%) 175.5s
+[bucket-write]  9.93 GiB/13.08 GiB ( 75.9%) | files  7620/10000 ( 76.2%) 176.0s
+[bucket-write]  9.97 GiB/13.08 GiB ( 76.2%) | files  7649/10000 ( 76.5%) 176.5s
+[bucket-write] 10.01 GiB/13.08 GiB ( 76.5%) | files  7679/10000 ( 76.8%) 177.0s
+[bucket-write] 10.03 GiB/13.08 GiB ( 76.7%) | files  7699/10000 ( 77.0%) 177.5s
+[bucket-write] 10.05 GiB/13.08 GiB ( 76.9%) | files  7715/10000 ( 77.2%) 178.0s
+[bucket-write] 10.06 GiB/13.08 GiB ( 76.9%) | files  7717/10000 ( 77.2%) 179.5s
+[bucket-write] 10.09 GiB/13.08 GiB ( 77.2%) | files  7747/10000 ( 77.5%) 180.0s
+[bucket-write] 10.13 GiB/13.08 GiB ( 77.5%) | files  7778/10000 ( 77.8%) 180.5s
+[bucket-write] 10.17 GiB/13.08 GiB ( 77.7%) | files  7803/10000 ( 78.0%) 181.0s
+[bucket-write] 10.20 GiB/13.08 GiB ( 78.0%) | files  7826/10000 ( 78.3%) 181.5s
+[bucket-write] 10.23 GiB/13.08 GiB ( 78.2%) | files  7853/10000 ( 78.5%) 182.0s
+[bucket-write] 10.27 GiB/13.08 GiB ( 78.6%) | files  7885/10000 ( 78.8%) 182.5s
+[bucket-write] 10.29 GiB/13.08 GiB ( 78.7%) | files  7896/10000 ( 79.0%) 183.0s
+[bucket-write] 10.32 GiB/13.08 GiB ( 78.9%) | files  7917/10000 ( 79.2%) 185.0s
+[bucket-write] 10.35 GiB/13.08 GiB ( 79.2%) | files  7947/10000 ( 79.5%) 185.5s
+[bucket-write] 10.38 GiB/13.08 GiB ( 79.4%) | files  7970/10000 ( 79.7%) 186.0s
+[bucket-write] 10.42 GiB/13.08 GiB ( 79.7%) | files  7997/10000 ( 80.0%) 186.5s
+[bucket-write] 10.46 GiB/13.08 GiB ( 79.9%) | files  8023/10000 ( 80.2%) 187.0s
+[bucket-write] 10.48 GiB/13.08 GiB ( 80.1%) | files  8041/10000 ( 80.4%) 187.5s
+[bucket-write] 10.50 GiB/13.08 GiB ( 80.3%) | files  8055/10000 ( 80.5%) 188.0s
+[bucket-write] 10.50 GiB/13.08 GiB ( 80.3%) | files  8056/10000 ( 80.6%) 189.5s
+[bucket-write] 10.52 GiB/13.08 GiB ( 80.5%) | files  8074/10000 ( 80.7%) 190.0s
+[bucket-write] 10.55 GiB/13.08 GiB ( 80.7%) | files  8098/10000 ( 81.0%) 190.5s
+[bucket-write] 10.58 GiB/13.08 GiB ( 80.9%) | files  8114/10000 ( 81.1%) 191.5s
+[bucket-write] 10.59 GiB/13.08 GiB ( 80.9%) | files  8122/10000 ( 81.2%) 192.0s
+[bucket-write] 10.60 GiB/13.08 GiB ( 81.0%) | files  8130/10000 ( 81.3%) 192.5s
+[bucket-write] 10.63 GiB/13.08 GiB ( 81.3%) | files  8157/10000 ( 81.6%) 195.0s
+[bucket-write] 10.66 GiB/13.08 GiB ( 81.5%) | files  8178/10000 ( 81.8%) 195.5s
+[bucket-write] 10.68 GiB/13.08 GiB ( 81.7%) | files  8193/10000 ( 81.9%) 196.0s
+[bucket-write] 10.70 GiB/13.08 GiB ( 81.8%) | files  8208/10000 ( 82.1%) 197.5s
+[bucket-write] 10.70 GiB/13.08 GiB ( 81.8%) | files  8209/10000 ( 82.1%) 198.0s
+[bucket-write] 10.73 GiB/13.08 GiB ( 82.1%) | files  8234/10000 ( 82.3%) 200.0s
+[bucket-write] 10.77 GiB/13.08 GiB ( 82.3%) | files  8258/10000 ( 82.6%) 200.5s
+[bucket-write] 10.78 GiB/13.08 GiB ( 82.5%) | files  8272/10000 ( 82.7%) 201.0s
+[bucket-write] 10.79 GiB/13.08 GiB ( 82.5%) | files  8274/10000 ( 82.7%) 201.5s
+[bucket-write] 10.81 GiB/13.08 GiB ( 82.6%) | files  8290/10000 ( 82.9%) 205.0s
+[bucket-write] 10.85 GiB/13.08 GiB ( 83.0%) | files  8321/10000 ( 83.2%) 205.5s
+[bucket-write] 10.86 GiB/13.08 GiB ( 83.1%) | files  8332/10000 ( 83.3%) 206.0s
+[bucket-write] 10.87 GiB/13.08 GiB ( 83.1%) | files  8338/10000 ( 83.4%) 207.5s
+[bucket-write] 10.89 GiB/13.08 GiB ( 83.2%) | files  8348/10000 ( 83.5%) 208.0s
+[bucket-write] 10.91 GiB/13.08 GiB ( 83.4%) | files  8369/10000 ( 83.7%) 210.0s
+[bucket-write] 10.94 GiB/13.08 GiB ( 83.6%) | files  8389/10000 ( 83.9%) 210.5s
+[bucket-write] 10.96 GiB/13.08 GiB ( 83.8%) | files  8404/10000 ( 84.0%) 211.5s
+[bucket-write] 10.97 GiB/13.08 GiB ( 83.9%) | files  8412/10000 ( 84.1%) 212.0s
+[bucket-write] 10.98 GiB/13.08 GiB ( 84.0%) | files  8421/10000 ( 84.2%) 212.5s
+[bucket-write] 11.02 GiB/13.08 GiB ( 84.3%) | files  8450/10000 ( 84.5%) 215.0s
+[bucket-write] 11.05 GiB/13.08 GiB ( 84.5%) | files  8468/10000 ( 84.7%) 215.5s
+[bucket-write] 11.08 GiB/13.08 GiB ( 84.7%) | files  8496/10000 ( 85.0%) 216.0s
+[bucket-write] 11.11 GiB/13.08 GiB ( 84.9%) | files  8516/10000 ( 85.2%) 216.5s
+[bucket-write] 11.15 GiB/13.08 GiB ( 85.3%) | files  8547/10000 ( 85.5%) 217.0s
+[bucket-write] 11.18 GiB/13.08 GiB ( 85.5%) | files  8567/10000 ( 85.7%) 217.5s
+[bucket-write] 11.20 GiB/13.08 GiB ( 85.6%) | files  8580/10000 ( 85.8%) 218.1s
+[bucket-write] 11.22 GiB/13.08 GiB ( 85.8%) | files  8599/10000 ( 86.0%) 220.1s
+[bucket-write] 11.26 GiB/13.08 GiB ( 86.1%) | files  8628/10000 ( 86.3%) 220.6s
+[bucket-write] 11.28 GiB/13.08 GiB ( 86.2%) | files  8644/10000 ( 86.4%) 222.1s
+[bucket-write] 11.28 GiB/13.08 GiB ( 86.3%) | files  8645/10000 ( 86.5%) 223.1s
+[bucket-write] 11.30 GiB/13.08 GiB ( 86.4%) | files  8660/10000 ( 86.6%) 225.1s
+[bucket-write] 11.34 GiB/13.08 GiB ( 86.7%) | files  8688/10000 ( 86.9%) 225.6s
+[bucket-write] 11.34 GiB/13.08 GiB ( 86.7%) | files  8692/10000 ( 86.9%) 226.1s
+[bucket-write] 11.38 GiB/13.08 GiB ( 87.0%) | files  8718/10000 ( 87.2%) 226.6s
+[bucket-write] 11.42 GiB/13.08 GiB ( 87.3%) | files  8746/10000 ( 87.5%) 227.1s
+[bucket-write] 11.46 GiB/13.08 GiB ( 87.6%) | files  8778/10000 ( 87.8%) 227.6s
+[bucket-write] 11.48 GiB/13.08 GiB ( 87.8%) | files  8795/10000 ( 88.0%) 228.1s
+[bucket-write] 11.51 GiB/13.08 GiB ( 88.0%) | files  8815/10000 ( 88.2%) 229.6s
+[bucket-write] 11.55 GiB/13.08 GiB ( 88.3%) | files  8844/10000 ( 88.4%) 230.1s
+[bucket-write] 11.59 GiB/13.08 GiB ( 88.6%) | files  8876/10000 ( 88.8%) 230.6s
+[bucket-write] 11.62 GiB/13.08 GiB ( 88.9%) | files  8904/10000 ( 89.0%) 231.1s
+[bucket-write] 11.67 GiB/13.08 GiB ( 89.2%) | files  8935/10000 ( 89.3%) 231.6s
+[bucket-write] 11.69 GiB/13.08 GiB ( 89.3%) | files  8949/10000 ( 89.5%) 232.1s
+[bucket-write] 11.72 GiB/13.08 GiB ( 89.6%) | files  8978/10000 ( 89.8%) 232.6s
+[bucket-write] 11.74 GiB/13.08 GiB ( 89.8%) | files  8993/10000 ( 89.9%) 233.1s
+[bucket-write] 11.75 GiB/13.08 GiB ( 89.8%) | files  8999/10000 ( 90.0%) 234.6s
+[bucket-write] 11.79 GiB/13.08 GiB ( 90.2%) | files  9030/10000 ( 90.3%) 235.1s
+[bucket-write] 11.83 GiB/13.08 GiB ( 90.5%) | files  9062/10000 ( 90.6%) 235.6s
+[bucket-write] 11.87 GiB/13.08 GiB ( 90.8%) | files  9091/10000 ( 90.9%) 236.1s
+[bucket-write] 11.91 GiB/13.08 GiB ( 91.1%) | files  9122/10000 ( 91.2%) 236.6s
+[bucket-write] 11.95 GiB/13.08 GiB ( 91.4%) | files  9149/10000 ( 91.5%) 237.1s
+[bucket-write] 11.99 GiB/13.08 GiB ( 91.7%) | files  9180/10000 ( 91.8%) 237.6s
+[bucket-write] 12.01 GiB/13.08 GiB ( 91.9%) | files  9197/10000 ( 92.0%) 238.1s
+[bucket-write] 12.02 GiB/13.08 GiB ( 91.9%) | files  9198/10000 ( 92.0%) 239.6s
+[bucket-write] 12.06 GiB/13.08 GiB ( 92.2%) | files  9230/10000 ( 92.3%) 240.1s
+[bucket-write] 12.10 GiB/13.08 GiB ( 92.5%) | files  9262/10000 ( 92.6%) 240.6s
+[bucket-write] 12.13 GiB/13.08 GiB ( 92.8%) | files  9286/10000 ( 92.9%) 241.1s
+[bucket-write] 12.17 GiB/13.08 GiB ( 93.1%) | files  9315/10000 ( 93.2%) 241.6s
+[bucket-write] 12.21 GiB/13.08 GiB ( 93.4%) | files  9347/10000 ( 93.5%) 242.1s
+[bucket-write] 12.25 GiB/13.08 GiB ( 93.7%) | files  9377/10000 ( 93.8%) 242.6s
+[bucket-write] 12.27 GiB/13.08 GiB ( 93.8%) | files  9393/10000 ( 93.9%) 243.1s
+[bucket-write] 12.30 GiB/13.08 GiB ( 94.0%) | files  9409/10000 ( 94.1%) 244.1s
+[bucket-write] 12.34 GiB/13.08 GiB ( 94.3%) | files  9441/10000 ( 94.4%) 244.6s
+[bucket-write] 12.38 GiB/13.08 GiB ( 94.7%) | files  9474/10000 ( 94.7%) 245.1s
+[bucket-write] 12.42 GiB/13.08 GiB ( 95.0%) | files  9504/10000 ( 95.0%) 245.6s
+[bucket-write] 12.43 GiB/13.08 GiB ( 95.0%) | files  9509/10000 ( 95.1%) 246.1s
+[bucket-write] 12.45 GiB/13.08 GiB ( 95.2%) | files  9524/10000 ( 95.2%) 246.6s
+[bucket-write] 12.45 GiB/13.08 GiB ( 95.2%) | files  9525/10000 ( 95.2%) 247.1s
+[bucket-write] 12.47 GiB/13.08 GiB ( 95.3%) | files  9541/10000 ( 95.4%) 247.6s
+[bucket-write] 12.49 GiB/13.08 GiB ( 95.5%) | files  9557/10000 ( 95.6%) 248.1s
+[bucket-write] 12.51 GiB/13.08 GiB ( 95.7%) | files  9575/10000 ( 95.8%) 250.1s
+[bucket-write] 12.56 GiB/13.08 GiB ( 96.0%) | files  9606/10000 ( 96.1%) 250.6s
+[bucket-write] 12.59 GiB/13.08 GiB ( 96.3%) | files  9632/10000 ( 96.3%) 251.1s
+[bucket-write] 12.63 GiB/13.08 GiB ( 96.6%) | files  9664/10000 ( 96.6%) 251.6s
+[bucket-write] 12.66 GiB/13.08 GiB ( 96.8%) | files  9683/10000 ( 96.8%) 252.1s
+[bucket-write] 12.70 GiB/13.08 GiB ( 97.1%) | files  9714/10000 ( 97.1%) 252.6s
+[bucket-write] 12.71 GiB/13.08 GiB ( 97.2%) | files  9724/10000 ( 97.2%) 253.1s
+[bucket-write] 12.75 GiB/13.08 GiB ( 97.5%) | files  9751/10000 ( 97.5%) 255.1s
+[bucket-write] 12.78 GiB/13.08 GiB ( 97.7%) | files  9777/10000 ( 97.8%) 255.6s
+[bucket-write] 12.82 GiB/13.08 GiB ( 98.0%) | files  9805/10000 ( 98.0%) 256.1s
+[bucket-write] 12.86 GiB/13.08 GiB ( 98.3%) | files  9837/10000 ( 98.4%) 256.6s
+[bucket-write] 12.89 GiB/13.08 GiB ( 98.6%) | files  9860/10000 ( 98.6%) 257.1s
+[bucket-write] 12.93 GiB/13.08 GiB ( 98.8%) | files  9886/10000 ( 98.9%) 257.6s
+[bucket-write] 12.95 GiB/13.08 GiB ( 99.0%) | files  9902/10000 ( 99.0%) 258.1s
+[bucket-write] 12.97 GiB/13.08 GiB ( 99.2%) | files  9921/10000 ( 99.2%) 260.1s
+[bucket-write] 13.02 GiB/13.08 GiB ( 99.5%) | files  9953/10000 ( 99.5%) 260.6s
+[bucket-write] 13.04 GiB/13.08 GiB ( 99.7%) | files  9973/10000 ( 99.7%) 261.1s
+[bucket-write] 13.08 GiB/13.08 GiB (100.0%) | files 10000/10000 (100.0%) 261.6s
+[bucket size dist] buckets=4032 nonempty=4032  uncompressed bytes:
+  mean=3.95 MiB  p50=3.94  p90=4.34  p99=4.69  p999=5.05  max=5.96 MiB
+  largest-16-sum=0.08 GiB (worst-case co-resident bucket bytes; kmer_info RAM is a ~constant multiple of this)
+  max-bucket=6247009 bytes  total=15.56 GiB
+[bucket-write profile] (per-thread time, ns/threads -> wall-equiv):
+  seq_read     109.65s   (zlib gzip streaming + kseq parsing)
+  compute       62.70s   (ACGT scan + 2-bit + ntHash + minimizer + per-thread append)
+    scan2bit     1.67s   (ACGT-run scan + 2-bit only; helicase's domain)
+  flush         89.02s   (writer.flush total = lock + hashmap + spill)
+    lock_wait    1.76s
+    hashmap     60.70s
+    spill       25.47s   (sort+unique + write_super_kmer_packed + gzwrite)
+  counts: files=10000 records=7812708967 flushes=70586605 spills=578851 inserts=649296111
+[bucket-write] 261.603 s
+  [bucket-write peak RSS] 1.57 GiB (+1.56 GiB) [live in 10.50 MiB -> out 1.60 GiB]
+  [bucket-write ctx-switch] voluntary 19909454  involuntary 49590
+  bucket bytes written: 13376991603 (compressed; 16705028032 uncompressed)
+[bucket-process]    0/4032 (  0.0%) 0.0s
+[bucket-process]   16/4032 (  0.4%) 0.5s
+[bucket-process]   32/4032 (  0.8%) 1.0s
+[bucket-process]   59/4032 (  1.5%) 1.5s
+[bucket-process]   80/4032 (  2.0%) 2.0s
+[bucket-process]   97/4032 (  2.4%) 2.5s
+[bucket-process]  122/4032 (  3.0%) 3.0s
+[bucket-process]  144/4032 (  3.6%) 3.5s
+[bucket-process]  163/4032 (  4.0%) 4.0s
+[bucket-process]  189/4032 (  4.7%) 4.5s
+[bucket-process]  208/4032 (  5.2%) 5.0s
+[bucket-process]  232/4032 (  5.8%) 5.5s
+[bucket-process]  255/4032 (  6.3%) 6.0s
+[bucket-process]  272/4032 (  6.7%) 6.5s
+[bucket-process]  298/4032 (  7.4%) 7.0s
+[bucket-process]  319/4032 (  7.9%) 7.5s
+[bucket-process]  342/4032 (  8.5%) 8.0s
+[bucket-process]  365/4032 (  9.1%) 8.5s
+[bucket-process]  385/4032 (  9.5%) 9.0s
+[bucket-process]  404/4032 ( 10.0%) 9.5s
+[bucket-process]  428/4032 ( 10.6%) 10.0s
+[bucket-process]  449/4032 ( 11.1%) 10.5s
+[bucket-process]  472/4032 ( 11.7%) 11.0s
+[bucket-process]  496/4032 ( 12.3%) 11.5s
+[bucket-process]  516/4032 ( 12.8%) 12.0s
+[bucket-process]  538/4032 ( 13.3%) 12.5s
+[bucket-process]  560/4032 ( 13.9%) 13.0s
+[bucket-process]  580/4032 ( 14.4%) 13.5s
+[bucket-process]  604/4032 ( 15.0%) 14.0s
+[bucket-process]  625/4032 ( 15.5%) 14.5s
+[bucket-process]  647/4032 ( 16.0%) 15.0s
+[bucket-process]  669/4032 ( 16.6%) 15.5s
+[bucket-process]  689/4032 ( 17.1%) 16.0s
+[bucket-process]  714/4032 ( 17.7%) 16.5s
+[bucket-process]  734/4032 ( 18.2%) 17.0s
+[bucket-process]  755/4032 ( 18.7%) 17.5s
+[bucket-process]  778/4032 ( 19.3%) 18.0s
+[bucket-process]  801/4032 ( 19.9%) 18.5s
+[bucket-process]  822/4032 ( 20.4%) 19.0s
+[bucket-process]  845/4032 ( 21.0%) 19.5s
+[bucket-process]  866/4032 ( 21.5%) 20.0s
+[bucket-process]  885/4032 ( 21.9%) 20.5s
+[bucket-process]  909/4032 ( 22.5%) 21.0s
+[bucket-process]  931/4032 ( 23.1%) 21.5s
+[bucket-process]  952/4032 ( 23.6%) 22.0s
+[bucket-process]  975/4032 ( 24.2%) 22.5s
+[bucket-process]  995/4032 ( 24.7%) 23.0s
+[bucket-process] 1020/4032 ( 25.3%) 23.5s
+[bucket-process] 1043/4032 ( 25.9%) 24.0s
+[bucket-process] 1062/4032 ( 26.3%) 24.5s
+[bucket-process] 1086/4032 ( 26.9%) 25.0s
+[bucket-process] 1105/4032 ( 27.4%) 25.5s
+[bucket-process] 1129/4032 ( 28.0%) 26.0s
+[bucket-process] 1150/4032 ( 28.5%) 26.5s
+[bucket-process] 1171/4032 ( 29.0%) 27.0s
+[bucket-process] 1195/4032 ( 29.6%) 27.5s
+[bucket-process] 1215/4032 ( 30.1%) 28.0s
+[bucket-process] 1238/4032 ( 30.7%) 28.5s
+[bucket-process] 1259/4032 ( 31.2%) 29.0s
+[bucket-process] 1282/4032 ( 31.8%) 29.5s
+[bucket-process] 1303/4032 ( 32.3%) 30.0s
+[bucket-process] 1325/4032 ( 32.9%) 30.5s
+[bucket-process] 1348/4032 ( 33.4%) 31.0s
+[bucket-process] 1368/4032 ( 33.9%) 31.5s
+[bucket-process] 1393/4032 ( 34.5%) 32.0s
+[bucket-process] 1414/4032 ( 35.1%) 32.5s
+[bucket-process] 1437/4032 ( 35.6%) 33.0s
+[bucket-process] 1455/4032 ( 36.1%) 33.5s
+[bucket-process] 1480/4032 ( 36.7%) 34.0s
+[bucket-process] 1502/4032 ( 37.3%) 34.5s
+[bucket-process] 1525/4032 ( 37.8%) 35.0s
+[bucket-process] 1544/4032 ( 38.3%) 35.5s
+[bucket-process] 1568/4032 ( 38.9%) 36.0s
+[bucket-process] 1589/4032 ( 39.4%) 36.5s
+[bucket-process] 1611/4032 ( 40.0%) 37.0s
+[bucket-process] 1635/4032 ( 40.6%) 37.5s
+[bucket-process] 1653/4032 ( 41.0%) 38.0s
+[bucket-process] 1670/4032 ( 41.4%) 38.5s
+[bucket-process] 1698/4032 ( 42.1%) 39.0s
+[bucket-process] 1717/4032 ( 42.6%) 39.5s
+[bucket-process] 1739/4032 ( 43.1%) 40.0s
+[bucket-process] 1763/4032 ( 43.7%) 40.5s
+[bucket-process] 1783/4032 ( 44.2%) 41.0s
+[bucket-process] 1807/4032 ( 44.8%) 41.5s
+[bucket-process] 1830/4032 ( 45.4%) 42.0s
+[bucket-process] 1850/4032 ( 45.9%) 42.5s
+[bucket-process] 1874/4032 ( 46.5%) 43.0s
+[bucket-process] 1895/4032 ( 47.0%) 43.5s
+[bucket-process] 1917/4032 ( 47.5%) 44.0s
+[bucket-process] 1938/4032 ( 48.1%) 44.5s
+[bucket-process] 1960/4032 ( 48.6%) 45.0s
+[bucket-process] 1982/4032 ( 49.2%) 45.5s
+[bucket-process] 2006/4032 ( 49.8%) 46.0s
+[bucket-process] 2026/4032 ( 50.2%) 46.5s
+[bucket-process] 2047/4032 ( 50.8%) 47.0s
+[bucket-process] 2071/4032 ( 51.4%) 47.5s
+[bucket-process] 2094/4032 ( 51.9%) 48.0s
+[bucket-process] 2113/4032 ( 52.4%) 48.5s
+[bucket-process] 2136/4032 ( 53.0%) 49.0s
+[bucket-process] 2159/4032 ( 53.5%) 49.5s
+[bucket-process] 2179/4032 ( 54.0%) 50.0s
+[bucket-process] 2202/4032 ( 54.6%) 50.5s
+[bucket-process] 2225/4032 ( 55.2%) 51.0s
+[bucket-process] 2244/4032 ( 55.7%) 51.5s
+[bucket-process] 2269/4032 ( 56.3%) 52.0s
+[bucket-process] 2290/4032 ( 56.8%) 52.5s
+[bucket-process] 2311/4032 ( 57.3%) 53.0s
+[bucket-process] 2334/4032 ( 57.9%) 53.5s
+[bucket-process] 2355/4032 ( 58.4%) 54.0s
+[bucket-process] 2376/4032 ( 58.9%) 54.5s
+[bucket-process] 2399/4032 ( 59.5%) 55.0s
+[bucket-process] 2421/4032 ( 60.0%) 55.5s
+[bucket-process] 2445/4032 ( 60.6%) 56.0s
+[bucket-process] 2465/4032 ( 61.1%) 56.5s
+[bucket-process] 2488/4032 ( 61.7%) 57.0s
+[bucket-process] 2510/4032 ( 62.3%) 57.5s
+[bucket-process] 2533/4032 ( 62.8%) 58.0s
+[bucket-process] 2555/4032 ( 63.4%) 58.5s
+[bucket-process] 2576/4032 ( 63.9%) 59.0s
+[bucket-process] 2599/4032 ( 64.5%) 59.5s
+[bucket-process] 2620/4032 ( 65.0%) 60.0s
+[bucket-process] 2640/4032 ( 65.5%) 60.5s
+[bucket-process] 2664/4032 ( 66.1%) 61.0s
+[bucket-process] 2686/4032 ( 66.6%) 61.5s
+[bucket-process] 2708/4032 ( 67.2%) 62.0s
+[bucket-process] 2729/4032 ( 67.7%) 62.5s
+[bucket-process] 2750/4032 ( 68.2%) 63.0s
+[bucket-process] 2775/4032 ( 68.8%) 63.5s
+[bucket-process] 2795/4032 ( 69.3%) 64.0s
+[bucket-process] 2815/4032 ( 69.8%) 64.5s
+[bucket-process] 2841/4032 ( 70.5%) 65.0s
+[bucket-process] 2860/4032 ( 70.9%) 65.5s
+[bucket-process] 2883/4032 ( 71.5%) 66.0s
+[bucket-process] 2906/4032 ( 72.1%) 66.5s
+[bucket-process] 2926/4032 ( 72.6%) 67.0s
+[bucket-process] 2952/4032 ( 73.2%) 67.5s
+[bucket-process] 2970/4032 ( 73.7%) 68.0s
+[bucket-process] 2994/4032 ( 74.3%) 68.5s
+[bucket-process] 3017/4032 ( 74.8%) 69.0s
+[bucket-process] 3038/4032 ( 75.3%) 69.5s
+[bucket-process] 3060/4032 ( 75.9%) 70.0s
+[bucket-process] 3082/4032 ( 76.4%) 70.5s
+[bucket-process] 3106/4032 ( 77.0%) 71.0s
+[bucket-process] 3127/4032 ( 77.6%) 71.5s
+[bucket-process] 3149/4032 ( 78.1%) 72.0s
+[bucket-process] 3170/4032 ( 78.6%) 72.5s
+[bucket-process] 3194/4032 ( 79.2%) 73.0s
+[bucket-process] 3216/4032 ( 79.8%) 73.5s
+[bucket-process] 3236/4032 ( 80.3%) 74.0s
+[bucket-process] 3260/4032 ( 80.9%) 74.5s
+[bucket-process] 3281/4032 ( 81.4%) 75.0s
+[bucket-process] 3302/4032 ( 81.9%) 75.5s
+[bucket-process] 3324/4032 ( 82.4%) 76.0s
+[bucket-process] 3344/4032 ( 82.9%) 76.5s
+[bucket-process] 3370/4032 ( 83.6%) 77.0s
+[bucket-process] 3389/4032 ( 84.1%) 77.5s
+[bucket-process] 3412/4032 ( 84.6%) 78.0s
+[bucket-process] 3436/4032 ( 85.2%) 78.5s
+[bucket-process] 3456/4032 ( 85.7%) 79.0s
+[bucket-process] 3480/4032 ( 86.3%) 79.5s
+[bucket-process] 3502/4032 ( 86.9%) 80.0s
+[bucket-process] 3522/4032 ( 87.4%) 80.5s
+[bucket-process] 3548/4032 ( 88.0%) 81.0s
+[bucket-process] 3569/4032 ( 88.5%) 81.5s
+[bucket-process] 3588/4032 ( 89.0%) 82.0s
+[bucket-process] 3613/4032 ( 89.6%) 82.5s
+[bucket-process] 3635/4032 ( 90.2%) 83.0s
+[bucket-process] 3655/4032 ( 90.6%) 83.5s
+[bucket-process] 3680/4032 ( 91.3%) 84.0s
+[bucket-process] 3701/4032 ( 91.8%) 84.5s
+[bucket-process] 3721/4032 ( 92.3%) 85.0s
+[bucket-process] 3744/4032 ( 92.9%) 85.5s
+[bucket-process] 3765/4032 ( 93.4%) 86.0s
+[bucket-process] 3787/4032 ( 93.9%) 86.5s
+[bucket-process] 3808/4032 ( 94.4%) 87.0s
+[bucket-process] 3831/4032 ( 95.0%) 87.5s
+[bucket-process] 3856/4032 ( 95.6%) 88.0s
+[bucket-process] 3875/4032 ( 96.1%) 88.5s
+[bucket-process] 3894/4032 ( 96.6%) 89.0s
+[bucket-process] 3919/4032 ( 97.2%) 89.5s
+[bucket-process] 3940/4032 ( 97.7%) 90.0s
+[bucket-process] 3965/4032 ( 98.3%) 90.5s
+[bucket-process] 3986/4032 ( 98.9%) 91.0s
+[bucket-process] 4007/4032 ( 99.4%) 91.5s
+[bucket-process] 4031/4032 (100.0%) 92.0s
+[bucket-process] 4032/4032 (100.0%) 92.5s
+[bucket-process profile] (per-thread time, ns/threads -> wall-equiv):
+  load          13.40s   (bucket_reader + LZ4 + record intern + kmer hashmap roll)
+  resolve       68.42s   (rsid -> local cid; record_sets.at + local_dict.intern)
+  walk           1.46s   (classify_left_end + extend_and_emit)
+  pre_decode     2.80s   (local_dict.at, lock-free)
+  pre_hash       4.15s   (wyhash + fnv1a on decoded class, lock-free)
+  merge_wait     0.00s   (waiting on global_mu)
+  merge          1.24s   (global_dict.intern_with_hashes under global_mu)
+  counts: buckets=4032 records=649296111 kmers=4743820664 local_classes=14118222 unitigs=23267631
+  bucket fragments: 23267631
+  distinct color sets: 3315149
+  color-sets-dedup-map: ~121.40 MiB resident / 8.00 GiB budget (within -> no spill)
+[bucket-process] 92.513 s
+  [bucket-process peak RSS] 1.57 GiB (+0) [live in 21.44 MiB -> out 688.42 MiB]
+  [bucket-process ctx-switch] voluntary 80186  involuntary 4610
+  stitch buckets: 64, threads: 16
+[stitch]        0/23267631 (  0.0%) 0.0s
+[stitch]  5936545/23267631 ( 25.5%) 0.5s
+[stitch]  9979080/23267631 ( 42.9%) 1.0s
+[stitch] 13583263/23267631 ( 58.4%) 1.5s
+[stitch] 19731954/23267631 ( 84.8%) 2.0s
+[stitch] 22858674/23267631 ( 98.2%) 2.5s
+[stitch] 23267631/23267631 (100.0%) 3.0s
+  [stitch] round 0: joined=6641026, 1.9446s
+  [stitch] round 1: joined=4261415, 1.24516s
+  [stitch] round 2: joined=2869616, 0.737552s
+  [stitch] round 3: joined=1772108, 0.391389s
+  [stitch] round 4: joined=856648, 0.217189s
+  [stitch] round 5: joined=429921, 0.132158s
+  [stitch] round 6: joined=257977, 0.0900365s
+  [stitch] round 7: joined=167984, 0.0645315s
+  [stitch] round 8: joined=113241, 0.0489342s
+  [stitch] round 9: joined=77334, 0.0362955s
+  [stitch] round 10: joined=52921, 0.0281782s
+  [stitch] round 11: joined=36832, 0.0221672s
+  [stitch] round 12: joined=25359, 0.0173261s
+  [stitch] round 13: joined=17626, 0.0137521s
+  [stitch] round 14: joined=12070, 0.0109052s
+  [stitch] round 15: joined=8184, 0.00902057s
+  [stitch] round 16: joined=5478, 0.00723218s
+  [stitch] round 17: joined=3666, 0.00632424s
+  [stitch] round 18: joined=2415, 0.00535541s
+  [stitch] round 19: joined=1599, 0.00457409s
+  [stitch] round 20: joined=1031, 0.00397161s
+  [stitch] round 21: joined=671, 0.00369402s
+  [stitch] round 22: joined=427, 0.00322518s
+  [stitch] round 23: joined=278, 0.00288791s
+  [stitch] round 24: joined=170, 0.00269352s
+  [stitch] round 25: joined=120, 0.00246758s
+  [stitch] round 26: joined=84, 0.00236669s
+  [stitch] round 27: joined=62, 0.00187357s
+  [stitch] round 28: joined=36, 0.0015177s
+  [stitch] round 29: joined=21, 0.00141267s
+  [stitch] round 30: joined=13, 0.00126231s
+  [stitch] round 31: joined=6, 0.00121902s
+  [stitch] round 32: joined=1, 0.000981233s
+  [stitch] round 33: joined=0, 0.00078613s
+  [stitch] 34 rounds, 5.06396s total (4.53589s in rounds 0-4)
+[stitch] 23267631/23267631 (100.0%) 8.0s
+  unitigs after stitching: 5789832
+[stitch] 8.00562 s
+  [stitch peak RSS] 1.85 GiB (+285.88 MiB) [live in 20.22 MiB -> out 1.29 GiB]
+  [stitch ctx-switch] voluntary 1875066  involuntary 2372
+  [emit-fasta] 16 buckets (16 spilled to disk, rest read from RAM), cid-sort RAM cap 1.60 GiB
+[emit fasta] 1.51298 s
+  [emit-fasta peak RSS] 1.85 GiB (+0) [live in 304.09 MiB -> out 305.50 MiB]
+  [emit-fasta ctx-switch] voluntary 60  involuntary 19
+  num_color_sets = 3315149
+  num_total_integers = 13741737095
+  total bits for ints  = 14149932990
+  total bits for offs  = 48417392
+[emit color_sets] 0.0420924 s
+  [emit-colors peak RSS] 1.85 GiB (+0) [live in 305.50 MiB -> out 305.62 MiB]
+  [emit-colors ctx-switch] voluntary 2  involuntary 1
+[removing tmp files] 0.00233778 s
+[peak resident memory] 1.85 GiB  (within budget of 16.00 GiB)
+done. wrote /mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/SE-10K.fur.fa, /mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/SE-10K.fur.u2c, /mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/SE-10K.fur.color_sets, and /mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/SE-10K.fur.metadata.txt
+[total construction time] 365.201 s
+** step 1. build colored compacted dBG. took 365 seconds / 6.08333 minutes
+2026-12-24 12:15:30: step 2. copy color sets
+** step 2. copy color sets took 0 seconds / 0 minutes
+2026-12-24 12:15:30: step 3. write filenames
+** step 3. write filenames took 0 seconds / 0 minutes
+2026-12-24 12:15:30: step 4. copy u2c and build rank1_index
+m_u2c.num_bits() 5789832
+m_u2c_rank1_index.num_ones() 3315149
+** step 4. copy u2c and build rank1_index took 0 seconds / 0 minutes
+2026-12-24 12:15:30: step 5. build SSHash
+k = 31, m = 20, seed = 1, num_threads = 16, ram_limit_in_GiB = 8, lambda = 5, weighted = false, verbose = true, tmp_dirname = '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir'
+reading file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/SE-10K.fur.fa'...
+read 1000000 sequences, 70384905 bases, 40384905 kmers
+read 2000000 sequences, 138124183 bases, 78124183 kmers
+read 3000000 sequences, 183094611 bases, 93094611 kmers
+read 4000000 sequences, 221259083 bases, 101259083 kmers
+read 5000000 sequences, 256171902 bases, 106171902 kmers
+read 5789832 sequences, 282232741 bases, 108537781 kmers
+num_kmers 108537781
+cost: 2.0 + 3.20064 [bits/kmer]
+max string length = 185992
+num bits per_absolute_offset = 29
+num bits per_relative_offset = 18
+num bits per_string_id = 23
+=== step 1 (encode strings): 0.335396 [sec] (3.09013 [ns/kmer])
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.0.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.1.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.2.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.3.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.4.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.5.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.6.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.7.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.8.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.9.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.10.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.11.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.12.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.13.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.14.bin'...
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.15.bin'...
+=== step 2 (compute minimizer tuples): 0.249065 [sec] (2.29473 [ns/kmer])
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.bin'
+=== step 3 (merging minimizer tuples): 1.10391 [sec] (10.1707 [ns/kmer])
+num_minimizers = 13745722
+num_minimizer_positions = 21530179
+building minimizers MPHF with 16 threads and 5 partitions (avg. partition size = 3000000)...
+=== step 4 (build mphf): 0.73809 [sec] (6.8003 [ns/kmer])
+saving to file '/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/sshash.tmp.run_1798110930970776098.minimizers.0.bin'...
+=== step 5 (replacing minimizer values with MPHF hashes): 0.641718 [sec] (5.91239 [ns/kmer])
+=== step 6 (merging minimizers tuples): 1.65991 [sec] (15.2934 [ns/kmer])
+num_bits_per_offset = 29
+max_list_id = 737809
+bits_for_list_id = 20
+num_bits_for_control = 30
+num_buckets_larger_than_1_not_in_skew_index 2229480/13745722 (16.2194%)
+num_buckets_in_skew_index 621/13745722 (0.00451777%)
+max_bucket_size 13076
+log2_max_bucket_size 14
+num_partitions in skew index 8
+num_minimizer_positions_of_buckets_larger_than_1 9883457/21530179 (45.9051%)
+num_minimizer_positions_of_buckets_in_skew_index 131101/21530179 (0.608917%)
+=== step 7.1 (build sparse index): 0.408996 [sec] (3.76824 [ns/kmer])
+  partition = 0: num kmers in buckets of size > 64 and <= 128: 109392
+  partition = 1: num kmers in buckets of size > 128 and <= 256: 70392
+  partition = 2: num kmers in buckets of size > 256 and <= 512: 40864
+  partition = 3: num kmers in buckets of size > 512 and <= 1024: 23992
+  partition = 4: num kmers in buckets of size > 1024 and <= 2048: 21667
+  partition = 5: num kmers in buckets of size > 2048 and <= 4096: 25419
+  partition = 6: num kmers in buckets of size > 4096 and <= 8192: 0
+  partition = 7: num kmers in buckets of size > 8192 and <= 13076: 65446
+num kmers in skew index = 357172 (0.329076%)
+  lower = 64; upper = 128; num_bits_per_pos = 7; num_kmers_in_partition = 109392
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 109392)...
+    built mphs[0] for 109392 kmers; bits/key = 2.43542
+    built positions[0] for 109392 kmers; bits/key = 7.00307
+  lower = 128; upper = 256; num_bits_per_pos = 8; num_kmers_in_partition = 70392
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 70392)...
+    built mphs[1] for 70392 kmers; bits/key = 2.44596
+    built positions[1] for 70392 kmers; bits/key = 8.00455
+  lower = 256; upper = 512; num_bits_per_pos = 9; num_kmers_in_partition = 40864
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 40864)...
+    built mphs[2] for 40864 kmers; bits/key = 2.46907
+    built positions[2] for 40864 kmers; bits/key = 9.00861
+  lower = 512; upper = 1024; num_bits_per_pos = 10; num_kmers_in_partition = 23992
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 23992)...
+    built mphs[3] for 23992 kmers; bits/key = 2.50217
+    built positions[3] for 23992 kmers; bits/key = 10.014
+  lower = 1024; upper = 2048; num_bits_per_pos = 11; num_kmers_in_partition = 21667
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 21667)...
+    built mphs[4] for 21667 kmers; bits/key = 2.51368
+    built positions[4] for 21667 kmers; bits/key = 11.0177
+  lower = 2048; upper = 4096; num_bits_per_pos = 12; num_kmers_in_partition = 25419
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 25419)...
+    built mphs[5] for 25419 kmers; bits/key = 2.49955
+    built positions[5] for 25419 kmers; bits/key = 12.0149
+  lower = 4096; upper = 8192; num_bits_per_pos = 13; num_kmers_in_partition = 0
+  lower = 8192; upper = 13076; num_bits_per_pos = 14; num_kmers_in_partition = 65446
+    building MPHF with 16 threads and 1 partitions (avg. partition size = 65446)...
+    built mphs[7] for 65446 kmers; bits/key = 2.44941
+    built positions[7] for 65446 kmers; bits/key = 14.0056
+=== step 7.2 (build skew index): 0.184514 [sec] (1.7 [ns/kmer])
+=== bucket statistics (less) === 
+buckets with 1 minimizer positions = 83.776%
+buckets with 2 minimizer positions = 4.43992%
+buckets with 3 minimizer positions = 5.36755%
+buckets with 4 minimizer positions = 1.33681%
+buckets with 5 minimizer positions = 1.61613%
+buckets with 6 minimizer positions = 0.656873%
+buckets with 7 minimizer positions = 0.723723%
+buckets with 8 minimizer positions = 0.401827%
+buckets with 9 minimizer positions = 0.398524%
+buckets with 10 minimizer positions = 0.262234%
+buckets with 11 minimizer positions = 0.234378%
+buckets with 12 minimizer positions = 0.168853%
+buckets with 13 minimizer positions = 0.137163%
+buckets with 14 minimizer positions = 0.105276%
+buckets with 15 minimizer positions = 0.0816763%
+buckets with 16 minimizer positions = 0.0622594%
+max_bucket_size = 13076
+=== step 7 (build sparse and skew index): 0.62136 [sec] (5.72483 [ns/kmer])
+=== total time: 5.34944 [sec] (49.2865 [ns/kmer])
+total index size: 174387228 [B] -- 174.387 [MB]
+SPACE BREAKDOWN:
+  mphf: 0.384479 [bits/kmer] (3.03589 [bits/key]) -- 2.99122%
+  strings_offsets: 0.753891 [bits/kmer] -- 5.86522%
+  control_codewords: 3.79934 [bits/kmer] -- 29.5586%
+  mid_load_buckets: 2.64075 [bits/kmer] -- 20.5448%
+  begin_buckets_of_size: 1.97535e-05 [bits/kmer] -- 0.000153681%
+  strings: 5.20064 [bits/kmer] -- 40.4607%
+  skew_index: 0.0744394 [bits/kmer] -- 0.579134%
+  weights: 1.35621e-05 [bits/kmer] -- 0.000105512%
+  --------------
+  total: 12.8536 [bits/kmer]
+{"input_filename": "/mnt/hd1/fulgor-benchmark-24-12-2026/SE-10K/tmp_dir/SE-10K.fur.fa", "k": "31", "m": "20", "seed": "1", "num_threads": "16", "step 1 (encode strings)": "335396", "step 2 (compute minimizer tuples)": "249065", "step 3 (merging minimizer tuples)": "1103907", "step 4 (build mphf)": "738090", "step 5 (replacing minimizer values with MPHF hashes)": "641718", "step 6 (merging minimizers tuples)": "1659907", "step 7.1 (build sparse index)": "408996", "step 7.2 (build skew index)": "184514", "step 7 (build sparse and skew index)": "621360", "total_build_time_in_microsec": "5349443", "index_size_in_bytes": "174387228", "num_kmers": "108537781"}
+** step 5. build SSHash took 5 seconds / 0.0833333 minutes
+2026-12-24 12:15:36: Index stored at /mnt/hd1/fulgor-benchmark-24-12-2026/indexes/SE-10K.fur
+** Building the index took 370 seconds / 6.16667 minutes
+---------- Build Report ----------
+Index built at: /mnt/hd1/fulgor-benchmark-24-12-2026/indexes/SE-10K.fur
+Check correctness by using the tool "check -i /mnt/hd1/fulgor-benchmark-24-12-2026/indexes/SE-10K.fur -q 0.01 -p 0.01 --verbose"
+----------------------------------
+
+--- Execution Breakdown ---
+Building the index                     :      370 s |     6.17 m
+step 1. build colored compacted dBG.   :      365 s |     6.08 m
+step 2. copy color sets                :        0 s |     0.00 m
+step 3. write filenames                :        0 s |     0.00 m
+step 4. copy u2c and build rank1_index :        0 s |     0.00 m
+step 5. build SSHash                   :        5 s |     0.08 m

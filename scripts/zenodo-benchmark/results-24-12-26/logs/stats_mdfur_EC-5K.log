@@ -1,0 +1,24 @@
+stats -i /mnt/hd1/fulgor-benchmark-24-12-2026/indexes/EC-5K.mdfur 
+warning: --mmap is not supported for meta-differential indexes; loading into RAM instead
+2026-12-24 13:49:06: *** START: loading the index
+2026-12-24 13:49:06: *** DONE: loading the index
+Total index size:                          446116561 B / 0.446 GB
+SPACE BREAKDOWN:
+  dBG (SSHash):                            223164132 B / 0.223 GB ( 50.02%)
+  Color sets:                              221435174 B / 0.221 GB ( 49.64%)
+  Other:                                     1517252 B / 0.002 GB (  0.34%)
+    Map from unitig_id to color_set_id:      1192232 B / 0.001 GB (  0.27%)
+    filenames:                                325020 B / 0.000 GB (  0.07%)
+Color id range 0..4999
+Number of distinct color sets: 4718601
+Number of ints in distinct color sets: 6415423290 (0.276129 bits/int)
+k: 31
+m: 20 (minimizer length used in SSHash)
+Number of kmers in dBG: 135625899 (13.1635 bits/kmer)
+Number of unitigs in dBG: 7629924
+Color sets statistics:
+  Number of partitions: 11
+  Number of partition sets: 1977
+  partial color sets: 128567056 bytes (58.0608%)
+  meta color sets: 92867918 bytes (41.9391%)
+  other: 184 bytes (8.30943e-05%)

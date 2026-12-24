@@ -1,0 +1,30 @@
+stats -i /mnt/hd1/fulgor-benchmark-24-12-2026/indexes/EC-10K.fur 
+2026-12-24 14:12:13: *** START: memory mapping the index
+2026-12-24 14:12:13: *** DONE: memory mapping the index
+Total index size:                          4390631286 B / 4.391 GB
+SPACE BREAKDOWN:
+  dBG (SSHash):                             317866370 B / 0.318 GB (  7.24%)
+  Color sets:                              4070361232 B / 4.070 GB ( 92.71%)
+  Other:                                      2403681 B / 0.002 GB (  0.05%)
+    Map from unitig_id to color_set_id:       1743784 B / 0.002 GB (  0.04%)
+    filenames:                                 659897 B / 0.001 GB (  0.02%)
+Color id range 0..9999
+Number of distinct color sets: 7013410
+Number of ints in distinct color sets: 17092501120 (1.9051 bits/int)
+k: 31
+m: 20 (minimizer length used in SSHash)
+Number of kmers in dBG: 189961039 (13.3866 bits/kmer)
+Number of unitigs in dBG: 11159888
+Color sets space breakdown:
+  #color_sets of size > 0 and <= 1000: 3690060 (52.614349%) -- #ints: 737374808 (4.314025%) -- bits/int: 7.422600 (16.808207%)
+  #color_sets of size > 1000 and <= 2000: 658163 (9.384351%) -- #ints: 951691347 (5.567888%) -- bits/int: 4.994427 (14.596840%)
+  #color_sets of size > 2000 and <= 3000: 458249 (6.533897%) -- #ints: 1135302178 (6.642107%) -- bits/int: 3.899112 (13.594218%)
+  #color_sets of size > 3000 and <= 4000: 443186 (6.319123%) -- #ints: 1534779462 (8.979256%) -- bits/int: 2.892818 (13.634654%)
+  #color_sets of size > 4000 and <= 5000: 320361 (4.567835%) -- #ints: 1434386361 (8.391904%) -- bits/int: 2.237655 (9.856810%)
+  #color_sets of size > 5000 and <= 6000: 288880 (4.118966%) -- #ints: 1586442092 (9.281509%) -- bits/int: 1.824390 (8.888304%)
+  #color_sets of size > 6000 and <= 7000: 240581 (3.430300%) -- #ints: 1554153609 (9.092605%) -- bits/int: 1.550928 (7.402233%)
+  #color_sets of size > 7000 and <= 8000: 179755 (2.563019%) -- #ints: 1350189161 (7.899307%) -- bits/int: 1.291391 (5.354631%)
+  #color_sets of size > 8000 and <= 9000: 232990 (3.322064%) -- #ints: 1993483415 (11.662912%) -- bits/int: 0.843871 (5.166136%)
+  #color_sets of size > 9000 and <= 10000: 501185 (7.146096%) -- #ints: 4814698687 (28.168485%) -- bits/int: 0.296332 (4.381516%)
+  colors: 1.89907 bits/int
+  offsets: 12880668 B / 0.0128807 GB -- 14.6926 bits/int

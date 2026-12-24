@@ -1,0 +1,40 @@
+pseudoalign -i /mnt/hd1/fulgor-benchmark-24-12-2026/indexes/EC-5K.fur -q /mnt/hd1/zenodo/SRR1928200_1.1M.fastq.gz -o /dev/null --format binary -t 16 -r 0.8 --verbose 
+
+---------------------------------
+[Index]      /mnt/hd1/fulgor-benchmark-24-12-2026/indexes/EC-5K.fur
+[Queries]    /mnt/hd1/zenodo/SRR1928200_1.1M.fastq.gz
+[Output]     /dev/null
+[Algorithm]  threshold-union (threshold = 0.800000)
+---------------------------------
+
+2026-12-24 16:24:28: *** START: loading the index
+2026-12-24 16:24:28: *** DONE: loading the index
+2026-12-24 16:24:28: performing queries from file '/mnt/hd1/zenodo/SRR1928200_1.1M.fastq.gz'...
+2026-12-24 16:24:28: *** START: pseudoalignment
+2026-12-24 16:24:37: *** DONE: pseudoalignment
+processed 1000000 reads
+elapsed = 9052 millisec / 9.052 sec / 0.150867 min / 9.052 musec/read
+num_mapped_reads 997819/1000000 (99.7819%)
+	Command being timed: "/home/gpibiri/fulgor/build/fulgor pseudoalign -i /mnt/hd1/fulgor-benchmark-24-12-2026/indexes/EC-5K.fur -q /mnt/hd1/zenodo/SRR1928200_1.1M.fastq.gz -o /dev/null --format binary -t 16 -r 0.8 --verbose"
+	User time (seconds): 135.10
+	System time (seconds): 1.09
+	Percent of CPU this job got: 1369%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.94
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1749064
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 445067
+	Voluntary context switches: 17410
+	Involuntary context switches: 406
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

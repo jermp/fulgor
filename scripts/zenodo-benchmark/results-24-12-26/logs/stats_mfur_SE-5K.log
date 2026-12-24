@@ -1,0 +1,26 @@
+stats -i /mnt/hd1/fulgor-benchmark-24-12-2026/indexes/SE-5K.mfur 
+2026-12-24 12:09:23: *** START: memory mapping the index
+2026-12-24 12:09:23: *** DONE: memory mapping the index
+Total index size:                          318210094 B / 0.318 GB
+SPACE BREAKDOWN:
+  dBG (SSHash):                            139671451 B / 0.140 GB ( 43.89%)
+  Color sets:                              177473780 B / 0.177 GB ( 55.77%)
+  Other:                                     1064860 B / 0.001 GB (  0.33%)
+    Map from unitig_id to color_set_id:       741000 B / 0.001 GB (  0.23%)
+    filenames:                                323860 B / 0.000 GB (  0.10%)
+Color id range 0..4999
+Number of distinct color sets: 2700560
+Number of ints in distinct color sets: 5876160981 (0.241619 bits/int)
+k: 31
+m: 20 (minimizer length used in SSHash)
+Number of kmers in dBG: 87936065 (12.7066 bits/kmer)
+Number of unitigs in dBG: 4742083
+Color sets statistics:
+  Number of partitions: 11
+  num_partial_color_sets_very_dense = 1179911 / 2622424 (44.9931%)
+  num_partial_color_sets_dense = 396748 / 2622424 (15.1291%)
+  num_partial_color_sets_sparse = 1045765 / 2622424 (39.8778%)
+  partial colors: 111465142 bytes (62.8065%)
+  meta colors: 66008522 bytes (37.1934%)
+  other: 104 bytes (5.86002e-05%)
+

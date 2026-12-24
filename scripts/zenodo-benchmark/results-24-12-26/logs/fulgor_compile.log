@@ -1,0 +1,5 @@
+[ 13%] Built target lz4_static
+[ 60%] Built target sshash_static
+[ 73%] Built target cdbg-build
+[ 86%] Built target test_stitch
+[100%] Built target fulgor

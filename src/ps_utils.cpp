@@ -283,8 +283,8 @@ struct fastq_query_reader {
 
     private:
         fastq_query_reader* qb;
-        fastx_parser::ReadGroup<klibpp::KSeq> rg;
-        std::vector<klibpp::KSeq>::iterator curr_record;
+        fastx_parser::ReadGroup<fastx_parser::ReadSeq> rg;
+        std::vector<fastx_parser::ReadSeq>::iterator curr_record;
         uint32_t curr_read_id;
     };
 

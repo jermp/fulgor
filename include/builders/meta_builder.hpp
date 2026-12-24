@@ -227,7 +227,7 @@ void encode_meta_color_sets(Stream& stream, uint64_t num_color_sets, uint32_t nu
             if (is_next_in_sequence) {
                 write_lock.lock();
             } else {
-                write_lock.try_lock();
+                (void)write_lock.try_lock();  // owns_lock() is checked below
             }
             if (write_lock.owns_lock()) {
                 flush_meta_queue();

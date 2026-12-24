@@ -93,13 +93,16 @@ variants (see the [Fulgor](https://github.com/jermp/fulgor) repository
 for details) on every collection of this record: the base index
 h-Fulgor and the two repetition-aware variants m-Fulgor and md-Fulgor.
 
-**The results reported here were collected on 20/12/2026 and are
+**The results reported here were collected on 24/12/2026 and are
 relative to the branch `fixes/pre-v5`, commit
-`1ef24d0912fdd8a17e3b68ffab89d91321c1ef33`.**
+`9b63ab210fe7b2a670646799e0664559d75969e0`.**
 
 They were produced by running
 [`run_zenodo_benchmark.sh`](run_zenodo_benchmark.sh); the complete logs
-of that run are in [`results-20-12-26/`](results-20-12-26/).
+of that run are in [`results-24-12-26/`](results-24-12-26/). The logs
+of a previous run (20/12/2026, commit `1ef24d0`) are kept in
+[`results-20-12-26/`](results-20-12-26/) for comparison; the mapping
+rates are identical between the two runs.
 
 ### Index space (machine-independent)
 
@@ -113,12 +116,12 @@ index (dBG, color sets, and the map from unitigs to color sets).
 
 | Collection | dBG (GB) | h-Fulgor color sets (GB) | h-Fulgor total (GB) | m-Fulgor color sets (GB) | m-Fulgor total (GB) | md-Fulgor color sets (GB) | md-Fulgor total (GB) |
 |---|--:|--:|--:|--:|--:|--:|--:|
-| SE-5K | 0.140 | 0.787 | 0.928 | 0.168 | 0.308 | **0.111** | **0.251** |
-| SE-10K | 0.174 | 1.775 | 1.951 | 0.279 | 0.455 | **0.158** | **0.334** |
-| SE-50K | 0.493 | 19.915 | 20.414 | 1.662 | 2.161 | **1.055** | **1.554** |
-| EC-5K | 0.223 | 1.518 | 1.742 | 0.350 | 0.575 | **0.201** | **0.426** |
-| EC-10K | 0.318 | 4.070 | 4.391 | 0.721 | 1.041 | **0.414** | **0.734** |
-| EC-50K | 0.727 | 36.240 | 36.975 | 4.912 | 5.647 | **2.907** | **3.641** |
+| SE-5K | 0.140 | 0.787 | 0.928 | 0.177 | 0.318 | **0.109** | **0.250** |
+| SE-10K | 0.174 | 1.775 | 1.951 | 0.245 | 0.421 | **0.155** | **0.331** |
+| SE-50K | 0.493 | 19.915 | 20.414 | 1.742 | 2.241 | **1.066** | **1.565** |
+| EC-5K | 0.223 | 1.518 | 1.742 | 0.384 | 0.609 | **0.221** | **0.446** |
+| EC-10K | 0.318 | 4.070 | 4.391 | 0.727 | 1.047 | **0.432** | **0.752** |
+| EC-50K | 0.727 | 36.240 | 36.975 | 4.943 | 5.677 | **2.865** | **3.599** |
 
 ### Query time (machine-dependent)
 
@@ -156,24 +159,24 @@ were run with 16 threads (`-t 16`).
 
 | Collection | Index | FI time (s) | TU time (s) | Peak RSS (GB) | FI mapped (%) | TU mapped (%) |
 |---|---|--:|--:|--:|--:|--:|
-| SE-5K | h-Fulgor | 1.77 | 2.22 | 0.95 | 88.70 | 88.97 |
-|  | m-Fulgor | **1.44** | **2.03** | 0.33 |  |  |
-|  | md-Fulgor | 3.15 | 3.08 | **0.27** |  |  |
-| SE-10K | h-Fulgor | 3.06 | 4.27 | 1.97 | 88.76 | 89.03 |
-|  | m-Fulgor | **1.94** | **3.53** | 0.48 |  |  |
-|  | md-Fulgor | 5.68 | 5.34 | **0.36** |  |  |
-| SE-50K | h-Fulgor | 22.67 | 34.10 | 20.44 | 89.19 | 89.75 |
-|  | m-Fulgor | **6.93** | **16.61** | 2.18 |  |  |
-|  | md-Fulgor | 21.84 | 22.48 | **1.58** |  |  |
-| EC-5K | h-Fulgor | 6.91 | 8.87 | 1.78 | 99.33 | 99.78 |
-|  | m-Fulgor | **2.81** | **4.71** | 0.61 |  |  |
-|  | md-Fulgor | 7.13 | 6.64 | **0.46** |  |  |
-| EC-10K | h-Fulgor | 15.80 | 20.51 | 4.43 | 99.05 | 99.73 |
-|  | m-Fulgor | **4.65** | **8.20** | 1.08 |  |  |
-|  | md-Fulgor | 11.35 | 11.24 | **0.77** |  |  |
-| EC-50K | h-Fulgor | 121.89 | 173.78 | 37.01 | 98.46 | 99.59 |
-|  | m-Fulgor | **25.16** | **46.78** | 5.68 |  |  |
-|  | md-Fulgor | 59.81 | 67.43 | **3.69** |  |  |
+| SE-5K | h-Fulgor | 1.76 | 2.24 | 0.96 | 88.70 | 88.97 |
+|  | m-Fulgor | **1.34** | **2.11** | 0.35 |  |  |
+|  | md-Fulgor | 2.84 | 2.81 | **0.28** |  |  |
+| SE-10K | h-Fulgor | 3.10 | 4.30 | 1.98 | 88.76 | 89.03 |
+|  | m-Fulgor | **2.02** | **3.42** | 0.45 |  |  |
+|  | md-Fulgor | 5.04 | 5.00 | **0.36** |  |  |
+| SE-50K | h-Fulgor | 22.74 | 35.09 | 20.45 | 89.19 | 89.75 |
+|  | m-Fulgor | **6.95** | **17.88** | 2.27 |  |  |
+|  | md-Fulgor | 20.77 | 21.97 | **1.60** |  |  |
+| EC-5K | h-Fulgor | 6.98 | 9.05 | 1.80 | 99.33 | 99.78 |
+|  | m-Fulgor | **3.15** | **5.38** | 0.66 |  |  |
+|  | md-Fulgor | 7.49 | 6.98 | **0.50** |  |  |
+| EC-10K | h-Fulgor | 15.98 | 21.01 | 4.44 | 99.05 | 99.73 |
+|  | m-Fulgor | **4.90** | **8.65** | 1.10 |  |  |
+|  | md-Fulgor | 11.04 | 11.11 | **0.81** |  |  |
+| EC-50K | h-Fulgor | 124.48 | 178.71 | 37.04 | 98.46 | 99.59 |
+|  | m-Fulgor | **25.07** | **49.90** | 5.74 |  |  |
+|  | md-Fulgor | 55.25 | 59.22 | **3.66** |  |  |
 
 ## Credits and citation
 
